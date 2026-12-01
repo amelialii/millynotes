@@ -48,8 +48,8 @@ Processes can use fork to “clone” itself
 - Work almost entirely independent of each other
 
 The major components of a process are:
-- An address space to hold data and instructions
-- Open resources such as file descriptors
+- An [[Memory, Data, Parameters#Processes and Virtual Memory|address space]] to hold data and instructions
+- Open resources such as [[Sockets, DNS#File Descriptor Table|file descriptors]]
 - Current state of execution
 	- Includes values of registers (including program counter and stack pointer) and parts of memory
 
