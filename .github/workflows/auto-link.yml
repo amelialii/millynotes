@@ -8,11 +8,11 @@ name: Auto-link new notes
 on:
   push:
     branches: [main]
-    paths: ['milynotes vault/**.md']
+    paths: ['millynotes vault/**.md']
   workflow_dispatch:
     inputs:
       notes:
-        description: 'Notes to link, one path per line (e.g. milynotes vault/CSE 333/week 5-6/Foo.md)'
+        description: 'Notes to link, one path per line (e.g. millynotes vault/CSE 333/week 5-6/Foo.md)'
         required: true
 
 permissions:
@@ -44,7 +44,7 @@ jobs:
           elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             : > new_notes.txt
           else
-            git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'milynotes vault/' \
+            git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'millynotes vault/' \
               | grep -E '\.md$' > new_notes.txt || true
           fi
           # Skip empty files (placeholders)
@@ -94,5 +94,5 @@ jobs:
             ${{ steps.new.outputs.list }}
             ```
             Review the diff (every change should only wrap existing words in `[[...]]`), then merge to redeploy.
-          add-paths: 'milynotes vault/**'
+          add-paths: 'millynotes vault/**'
           delete-branch: true

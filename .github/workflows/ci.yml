@@ -5,7 +5,7 @@ name: Deploy site to GitHub Pages
 # VITE_BASE_PATH only if you need a different value without editing the file.
 #
 # For https://<user>.github.io/<repo>/ only (no custom domain), set web/.env.production to
-#   VITE_BASE_PATH=/milynotes/   (use your repo name).
+#   VITE_BASE_PATH=/millynotes/   (use your repo name).
 #
 # Build also copies index.html → 404.html for SPA refresh on deep links.
 # REQUIRED — or the live site will NOT update (this workflow only updates the gh-pages branch):

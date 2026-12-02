@@ -8,7 +8,7 @@ import {
   titleFromPathKey,
 } from './parseNoteFile'
 
-const rawModules = import.meta.glob('../../../milynotes vault/**/*.md', {
+const rawModules = import.meta.glob('../../../millynotes vault/**/*.md', {
   eager: true,
   query: '?raw',
   import: 'default',
@@ -18,7 +18,7 @@ const VAULT_FOLDERS = CATEGORIES.map((c) => c.vaultFolder)
 
 function vaultRelativePath(globKey: string, vaultFolder: string): string | null {
   const normalized = globKey.replace(/\\/g, '/')
-  const needle = `milynotes vault/${vaultFolder}/`
+  const needle = `millynotes vault/${vaultFolder}/`
   const i = normalized.lastIndexOf(needle)
   if (i === -1) return null
   return normalized.slice(i + needle.length)

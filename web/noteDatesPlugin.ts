@@ -11,7 +11,7 @@ import type { Plugin } from 'vite'
 const VIRTUAL_ID = 'virtual:note-dates'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
 const REPO_DIR = path.resolve(__dirname, '..')
-const VAULT_NAME = 'milynotes vault'
+const VAULT_NAME = 'millynotes vault'
 const VAULT_DIR = path.join(REPO_DIR, VAULT_NAME)
 
 function git(args: string[]): string {
@@ -42,7 +42,8 @@ export function buildNoteDates(): Record<string, string> {
   // Oldest commit first: record each add, and carry the date along when a file is renamed.
   const added = new Map<string, string>()
   let date = ''
-  const log = git(['log', '--reverse', '-M', '--format=@%cI', '--name-status', '--', VAULT_NAME])
+  // No path filter: limiting to the current vault name would hide renames of the vault folder itself.
+  const log = git(['log', '--reverse', '-M', '--format=@%cI', '--name-status'])
   for (const line of log.split('\n')) {
     if (line.startsWith('@')) {
       date = line.slice(1)

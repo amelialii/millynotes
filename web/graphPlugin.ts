@@ -17,7 +17,7 @@ type GraphNode = {
 
 type GraphLink = { source: string; target: string }
 
-const VAULT_DIR = path.resolve(__dirname, '../milynotes vault')
+const VAULT_DIR = path.resolve(__dirname, '../millynotes vault')
 /** Vault folders left out of the graph (they stay on the notes site). */
 const EXCLUDED_FOLDERS = new Set(['DSA'])
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/

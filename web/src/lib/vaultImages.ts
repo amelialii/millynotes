@@ -1,17 +1,17 @@
 // Vite 8: use `?url` + `import: 'default'` (same pattern as notesIndex `?raw`). The old `as: 'url'`
 // can yield module objects in the bundle; coercing to string breaks images as `[object Module]`.
-const imageModules = import.meta.glob('../../../milynotes vault/**/*.{png,jpg,jpeg,gif,webp,svg}', {
+const imageModules = import.meta.glob('../../../millynotes vault/**/*.{png,jpg,jpeg,gif,webp,svg}', {
   eager: true,
   query: '?url',
   import: 'default',
 }) as Record<string, string>
 
-/** Vault-relative path after `milynotes vault/`, e.g. `Introduction to Database Systems/img/fk.png` */
+/** Vault-relative path after `millynotes vault/`, e.g. `Introduction to Database Systems/img/fk.png` */
 const urlByVaultRelPath = new Map<string, string>()
 
 for (const [globKey, url] of Object.entries(imageModules)) {
   const normalized = globKey.replace(/\\/g, '/')
-  const needle = 'milynotes vault/'
+  const needle = 'millynotes vault/'
   const i = normalized.lastIndexOf(needle)
   if (i === -1) continue
   const rel = normalized.slice(i + needle.length)

@@ -2,7 +2,7 @@ export type CategoryDef = {
   id: string
   name: string
   subtitle: string
-  /** Folder name under `milynotes vault/` */
+  /** Folder name under `millynotes vault/` */
   vaultFolder: string
 }
 
