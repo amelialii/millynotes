@@ -67,7 +67,7 @@ Disadvantages:
 
 #### Worker Option 2: Threads
 
-From within a process, we can separate out the concept of a “thread of execution”
+From within a process, we can separate out the concept of a “[[Concurrency with Threads#Threads|thread of execution]]”
 - Processes are the containers that hold shared resources and attributes
 	- e.g., address space, file descriptors, security attributes
 - Threads are independent, sequential execution streams (units of scheduling) within a process
@@ -88,7 +88,7 @@ Advantages:
 - Threads can run in parallel if you have multiple CPUs/cores
 
 Disadvantages:
-- If threads share data, you need locks or other synchronization
+- If threads share data, you need locks or other [[Concurrency with Threads#Synchronization|synchronization]]
 	- Very bug-prone and difficult to debug
 - Threads can introduce overhead 
 	- Lock contention, context switch overhead, and other issues
