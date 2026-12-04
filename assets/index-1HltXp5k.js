@@ -11691,7 +11691,7 @@ WHERE x.city = 'Seattle' AND z.price > 99
 - Which logical plan is better?
     - need an estimate for $\\sigma_{x.city = 'Seattle'}$(Suppliers) vs $\\sigma_{z.price > 99}$(Parts)
 `,la=`---
-order: 40
+order: 39
 ---
 
 `,ua=`---
@@ -12013,27 +12013,27 @@ If using range partition:
 - R = the build relation
 - S = the probe relation
 `,fa=`---
-order: 41
+order: 40
 ---
 
 `,pa=`---
-order: 46
+order: 45
 ---
 
 `,ma=`---
-order: 43
----
-
-`,ha=`---
-order: 44
----
-
-`,ga=`---
 order: 42
 ---
 
+`,ha=`---
+order: 43
+---
+
+`,ga=`---
+order: 41
+---
+
 `,_a=`---
-order: 45
+order: 44
 ---
 
 `,va=`---
