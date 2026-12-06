@@ -7,7 +7,7 @@ order: 24
 
 #### Threads
 
-Threads are like lightweight processes
+Threads are like lightweight [[Concurrency with Processes|processes]]
 - They execute concurrently like processes
 	- Multiple threads can run simultaneously on multiple CPUs/cores
 - Unlike processes, threads cohabitate the same address space
