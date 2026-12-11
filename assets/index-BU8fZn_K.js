@@ -12514,14 +12514,891 @@ If using range partition:
 order: 41
 ---
 
+## The 5 W's of AsterixDB
+
+- **Who**: M. J. Carey & co.
+- **What**: "A Scalable, Open Source BDMS"
+    - it is now also an Apache project
+- **Where**: UC Irvine, Cloudera Inc, Google, IBM, …
+- **When**: 2014
+- **Why**: to develop a next-gen system for managing [[Semi-structured Data|semi-structured data]]
+
+
+#### Asterix Data Model (ADM)
+
+- Nearly identical to the JSON standard
+- Some additions
+    - new primitive: universally unique identifier (uuid)
+        - ex: \`123e4567-e89b-12d3-a456-426655440000\`
+        - useful for auto-generating unique keys
+    - new derived type: multiset
+        - like an array but unordered
+        - encapsulated by double curly braces \`{{ }}\`
+- Queried data must be a multiset or array
+
+
+
+## The 5 W's of SQL++
+
+- **Who**: K. W. Ong & Y. Papakonstantinou
+- **What**: a query language that is applicable to JSON native stores and SQL databases
+- **Where**: UC San Diego
+- **When**: 2015
+- **Why**: stand in for other semi-structured query languages that lack formal semantics
+
+
+
+## SQL++ Hello World
+
+#### Array Data
+
+\`\`\`sql
+SELECT x.phone
+FROM [
+  {"name": "Dan", "phone": [300, 150]},
+  {"name": "Alvin", "phone": 420}
+] AS x;
+
+-- output, same for-loop semantics like in SQL
+/*
+{ "phone": [300, 150] }
+{ "phone": 420 }
+*/
+\`\`\`
+
+
+#### Multiset Data
+
+\`\`\`sql
+SELECT x.phone
+FROM {{
+  {"name": "Dan", "phone": [300, 150]},
+  {"name": "Alvin", "phone": 420}
+}} AS x;
+
+-- same output as array data
+\`\`\`
+
+
+#### Trying to Query an Object
+
+\`\`\`sql
+-- error
+SELECT x.phone
+FROM {"name": "Dan", "phone": [300, 150]} AS x;
+
+-- output
+/*
+Type mismatch: function scan-collection expects its 1st input parameter
+to be type multiset or array, but the actual input type is object
+[TypeMismatchException]
+*/
+\`\`\`
+
+
+#### Null Values
+
+\`\`\`sql
+SELECT x.phone
+FROM [
+  {"name": "Dan", "phone": [300, 150]},
+  {"name": "Alvin", "phone": null}
+] AS x;
+
+-- output, null works like in SQL
+/*
+{ "phone": [300, 150] }
+{ "phone": null }
+*/
+\`\`\`
+
+
+#### Missing Values
+
+\`\`\`sql
+SELECT x.phone
+FROM [
+  {"name": "Dan", "phone": [300, 150]},
+  {"name": "Alvin"}
+] AS x;
+
+-- output, missing data is simply passed over (beware of typos!)
+/*
+{ "phone": [300, 150] }
+{ }
+*/
+\`\`\`
+
+\`\`\`sql
+SELECT x.fone -- intentional typo
+FROM [
+  {"name": "Dan", "phone": [300, 150]},
+  {"name": "Alvin", "phone": 420}
+] AS x;
+
+-- output, beware of typos! No errors are thrown
+/*
+{ }
+{ }
+*/
+\`\`\`
+
+
+#### Keyword Order
+
+\`\`\`sql
+FROM [
+  {"name": "Dan", "phone": [300, 150]},
+  {"name": "Alvin", "phone": 420}
+] AS x
+WHERE is_array(x.phone) OR x.phone > 100
+GROUP BY x.name, x.phone
+HAVING x.name = "Dan" OR x.name = "Alvin"
+SELECT x.phone
+ORDER BY x.name DESC;
+
+-- output, finally the keyword order matches FWGHOS!
+/*
+{ "phone": [300, 150] }
+{ "phone": 420 }
+*/
+\`\`\`
+
+
+
+## DDL and DML
+
+| | SQL Examples | SQL++ Examples |
+|---|---|---|
+| **Data Description Language (DDL)**<br>schema manipulation | \`CREATE DATABASE…\`<br>\`CREATE TABLE…\`<br>\`CREATE INDEX…\`<br>\`DROP TABLE…\`<br>\`ALTER TABLE…\` (unique) | \`CREATE DATAVERSE…\`<br>\`CREATE TYPE…\` (unique)<br>\`CREATE DATASET…\`<br>\`CREATE INDEX…\`<br>\`DROP DATASET…\` |
+| **Data Manipulation Language (DML)**<br>data manipulation | \`SELECT…FROM…\`<br>\`INSERT INTO…\`<br>\`DELETE FROM…\` | \`SELECT…FROM…\`<br>\`INSERT INTO…\`<br>\`DELETE FROM…\` |
+
+
+#### Data Definition Language (DDL)
+
+- Extremely similar to the relational world
+
+| Functionality | RDBMS | AsterixDB |
+|---|---|---|
+| Namespace | Database | Dataverse |
+| Data Collection | Table | Dataset |
+| Data Access | [[Indexes\\|Index]] | Index |
+
+
+
+## Types
+
+- Need to describe person schema
+    - person schema needs orders schema!
+- Need a way to specify top-level collection (**Dataset**) in addition to general collection schema (**(Reusable) Type**)
+- Types define the schema of some collection (not necessarily a top-level one)
+- How to:
+    - list all required fields
+    - list all optional fields with "?" (can be missing)
+    - specify CLOSED/OPEN
+        - CLOSED → no other fields except the listed ones are allowed
+        - OPEN → extra fields (not listed) are allowed
+
+
+#### Closed Types
+
+- Strict adherence to schema (no additional fields)
+
+\`\`\`sql
+USE myDB;
+DROP TYPE PersonType IF EXISTS;
+CREATE TYPE PersonType AS CLOSED {
+  name: string,
+  phone: int,
+  email: string?
+}
+\`\`\`
+
+\`\`\`json
+[
+  { "name": "Dan", "phone": 5551234567, "email": "suciu@cs" },
+  { "name": "Alvin", "phone": 5552345678, "likesBananas": true }
+]
+\`\`\`
+
+- Can't use unspecified fields (\`"likesBananas"\`)
+
+
+#### Open Types
+
+- Allows additional fields
+
+\`\`\`sql
+USE myDB;
+DROP TYPE PersonType IF EXISTS;
+CREATE TYPE PersonType AS OPEN {
+  name: string,
+  phone: int,
+  email: string?
+}
+\`\`\`
+
+\`\`\`json
+[
+  { "name": "Dan", "phone": 5551234567, "email": "suciu@cs" },
+  { "name": "Alvin", "phone": 5552345678, "likesBananas": true }
+]
+\`\`\`
+
+
+#### Collection Data Types
+
+- Data can be a collection
+
+\`\`\`sql
+USE myDB;
+DROP TYPE PersonType IF EXISTS;
+CREATE TYPE PersonType AS CLOSED {
+  name: string,
+  phone: [int]
+}
+\`\`\`
+
+\`\`\`json
+[
+  { "name": "Dan", "phone": [5551234567] },
+  { "name": "Alvin", "phone": [5552345678, 5553456789] },
+  { "name": "Magda", "phone": [] }
+]
+\`\`\`
+
+- Beware of non-uniform data
+    - types can be undefined and thus non-uniform(!)
+    - "phone" has three representations below: primitive, array, missing
+    - we will have tool in query language to account for this
+
+\`\`\`json
+[
+  { "name": "Dan", "phone": 5551234567 },
+  { "name": "Alvin", "phone": [5552345678, 5553456789] },
+  { "name": "Magda" }
+]
+\`\`\`
+
+
+
+## Dataset Keys
+
+- Must be present for a dataset
+    - for lookup ability
+    - secondary indexing
+    - sharding/partitioning
+
+\`\`\`sql
+USE myDB;
+DROP TYPE PersonType IF EXISTS;
+CREATE TYPE PersonType AS CLOSED {
+  name: string,
+  phone: int
+}
+DROP DATASET Person IF EXISTS;
+CREATE DATASET Person(PersonType)
+  PRIMARY KEY name;
+\`\`\`
+
+
+#### What if there are no good keys?
+
+- Autogenerate
+
+\`\`\`sql
+CREATE DATASET Person(PersonType)
+  PRIMARY KEY myKey AUTOGENERATED;
+\`\`\`
+
+- Each object will have a uuid field named "myKey"
 `,ma=`---
 order: 40
 ---
 
+## NoSQL and Documents
+
+#### "document"
+
+- Loose terminology
+- Any "parsable" file qualifies
+    - ex: MongoDB can handle CSV files
+
+
+#### Semi-structured Documents
+
+- Some notion of tagging to mark down semantics
+- **XML**: tags surround the respective data
+- **Protobuf**: able to record field number and type but not name
+- **JSON**: tags introduce the respective data
+
+
+
+## Relational vs Semi-structured Tradeoffs
+
+- **Relational Model**
+    - fixed schema
+    - flat data
+    - basic retrieval process:
+        1. retrieve table
+        2. run through rows
+        3. return data
+- **Semi-structured**
+    - self-described schema
+    - tree-structured data
+    - basic retrieval process:
+        1. retrieve document
+        2. parse document tree
+        3. return data
+- Semi-structured: less well-defined/more flexible
+- Semi-structured: inefficient encoding/easy exchange of data
+
+
+
+## JSON Standard
+
+- **JavaScript Object Notation (JSON)**
+    - "Lightweight text-based open standard designed for human-readable data interchange"
+
+\`\`\`json
+{
+  "book": [
+    {
+      "id": "01",
+      "language": "Java",
+      "author": "H. Javeson",
+      "year": 2015
+    },
+    {
+      "author": "E. Sepp",
+      "id": "07",
+      "language": "C++",
+      "edition": null,
+      "sale": true
+    }
+  ]
+}
+\`\`\`
+
+
+#### Types
+
+- **Primitives** include:
+    - String (in quotes)
+    - Numeric (unquoted number)
+    - Boolean (unquoted true/false)
+    - Null (literally just null)
+- **Objects** are an unordered collection of name-value pairs:
+    - \`"name": <value>\`
+    - values can be primitives, objects, or arrays
+    - enclosed by \`{ }\`
+- **Arrays** are an ordered list of values:
+    - order is preserved in interpretation
+    - may contain any mix of types
+    - enclosed by \`[ ]\`
+
+
+#### Duplicate Fields
+
+- JSON Standard too expressive
+    - implementations restrict syntax
+    - ex: duplicate fields
+
+\`\`\`js
+// NOT ALLOWED (duplicated authors)
+{
+  "id": "01",
+  "language": "Java",
+  "author": "H. Javeson",
+  "author": "D. Suciu",
+  "author": "A. Cheung",
+  "year": 2015
+}
+
+// OK (author array)
+{
+  "id": "01",
+  "language": "Java",
+  "author": ["H. Javeson", "D. Suciu", "A. Cheung"],
+  "year": 2015
+}
+
+\`\`\`
+
+
+
+## From Relational to Semi-structured
+
+#### What is a table in semi-structured land?
+
+- Tables are just an array of elements (rows)
+- Rows are just simple (unnested) objects
+
+| Name | Phone |
+|---|---|
+| Dan | 555-123-4567 |
+| Alvin | 555-234-5678 |
+| Magda | 555-345-6789 |
+
+\`\`\`json
+{
+  "person": [
+    { "name": "Dan",   "phone": "555-123-4567" },
+    { "name": "Alvin", "phone": "555-234-5678" },
+    { "name": "Magda", "phone": "555-345-6789" }
+  ]
+}
+\`\`\`
+
+
+#### How can [[NULL]] be represented?
+
+\`\`\`json
+{ "name": "Magda", "phone": null }
+\`\`\`
+
+\`\`\`json
+{ "name": "Magda" }
+\`\`\`
+
+- OK for field to be missing
+
+
+#### Things that the Relational Model can't represent
+
+- Non-flat data
+    - array data
+    - multi-part data
+
+\`\`\`json
+{ "name": "Dan", "phone": ["555-123-4567", "555-987-6543"] }
+\`\`\`
+
+\`\`\`json
+{ "name": { "fname": "Dan", "lname": "Suciu" }, "phone": "555-123-4567" }
+\`\`\`
+
+
+#### How do we represent foreign keys in one big file?
+
+| PName | Date | Product |
+|---|---|---|
+| Dan | 1997 | Furby |
+| Alvin | 2000 | Furby |
+| Alvin | 2012 | Magic8 |
+
+\`\`\`json
+{
+  "person": [
+    {
+      "name": "Dan", "phone": "555-123-4567",
+      "orders": [ { "date": 1997, "product": "Furby" } ]
+    },
+    {
+      "name": "Alvin", "phone": "555-234-5678",
+      "orders": [
+        { "date": 2000, "product": "Furby" },
+        { "date": 2012, "product": "Magic8" }
+      ]
+    },
+    {
+      "name": "Magda", "phone": "555-345-6789",
+      "orders": []
+    }
+  ]
+}
+\`\`\`
+
+- Precomputed [[JOINs|equijoin]]
+
+
+#### Is this many-to-many relationship easily convertible to JSON?
+
+| ProdName | Price |
+|---|---|
+| Furby | 9.99 |
+| Magic8 | 15.99 |
+| Tomagachi | 18.99 |
+
+- Nest the data? Person → Orders → Product
+    - we might miss some products!
+    - & product data will be duplicated!
+- Nest the data? Product → Orders → Person
+    - we might miss some people!
+    - & people data will be duplicated!
+- Convert each table to a separate array/document?
+    - we wanted to avoid joining in the first place!
+
+
+#### Big Ideas
+
+- Semi-structured data is parsed
+    - data model flexibility
+    - potentially lots of redundancy
+- Semi-structured data expresses unique patterns
+    - collection/multi-part data
+    - precompute joins
+- Semi-structured data has limits
+    - relies on relational-like patterns in some situations
 `,ha=`---
 order: 42
 ---
 
+
+## Joins
+
+- Same nested-loop semantics as SQL!
+
+\`\`\`sql
+-- Dataset Person
+{{
+  { "name": "Dan",   "phone": "555-123-4567" },
+  { "name": "Alvin", "phone": "555-234-5678" },
+  { "name": "Magda", "phone": "555-345-6789" }
+}}
+-- Dataset Orders
+{{
+  { "pname": "Dan",   "date": 1997, "product": "Furby" },
+  { "pname": "Alvin", "date": 2000, "product": "Furby" },
+  { "pname": "Alvin", "date": 2012, "product": "Magic8" }
+}}
+\`\`\`
+
+\`\`\`sql
+SELECT p.name, p.phone, o.date, o.product
+FROM Person AS p, Orders AS o
+WHERE p.name = o.pname;
+
+-- Output
+/*
+{name: Dan, phone: 555-123-4567, date: 1997, product: Furby}
+{name: Alvin, phone: 555-234-5678, date: 2000, product: Furby}
+{name: Alvin, phone: 555-234-5678, date: 2012, product: Magic8}
+*/
+\`\`\`
+
+\`\`\`
+for each object in p:
+    for each object in o:
+        if WHERE satisfied:
+            …
+\`\`\`
+
+
+
+## Nested Data
+
+- Two interesting directions
+    - nested data → unnested results
+    - unnested data → nested results
+
+
+
+## Nested Data → Unnested Results
+
+#### Unnesting General Concept
+
+- Semi-structured data often has nested values
+- Bring nested data to the "top level"
+
+Nested data:
+\`\`\`
+[ [a], [a, b], [ [a, b, c], d ] ]
+\`\`\`
+
+Unnested:
+\`\`\`
+[ a, a, b, a, b, c, d ]
+\`\`\`
+
+
+#### Unnesting Example
+
+\`\`\`sql
+-- Dataset Person
+{{
+  {
+    "name": "Dan", "phone": "555-123-4567",
+    "orders": [ { "date": 1997, "product": "Furby" } ]
+  },
+  {
+    "name": "Alvin", "phone": "555-234-5678",
+    "orders": [
+      { "date": 2000, "product": "Furby" },
+      { "date": 2012, "product": "Magic8" }
+    ]
+  },
+  {
+    "name": "Magda", "phone": "555-345-6789",
+    "orders": []
+  }
+}}
+\`\`\`
+
+- How do we unnest data
+    - SQL++ can unnest and join all at once (built into syntax)
+
+\`\`\`sql
+SELECT p.name, p.phone, p.orders.date, p.orders.product
+FROM Person AS p;
+-- ERROR
+\`\`\`
+
+- Dereferencing can only be done on objects!
+
+\`\`\`sql
+SELECT p.name, p.phone, o.date, o.product
+FROM Person AS p UNNEST p.orders AS o;
+
+-- output
+/*
+{name: Dan, phone: 555-123-4567, date: 1997, product: Furby}
+{name: Alvin, phone: 555-234-5678, date: 2000, product: Furby}
+{name: Alvin, phone: 555-234-5678, date: 2012, product: Magic8}
+*/
+\`\`\`
+
+- Parent-child join!
+- \`UNNEST\` same as \`,\`
+
+\`\`\`sql
+SELECT p.name, p.phone, o.date, o.product
+FROM Person AS p, p.orders AS o;
+\`\`\`
+
+
+#### Unnesting Play-by-Play
+
+- In SQL:
+    1. Cross Products
+    2. Selection filters
+    3. …
+- SQL++ join proceeds like:
+    1. Unnesting
+    2. Cross Products
+    3. Selection filters
+    4. …
+
+\`\`\`sql
+SELECT P.name, O.product
+FROM Person AS P UNNEST P.orders AS O
+\`\`\`
+
+For each Person:
+- Dan × [Furby] = (Dan, Furby)
+- Alvin × [Furby, Magic8] = (Alvin, Furby), (Alvin, Magic8)
+- Magda × ∅ = ∅
+
+\`\`\`sql
+{
+  "P": {
+    "name": "Dan",
+    "orders": [ { "product": "Furby" } ]
+  },
+  "O": { "product": "Furby" }
+}
+\`\`\`
+
+
+#### Artificial Nesting
+
+- Collections can be emulated by strings
+    - e.g. Sentence → Collection of words (tokens)
+- Unnesting techniques still apply
+
+Nested data:
+\`\`\`
+[ "#NoSQL awesome", "In Codd we trust" ]
+\`\`\`
+
+Unnested:
+\`\`\`
+[ "#NoSQL", "awesome", "In", "Codd", "we", "trust" ]
+\`\`\`
+
+\`\`\`sql
+-- Dataset Person
+{{
+  { "name": "Dan",   "desc": "DB_Theory" },
+  { "name": "Alvin", "desc": "DB_PL" },
+  { "name": "Magda", "desc": "DB_Systems" }
+}}
+\`\`\`
+
+\`\`\`sql
+SELECT P.name, field
+FROM Person AS P, split(P.desc, "_") AS field
+
+-- Output
+/*
+{name: Dan, field: DB}
+{name: Dan, field: Theory}
+{name: Alvin, field: DB}
+{name: Alvin, field: PL}
+{name: Magda, field: DB}
+{name: Magda, field: Systems}
+*/
+\`\`\`
+
+
+#### Unnesting Non-Uniform Data
+
+- What if data is not uniform?
+
+\`\`\`sql
+-- Dataset Person
+{{
+  {
+    "name": "Dan", "phone": "555-123-4567",
+    "orders": { "date": 1997, "product": "Furby" }
+  },
+  {
+    "name": "Alvin", "phone": "555-234-5678",
+    "orders": [
+      { "date": 2000, "product": "Furby" },
+      { "date": 2012, "product": "Magic8" }
+    ]
+  },
+  {
+    "name": "Magda", "phone": "555-345-6789",
+    "orders": []
+  }
+}}
+\`\`\`
+
+\`\`\`sql
+SELECT p.name, p.phone, o.date, o.product
+FROM Person AS p UNNEST p.orders AS o;
+\`\`\`
+
+- Why is this now invalid?
+    - can't query an object, only array/multiset!
+- Use built-in functions/keywords
+
+\`\`\`sql
+SELECT p.name, p.phone, o.date, o.product
+FROM Person AS p,
+     (CASE WHEN p.orders IS MISSING THEN []
+           WHEN IS_ARRAY(p.orders) THEN p.orders
+           ELSE [p.orders] END) AS o;
+\`\`\`
+
+- "LET" is very useful and general purpose
+
+\`\`\`sql
+SELECT Z.name AS province_name,
+       (SELECT cities.name FROM cities) AS city_names
+FROM world AS X, X.mondial.country AS Y, Y.province AS Z
+LET cities = (CASE WHEN Z.city IS MISSING THEN []
+                   WHEN is_array(Z.city) THEN Z.city
+                   ELSE [Z.city] END)
+WHERE Y.name = 'Hungary';
+\`\`\`
+
+- Useful functions
+    - \`IS_ARRAY(…)\`
+    - \`IS_OBJECT(…)\`
+    - \`IS_BOOLEAN(…)\`
+    - \`IS_STRING(…)\`
+    - \`IS_NUMBER(…)\`
+    - \`IS_NULL(…)\`
+    - \`IS_MISSING(…)\`
+    - \`IS_UNKNOWN(…)\`
+
+
+
+## Unnested Data → Nested Results
+
+#### Nesting General Concept
+
+- SQL++ is able to return semi-structured data
+- Nesting is similar to the grouping process
+    - able to return collections of data for each group
+
+Unnested data:
+\`\`\`
+[ (x, a), (x, b), (y, a), (y, c), (z, b) ]
+\`\`\`
+
+Nested:
+\`\`\`
+[ (x, [a, b]), (y, [a, c]), (z, [b]) ]
+\`\`\`
+
+- Important note: GROUP BY and nesting are different!
+    - GROUP BY in SQL++ still obliterates ungrouped or unaggregated fields
+
+
+#### Nesting Example
+
+\`\`\`sql
+SELECT DISTINCT o.product,
+       (SELECT u.pname
+        FROM Orders AS u
+        WHERE o.product = u.product) AS names
+FROM Orders AS o;
+\`\`\`
+
+- Note this would error in SQL
+
+\`\`\`sql
+SELECT DISTINCT o.product, n AS names
+FROM Orders AS o
+LET n = (SELECT u.pname
+         FROM Orders AS u
+         WHERE o.product = u.product);
+
+-- Output
+/*
+{product: Furby, names: [{pname: Dan}, {pname: Alvin}]}
+{product: Magic8, names: [{pname: Alvin}]}
+*/
+\`\`\`
+
+- Cleaner
+
+
+#### Nesting Play-by-Play
+
+For each conference, find all people who research the topic
+
+\`\`\`sql
+-- Dataset Interests
+{{
+  { "pname": "Dan",   "cname": "SIGMOD", "topic": "DB" },
+  { "pname": "Dan",   "cname": "SIGACT", "topic": "Theory" },
+  { "pname": "Alvin", "cname": "SIGMOD", "topic": "DB" }
+}}
+\`\`\`
+
+\`\`\`sql
+SELECT DISTINCT I.cname, people
+FROM Interests AS I
+LET people = (SELECT VALUE I2.pname
+              FROM Interests AS I2
+              WHERE I2.topic = I.topic)
+
+-- Output
+/*
+{cname: SIGMOD, people: [Dan, Alvin]}
+{cname: SIGACT, people: [Dan]}
+*/
+\`\`\`
+
+- Very readable!
+
+
+
+## Takeaways
+
+- Semi-structured data is best for data exchange
+- Best practices
+    - use SQL++ and other semi-structured native query languages for ad-hoc analysis
+        - ever tried doing ctrl-f on JSON data?
+    - pay attention to human side of things!
+        - most advanced engines like AsterixDB can "run as fast" as a RDBMS
+        - like all things in CS, make sure others can understand it!
+    - long-term data analysis will benefit from time spent up front to normalize data into a RDBMS
 `,ga=`---
 order: 0
 ---
