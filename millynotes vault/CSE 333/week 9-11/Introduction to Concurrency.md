@@ -43,7 +43,7 @@ Use multiple “workers”
 
 #### Worker Option 1: Processes
 
-Processes can use fork to “clone” itself
+[[Concurrency with Processes|Processes]] can use fork to “clone” itself
 - These two processes have a parent-child relationship
 - Work almost entirely independent of each other
 

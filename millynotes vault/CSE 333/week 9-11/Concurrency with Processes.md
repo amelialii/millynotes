@@ -20,7 +20,7 @@ Disadvantages
 #### Process Isolation
 
 A set of mechanisms implemented to protect processes from each other and protect the kernel from user processes
-- Processes have separate address spaces
+- Processes have separate [[Memory, Data, Parameters#Processes and Virtual Memory|address spaces]]
 - Processes have privilege levels to restrict access to resources
 - If one process crashes, others will keep running
 
@@ -33,7 +33,7 @@ Inter-Process Communication (IPC) is limited, but possible
 #### Creating New Processes
 
 `pid_t fork()`
-- Creates a child process that is an exact clone (except threads) of the current/parent process
+- Creates a child process that is an exact clone (except [[Concurrency with Threads#Threads|threads]]) of the current/parent process
 - Child process has a separate virtual address space from the parent
 
 `fork()` has peculiar semantics
