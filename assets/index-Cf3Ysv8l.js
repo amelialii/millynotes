@@ -5573,3426 +5573,7 @@ def generateParenthesis(self, n: int) -> List[str]:
 \`\`\`
 
 
-### Graphs`,Kr=`
-\`\`\`
-// node.js framework for web server
-import express from 'express';
-const router = express.Router();
-
-// utilities to work with file paths and directory paths
-import path from 'path';
-path.join(__dirname, 'public')
-
-// Middleware that parses cookies from the HTTP request headers and makes them available in \`req.cookies\`
-import cookieParser from 'cookie-parser';
-app.use(cookieParser());
-\`\`\`
-
-`,qr=`
-create npm project with \`npm init\`
-
-then \`enter\` / \`return\` through all stuff
-
-\`npm install express\`
-
-in app.js:
-\`\`\`
-const express = require('express')  
-const app = express()  
-  
-app.get('/', (req, res) => {  
- \xA0res.send('Hello World!')  
-})  
-  
-app.listen(3000, () => {  
- \xA0console.log('Example app listening at http://localhost:3000')  
-})
-\`\`\`
-
-
-
---- 
-
-for random errors
-\`\`\`
-npm uninstall express
-npm install express@4.20.0
-\`\`\``,Jr="\n```\nresponse = await fetch(url)\nresponseText = await response.text()\n```",Yr=`---
-order: 0
----
-
-\`\`\`
-import { promises as fs } from 'fs'
-import express from 'express'
-const app = express()
-
-app.get("/", async (req, res) => {
-	console.log("got a request for /")
-	res.type('html')
-	let fileContents = await fs.readFile("index.html")
-	res.send(fileContents)
-})
-
-app.get("/style.css", async (req, res) => {
-	console.log("got a request for style.css")
-	res.type("css")
-	let fileContent = await fs.readFile("style.css")
-	res.send(fileContent)
-})
-
-app.listen(3000, () => {
-	console.log("Example app listening at http://localhost:3000")
-})
-
-\`\`\`
-`,Xr=`---
-order: 3
----
-
-
-app.js
-\`\`\`
-import { promises as fs } from 'fs'
-import express from 'express'
-const app = express()
-
-import fetch from 'node-fetch'
-import parser from 'node-html-parser'
-
-app.get("/", async (req, res) => {
-    console.log("got a request for /")
-    res.type('html')
-    let fileContents = await fs.readFile("index.html")
-    res.send(fileContents)
-})
-
-app.get("/style.css", async (req, res) => {
-    console.log("got a request for style.css")
-    res.type("css")
-    let fileContent = await fs.readFile("style.css")
-    res.send(fileContent)
-})
-
-app.get("/index.js", async (req, res) => {
-    console.log("got a request for index.js")
-    res.type("js")
-    let fileContents = await fs.readFile("index.js")
-    res.send(fileContents)
-})
-
-app.get("/favicon.ico", async (req, res) => {
-    res.type("png")
-    let fileContents = await fs.readFile("favicon.ico")
-    res.send(fileContents)
-})
-
-app.get("/api/auditurl", async (req, res) => {
-    const inputUrl = req.query.url
-    
-    const response = await fetch(inputUrl)
-    const pageText = await response.text()
-
-    console.log(pageText)
-
-    const htmlPage = parser.parse(pageText)
-    const imgTags = htmlPage.querySelectorAll("img")
-
-    var htmlReturn = ""
-    
-    for (let i = 0; i < imgTags.length; i++)
-    {
-        const imgTag = imgTags[i]
-
-        htmlReturn += "<h3>Image " + i + " info: </h3>" 
-        htmlReturn += "alt text: " + imgTag.attributes.alt + "<br>"
-        htmlReturn += "img src: " + imgTag.attributes.src + "<br>"
-        htmlReturn += "<img src='" + inputUrl + imgTag.attributes.src + "' />"
-    }
-
-    res.type("html")
-    res.send(htmlReturn)
-
-})
-
-app.listen(3000, () => {
-    console.log("Example app listening at http://localhost:3000")
-})
-\`\`\`
-
-index.js
-\`\`\`
-async function auditUrl() {
-    let inputUrl = document.getElementById("urlInput").value
-    let response = await fetch("api/auditurl?url=" + inputUrl)
-    let resultText = await response.text()
-
-    document.getElementById("results").innerHTML = resultText;
-}
-\`\`\`
-
-index.html
-\`\`\`
-<html>
-    <head>
-        <link rel="stylesheet" href="style.css">
-        <script src="index.js"><\/script>
-    </head>
-    <body>
-        <h1>Audit Image Tags</h1>
-        <input type="text" id="urlInput" />
-        <button onclick="auditUrl()">Audit Img Tags for URL</button>
-        <br>
-        <br>
-        <div id="results"></div>
-    </body>
-</html>
-\`\`\`
-
-style.css
-\`\`\`
-h1 {
-    color: pink
-}
-
-body {
-    background-color: lightyellow
-}
-
-button {
-    background-color: lightcoral;
-    color: white;
-    border-color: skyblue;
-}
-
-img {
-    max-height: 300px;
-    max-width: auto;
-}
-\`\`\``,Zr=`---
-order: 1
----
-
-app.js 
-\`\`\`
-import { promises as fs } from 'fs'
-import express from 'express'
-const app = express()
-
-app.get("/", async (req, res) => {
-	console.log("got a request for /")
-	res.type('html')
-	let fileContents = await fs.readFile("index.html")
-	res.send(fileContents)
-})
-
-app.get("/style.css", async (req, res) => {
-	console.log("got a request for style.css")
-	res.type("css")
-	let fileContent = await fs.readFile("style.css")
-	res.send(fileContent)
-})
-
-app.get("/index.js", async (req, res) => {
-    console.log("got a request for index.js")
-    res.type("js")
-    let fileContents = await fs.readFile("index.js")
-    res.send(fileContents)
-})
-
-app.get("/favicon.ico", async (req, res) => {
-    res.type("png")
-    let fileContents = await fs.readFile("favicon.ico")
-    res.send(fileContents)
-})
-
-app.listen(3000, () => {
-    console.log("Example app listening at http://localhost:3000")
-})
-\`\`\`
-
-index.html
-\`\`\`
-<html>
-    <head>
-        <link rel="stylesheet" href="style.css">
-        <script src="index.js"><\/script>
-    </head>
-    <body>
-        <h1>Current Time Demo</h1>
-        <button onclick="checkTime()">Check Time</button>
-        <br>
-        <br>
-        <div id="results"></div>
-    </body>
-</html>
-\`\`\`
-
-index.js
-\`\`\`
-async function checkTime() {
-    let response = await fetch("api/getTime")
-    let resultText = await response.text()
-
-    document.getElementById("results").innerHTML = resultText
-}
-\`\`\`
-
-style.css
-\`\`\`
-h1 {
-    color: pink
-}
-
-body {
-    background-color: lightyellow
-}
-
-button {
-    background-color: lightcoral;
-    color: white;
-    border-color: skyblue;
-}
-\`\`\``,Qr=`---
-order: 2
----
-
-app.js
-\`\`\`
-import { promises as fs } from 'fs'
-import pluralize from 'pluralize'
-import express from 'express'
-const app = express()
-
-app.get("/", async (req, res) => {
-    console.log("got a request for /")
-    res.type('html')
-    let fileContents = await fs.readFile("index.html")
-    res.send(fileContents)
-})
-
-app.get("/style.css", async (req, res) => {
-    console.log("got a request for style.css")
-    res.type("css")
-    let fileContent = await fs.readFile("style.css")
-    res.send(fileContent)
-})
-
-app.get("/index.js", async (req, res) => {
-    console.log("got a request for index.js")
-    res.type("js")
-    let fileContents = await fs.readFile("index.js")
-    res.send(fileContents)
-})
-
-app.get("/favicon.ico", async (req, res) => {
-    res.type("png")
-    let fileContents = await fs.readFile("favicon.ico")
-    res.send(fileContents)
-})
-
-app.get("/api/pluralize", (req, res) => {
-    const inputWord = req.query.word
-    const pluralWord = pluralize(inputWord)    
-    res.type("txt")
-    res.send(pluralWord)
-})
-
-app.listen(3000, () => {
-    console.log("Example app listening at http://localhost:3000")
-})
-\`\`\`
-
-index.html
-\`\`\`
-<html>
-    <head>
-        <link rel="stylesheet" href="style.css">
-        <script src="index.js"><\/script>
-    </head>
-    <body>
-        <h1>Pluralize Demo</h1>
-        <input type="text" id="wordinput" />
-        <button onclick="pluralizeWord()">Pluralize!</button>
-        <br>
-        <br>
-        <div id="results"></div>
-    </body>
-</html>
-\`\`\`
-
-index.js
-\`\`\`
-async function pluralizeWord() {
-    let inputWord = document.getElementById("wordinput").value
-    let response = await fetch("api/pluralize?word=" + inputWord)
-    let resultText = await response.text()
-
-    document.getElementById("results").innerHTML = resultText
-}
-\`\`\`
-
-style.css
-\`\`\`
-h1 {
-    color: pink
-}
-
-body {
-    background-color: lightyellow
-}
-
-button {
-    background-color: lightcoral;
-    color: white;
-    border-color: skyblue;
-}
-\`\`\``,$r=`---
-order: 5
----
-
-### 🗂 Files on My Server
-
-- **userData.json**: JSON file used to store user information.
-
-
-### 🖥 My Page Server
-
-- Acts as the intermediary between the user's browser and the JSON file.
-
-
-#### Server-Side File Operations
-
-- \`fs.readFile(...)\`: Reads user data from \`userData.json\`.
-- \`fs.writeFile(...)\`: Writes user data to \`userData.json\`.
-
-
-### 🌐 My Site in a User's Browser
-
-- Interface where users interact with the application.
-
-
-#### Browser-Server Communication
-
-- **GET Request**:
-    - Endpoint used to **load users** from the server.
-    - Triggers a read from \`userData.json\`.
-        
-- **POST Request (with JSON body)**:
-    - Used to **save user info**.
-    - Sends data to server, which writes to \`userData.json\`.`,ei=`
-Model-View-Controller
-
-A way of organizing full stack web application code
-	Model: Database and data representation
-	View: How the data is displayed
-	Controller: Connecting the model to the view
-		Letting the view perform actions on the data
-			For example, CRUD actions (Create, Read, Update, Delete)
-	In our code:
-		Model: Database, database connection and data organization definitions
-		View: The client code in the public directory (html, css, js)
-		Controller: The route handlers, allowing the view to perform operations on the model
-
-
-#### Model
-
-Database, [[MongoDB connection|database connection]] and data organizaitn definitions
-
-
-#### Controllers
-
-The route handlers, allowing the view to perform operations on the model
-
-
-#### View
-
-The client code in the "public directory" (html, css, js)
-
-
-\`\`\`
-project-root/
-│
-├── public/              # View
-│   ├── images/
-│   ├── javascripts/
-│   ├── stylesheets/
-│   └── index.html
-│
-├── routes/              # Controller
-│   └── api/v1/
-│       ├── controllers/
-│       │   └── users.js
-│       ├── apiv1.js
-│       └── index.js
-│
-├── models.js            # Model
-│
-├── app.js
-├── package.json
-├── package-lock.json
-└── .gitignore
-\`\`\`
-
-`,ti=`---
-order: 7
----
-
-Functions that run during each request (or a subset of requests)
-- These functions are chained together, each one calling the next function (in the variable next)
-	- At the end they finally call your api endpoint handler (e.g., app.get("/users", …))
-- They generally either
-	- Modify the request
-	- Modify the response
-	- Log something
-
-
- #### Structure of a middleware function:
-\`\`\`
-app.use(function (req, res, next) {
-	// modify req, res, or log something
-	next(); // call the next function (middleware or handler)
-});
-\`\`\`
-
-
-`,ni=`---
-order: 6
----
-
-\`\`\`
-import mongoose from 'mongoose'
-
-let models = {}
-
-console.log('Connecting to mongodb')
-
-// TODO: Insert mongodb connection URL below
-await mongoose.connect('mongodb://localhost:27017/userDemo)
-
-console.log('Connected to mongodb')
-
-const userSchema = new mongoose.Schema({
-	first_name: String,
-	last_name: String,
-	favorite_ice_cream: String
-})
-
-models.User = mongoose.model('User', userSchema)
-
-export default models
-\`\`\`
-
-
-> remember to edit IP access list
-
-![[ipaccesslist.png|646]]`,ri=`---
-order: 4
----
-
-\`\`\`
-DEMO_PTEROSAURS/
-├── data/
-│   └── pterosaur.json
-├── public/
-│   ├── stylesheets/
-│   ├── index.html
-│   └── index.js
-├── routes/
-│   ├── api.js
-│   └── users.js
-└── app.js
-\`\`\`
-
-
-app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-
-import usersRouter from './routes/users.js';
-import apiRouter from "./routes/api.js"
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use('/users', usersRouter);
-app.use('/api', apiRouter)
-
-export default app;
-\`\`\`
-
-api.js
-\`\`\`
-import express from 'express'
-import { promises as fs } from 'fs'
-
-var router = express.Router()
-
-router.get('/getPterosaurs', async (req, res) => {
-    const data = await fs.readFile("data/pterosaur.json")
-    let pterosaurInfo = JSON.parse(data)
-
-    let filteredPterosaurInfo = 
-        pterosaurInfo.filter(item => {
-            if (item.img != "") {
-                return true
-            }
-            else {
-                return false
-            }
-        })
-
-    res.json(filteredPterosaurInfo)
-});
-
-export default router;
-\`\`\`
-
-index.html
-\`\`\`
-<html>
-
-  <head>
-    <title>Pterosaur</title>
-    <link rel="stylesheet" href="/stylesheets/style.css">
-    <script src="index.js"><\/script>
-  </head>
-
-  <body>
-    <h1>Pterosaur</h1>
-    <p>See Pterosaur Deta!</p>
-    <button onClick="getPterosaurs()">Load Pterosaurs</button>
-    <div id="results"></div>
-  </body>
-
-</html>
-\`\`\`
-
-
-index.js
-\`\`\`
-async function getPterosaurs() {
-    let response = await fetch("api/getPterosaurs")
-    let dataJson = await response.json()
-
-    let pterosaurHtml = dataJson.map(item => {
-        return \`
-            <div>
-                <p>\${item.Genus}</p>
-                <img src=\${item.img} />
-            </div>\`
-    }).join("")
-
-    document.getElementById("results").innerHTML = pterosaurHtml
-}
-\`\`\``,ii=`---
-order: 10
----
-
-SQL Injection
-- vulnerability that occurs when an application allows a user to insert or “inject” arbitrary SQL code into a query
-
-
-app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-
-import usersRouter from './routes/users.js';
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use('/users', usersRouter);
-
-export default app;
-\`\`\`
-
-
-routes/user.js
-\`\`\`
-import sqlite3 from 'sqlite3'
-import express from 'express';
-var router = express.Router();
-
-// create/load database
-let db = new sqlite3.Database(':memory:', (err) => {
-  if(err){
-    return console.error(err.message)
-  }
-  console.log("Connected to the in-memory sqlite database")
-})
-
-db.serialize(() => {
-  db
-    .run('CREATE TABLE people(first_name text, last_name text)')
-    .run(\`INSERT INTO people(first_name, last_name)
-          VALUES ("Kyle", "Thayer"),
-                 ("Kyle", "Chandler"),
-                 ("David", "Pham")
-      \`)
-    .run('CREATE TABLE secret_table(message text)')
-    .run(\`INSERT INTO secret_table(message)
-        VALUES ('The password for Kyle is: pa55w0rd'),
-               ('The treasure is hidden on the 5th floor')
-      \`)
-})
-
-/* GET users listing. */
-router.get('/', function(req, res, next) {
-  let nameSearch = req.query.nameSearch
-  nameSearch = nameSearch ? nameSearch : ""
-
-  db.all(\`SELECT * FROM people WHERE first_name = "\${nameSearch}"\`,
-    (err, allRows) => {
-      if(err){
-        console.log("db error: " + err)
-        res.send("db error: " + err)
-        return 
-      }
-      if(!allRows){
-        res.send("no matches")
-        return ""
-      }
-      const matchingPeople = allRows.map(
-        row => \`\${row.first_name} \${row.last_name}\`
-      ).join("\\n")
-      res.send(matchingPeople)
-    }
-  )
-});
-
-export default router;
-\`\`\``,ai=`---
-order: 8
----
-
-\`\`\`
-USER_DATA/
-├── routes/
-│   └── api.js
-│   └── users.js
-├── public/
-│   └── index.html
-│   └── index.js
-│   └── stylesheets/
-│       └── style.css
-├── models.js
-└── app.js
-\`\`\`
-
-
-app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-
-import models from "./models.js"
-
-import usersRouter from './routes/users.js';
-import apiRouter from './routes/api.js'
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use((req, res, next) => {
-    req.models = models
-    next()
-})
-
-app.use('/users', usersRouter);
-app.use('/api', apiRouter)
-
-
-export default app;
-\`\`\`
-
-
-model.js
-\`\`\`
-import mongoose from 'mongoose'
-
-const models = {}
-
-console.log("connecting to mongodb")
-
-await mongoose.connect("mongodb+srv://<myusername>:<mypw>@cluster0.i36zdqv.mongodb.net/<tablename>")
-
-console.log("successfully connected to mongodb!")
-
-const userSchema = new mongoose.Schema({
-    first_name: String,
-    last_name: String,
-    favorite_ice_cream: String
-})
-
-models.User = mongoose.model('User', userSchema)
-
-console.log("finished creating models")
-
-export default models
-\`\`\`
-
-
-api.js
-\`\`\`
-import { promises as fs } from 'fs'
-import express from 'express'
-const router = express.Router();
-
-router.get('/getUsers', async (req, res) => {
-    let allUsers = await req.models.User.find()
-    res.json(allUsers)
-})
-
-router.post('/users', async (req, res) => {
-    console.log(req.body)
-
-    const newUser = new req.models.User({
-        first_name: req.body.first_name,
-        last_name: req.body.last_name,
-        favorite_ice_cream: req.body.favorite_ice_cream
-    })
-
-    await newUser.save()
-
-    res.send("success")
-})
-
-export default router;
-\`\`\`
-
-
-users.js
-\`\`\`
-import express from 'express';
-var router = express.Router();
-
-router.get('/', function(req, res, next) {
-  res.send('respond with a resource');
-});
-
-export default router;
-\`\`\`
-
-
-index.html
-\`\`\`
-<html>
-
-<head>
-  <title>User Info Uploader</title>
-  <link rel="stylesheet" href="/stylesheets/style.css">
-  <script src="index.js"><\/script>
-</head>
-
-<body>
-  <h1>User Info Uploader</h1>
-  First Name: <input type="text" id="first_name_input" />
-  <br>
-  <br>
-  Last Name: <input type="text" id="last_name_input" />
-  <br>
-  <br>
-  Favorite Ice Cream: <input type="text" id="favorite_ice_cream_input" />
-  <br>
-  <br>
-  <button onclick="createUser()">Create User</button>
-  <br>
-  <br>
-  <button onclick="getUsers()">Load Users</button>
-  <div id="results"></div>
-</body>
-
-</html>
-\`\`\`
-
-
-index.js
-\`\`\`
-async function getUsers(){
-    let response = await fetch("api/getUsers")
-    let dataJson = await response.json()
-
-    document.getElementById("results").innerHTML = JSON.stringify(dataJson)
-}
-
-async function createUser(){
-    // data from html
-    let first_name = document.getElementById("first_name_input").value
-    let last_name = document.getElementById("last_name_input").value
-    let favorite_ice_cream = document.getElementById("favorite_ice_cream_input").value
-
-    let myData = {
-        first_name: first_name,
-        last_name: last_name,
-        favorite_ice_cream: favorite_ice_cream
-    }
-    // send the data to server as a "POST" request
-    const response = await fetch('api/users', {
-        method: "POST",
-        body: JSON.stringify(myData),
-        headers: {
-            'Content-Type' : 'application/json'
-        }
-    })
-}
-\`\`\``,oi=`---
-order: 9
----
-
-Cross Site Scripting Attacks
-- vulnerability that allows attackers to inject malicious scripts into web pages viewed by other users
-
-
-\`\`\`
-import * as cheerio from 'cheerio';
-import express from 'express';
-const app = express();
-
-
-const escapeHTML = str => String(str).replace(/[&<>'"]/g, 
-    tag => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        "'": '&#39;',
-        '"': '&quot;'
-      }[tag]));
-
-
-// This string mocks what a user might *try* to input on the client side of your site... 
-// you should not allow this/clean it up
-const userInputWithHTML = "<span id=userInput>Don't allow <em>tags</em> to be <strong>rendered</strong></span>"
-
-// This function mocks the unsafe way of doing this: it doesn't clean the string
-// or check if anything vulnerable is in here. When you see it rendered, you'll notice 
-// that user inputted <em> and <strong> remain
-function vulnerableAddUserInput(){
-  return \`
-  <p>
-  <strong>Here is the user input:</strong> \${userInputWithHTML}
-  </p>
-  \`
-}
-
-// use an excapeHTML function to clean the user input first
-function fixWithFunction () {
-  return \`
-  <p>
-  <strong>Here is the user input: </strong> \${escapeHTML(userInputWithHTML)}
-  </p>
-  \`
-}
-
-function fixWithInnerText() {
-  let htmlString = \`
-  <p>
-  <strong>Here is the user input: </strong> <span id='userInput1'></span>
-  \`
-
-  const parsedHTML = cheerio.load(htmlString)
-  parsedHTML("#userInput1").text(userInputWithHTML)
-  return parsedHTML.html()
-}
-
-// Below are the sections we'll be working though to learn how to avoid XSS
-app.get('/', (req, res) => {
-  res.send(\`
-  <html><body>
-  <h1> demo for xss escaping</h1>
-
-  <h2> vulnerable user input </h2>
-  \${vulnerableAddUserInput()}
-
-  <h2> fix with function </h2>
-  \${fixWithFunction()}
-
-  <h2> fix with inner HTML </h2>
-  \${fixWithInnerText()}
-  
-  </body>
-  </html>
-  \`)
-})
-
-app.listen(3000, ()=>{
-  console.log('Example app listening at http://localhost:3000')
-})
-\`\`\`
-
-
-`,si=`---
-order: 11
----
-
-\`\`\`
-demo1/
-├── routes/
-│   └── users.js
-├── public/
-│   └── index.html
-│   └── stylesheets/
-│       └── style.css
-│   └── javascripts/
-│       └── index.js
-└── app.js
-\`\`\`
-
-
-app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-import sessions from 'express-session'
-
-import usersRouter from './routes/users.js';
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-
-const oneDay = 1000 * 60 * 60 * 24
-app.use(sessions({
-    secret: "this is some secret key I am making up as9eu034htov9ny9yn3n",
-    saveUninitialized: true,
-    cookie: {maxAge: oneDay},
-    resave: false
-}))
-
-app.use('/users', usersRouter);
-
-export default app;
-\`\`\`
-
-
-users.js
-\`\`\`
-import express from 'express';
-var router = express.Router();
-
-/* GET users listing. */
-router.get('/', function(req, res, next) {
-  if(req.session.userid){
-    res.send(\`Here is the information for you (\${req.session.userid})\`)
-  } else{
-    res.status(401).send("Error: you must be logged in")
-  }
-});
-
-
-router.post('/login', (req, res) => {
-
-  if(req.body.username == "kylethayer" && req.body.password == "asdasd"){
-    req.session.userid = "kylethayer"
-    res.send("you logged in")
-  } else if(req.body.username == "anotheruser" && req.body.password == "pwd"){
-    req.session.userid = "anotheruser"
-    res.send("you logged in")
-  } else {
-    res.send("wrong login info")
-  }
-})
-
-router.post('/logout', (req, res) => {
-  req.session.destroy()
-  res.send("you are logged out")
-})
-
-export default router;
-\`\`\`
-
-
-index.html
-\`\`\`
-<html>
-
-<head>
-  <title>Express</title>
-  <link rel="stylesheet" href="/stylesheets/style.css">
-  <script src="javascripts/index.js"><\/script>
-</head>
-
-<body>
-  <h1>Express</h1>
-  <p>Welcome to Express</p>
-  <a href="/users/">Get your user info</a>
-  <h3>login</h3>
-  Username: <input type=text id="username_input"></input><br>
-  Password: <input type=text id="password_input"></input>
-  <button onclick="login()">Log in</button> 
-  <button onclick="logout()">Log out</button>
-  <div id="results"></div>
-</body>
-
-</html>
-\`\`\`
-
-
-index.js
-\`\`\`
-async function login(){
-    let username = document.getElementById("username_input").value
-    let password = document.getElementById("password_input").value
-    let loginData = {
-        username: username,
-        password: password
-    } 
-    let response = await fetch(
-        "/users/login",
-        {
-            method: "POST",
-            body: JSON.stringify(loginData),
-            headers: {
-                'Content-Type': 'application/json'
-              }
-        }
-    );
-    let responesText = await response.text();
-    document.getElementById("results").innerText = responesText;
-}
-
-async function logout(){
-    let response = await fetch(
-        '/users/logout',
-        {
-            method: "POST"
-        }
-    )
-    let responesText = await response.text();
-    document.getElementById("results").innerText = responesText;
-}
-\`\`\`
-
-
-### Microsoft Azure auth
-
-\`\`\`
-// 	npm install https://gitpkg.now.sh/kylethayer/ms-identity-javascript-nodejs-tutorial-msal-node-v2-/Common/msal-node-wrapper?main
-// (for mac install, you might need to put quotes around the package name)
-
-import WebAppAuthProvider from 'msal-node-wrapper'
-
-const authConfig = {
-    auth: {
-   	clientId: "Client ID or Application ID HERE",
-    	authority: "https://login.microsoftonline.com/Paste_the_Tenant_directory_ID_Here",
-    	clientSecret: "Client or Application secret here (NOT THE 'secret id', but the 'secret value')",
-    	redirectUri: "/redirect"
-    },
-	system: {
-    	loggerOptions: {
-        	loggerCallback(loglevel, message, containsPii) {
-            	console.log(message);
-        	},
-        	piiLoggingEnabled: false,
-        	logLevel: 3,
-    	}
-	}
-};
-...
-app.enable('trust proxy')
-...
-app.use(sessions(...))
-
-const authProvider = await WebAppAuthProvider.WebAppAuthProvider.initialize(authConfig);
-app.use(authProvider.authenticate());
-...
-app.get('/signin', (req, res, next) => {
-   	 return req.authContext.login({
-   		 postLoginRedirectUri: "/", // redirect here after login
-   	 })(req, res, next);
-    
-});
-app.get('/signout', (req, res, next) => {
-   	 return req.authContext.logout({
-   		 postLogoutRedirectUri: "/", // redirect here after logout
-   	 })(req, res, next);
-    
-});
-app.use(authProvider.interactionErrorHandler());
-\`\`\``,ci=`---
-order: 13
----
-
-\`\`\`
-demo/
-├── routes/
-│   └── api/
-│       └── v1/
-│           └── apiv1.js
-│           └── controllers/
-│               └─ users.js
-├── public/
-│   └── index.html
-│   └── stylesheets/
-│       └── style.css
-│   └── javascripts/
-│       └── index.js
-├── models.js
-└── app.js
-\`\`\`
-
-app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-
-import apiv1Router from './routes/api/v1/apiv1.js'
-
-import models from './models.js'
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use((req, res, next) => {
-    req.models = models
-    next()
-})
-
-app.use('/api/v1', apiv1Router)
-
-export default app;
-\`\`\`
-
-models.js
-\`\`\`
-import mongoose from "mongoose"
-
-const models = {}
-
-console.log("Trying to connect to mongodb")
-await mongoose.connect("mongodb+srv://amelialx99:DgBDwhe7oQWZuKup@cluster0.i36zdqv.mongodb.net/playlists")
-
-console.log("successfully connected to mongodb")
-
-const userSchema = new mongoose.Schema({
-    username: String,
-    favorite_bands: [String]
-})
-
-models.User = mongoose.model("User", userSchema)
-
-const playlistSchema = new mongoose.Schema({
-    title: String,
-    songs: String,
-    user: {type: mongoose.Schema.Types.ObjectId, ref: "User"}
-})
-
-models.Playlist = mongoose.model("Playlist", playlistSchema)
-
-console.log("successfully created database models")
-
-export default models
-\`\`\`
-
-apiv1.js
-\`\`\`
-import express from 'express'
-const router = express.Router()
-
-import usersRouter from './controllers/users.js'
-import playlistsRouter from './controllers/playlists.js'
-
-router.use('/users', usersRouter)
-router.use('/playlists', playlistsRouter)
-
-export default router
-\`\`\`
-
-users.js
-\`\`\`
-import express from 'express'
-const router = express.Router()
-
-router.get('/', async (req, res) => {
-    try{
-        let allUsers = await req.models.User.find()
-        res.json(allUsers)
-    } catch(err){
-        console.log("error", err)
-        res.status(500).json({status: "server error"})
-    }
-})
-
-router.post('/', async (req, res) => {
-    try{
-        const username = req.body.username
-        let newUser = new req.models.User({
-            username: username
-        })
-
-        await newUser.save()
-
-        res.json({status: 'success'})
-    } catch(err){
-        console.log("error", err)
-        res.status(500).json({status: "server error"})
-    }
-})
-
-router.delete('/', async (req, res) => {
-    let userId = req.body.userId
-
-    // delete all playlists for the user, then the user itself
-    await req.models.Playlist.deleteMany({user: userId})
-    await req.models.User.deleteOne({_id: userId})
-
-    res.send({status: "success"})
-})
-
-router.post('/bands', async (req, res) => {
-    let userId = req.body.userId
-    let band = req.body.band
-
-    // find the right user
-    let user = await req.models.User.findById(userId)
-
-    // update with the new band (if it wasn't already there)
-    if(!user.favorite_bands.includes(band)){
-        user.favorite_bands.push(band)
-    }
-
-    // save
-    await user.save()
-    res.json({status: 'success'})
-    // TODO: catch errors
-})
-
-export default router
-\`\`\`
-
-index.html
-\`\`\`
-<html>
-
-<head>
-  <title>Info upload</title>
-  <link rel="stylesheet" href="/stylesheets/style.css">
-  <script src="javascripts/index.js" ><\/script>
-</head>
-
-<body>
-  <h1>Playlist</h1>
-  <h2>Add User</h2>
-  Name: <input id="name_input" type=text />
-  <br>
-  <button onclick = "addUser()">Add User</button>
-  <div id="results"></div>
-
-  <hr>
-  <h2>All users</h2>
-  <button onclick="loadUsers()">Load Users</button>
-  <div id="allusersdiv">
-    click "Load Users" to see users
-  </div>
-
-</body>
-
-</html>
-\`\`\`
-
-index.js
-\`\`\`
-async function addUser(){
-    let name = document.getElementById("name_input").value
-
-    await fetch("/api/v1/users", {
-        method: "POST",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({username: name})
-    })
-}
-
-async function loadUsers(){
-    document.getElementById("allusersdiv").innerText = "loading..."
-
-    let response = await fetch("/api/v1/users")
-    let usersJson = await response.json()
-
-    let usersHTML = usersJson.map(userInfo => {
-        return \`
-        <hr>
-        <div>
-            <h3>
-                Username: \${userInfo.username}
-                <button onclick="deleteUser('\${userInfo._id}')">Delete</button>
-            </h3>
-            <strong>Favorite Bands:</strong> \${userInfo.favorite_bands ? userInfo.favorite_bands.join(", ") : ""} <br>
-            <strong>Add Band:</strong> <input type="text" id="add_band_text_\${userInfo._id}" />
-            <button onclick="addBand('\${userInfo._id}')">Add Band</button>
-
-            <h3>Playlists</h3>
-            <div id="playlist_div_\${userInfo._id}">Loading playlists...</div>
-
-            <h3>Add Playlist</h3>
-            <strong>Title:</strong> <input type="text" id="add_playlist_title_text_\${userInfo._id}" /> <br>
-            <strong>Songs:</strong> <input type="text" id="add_playlist_song_text_\${userInfo._id}" /> <br>
-            <button onclick="addPlaylist('\${userInfo._id}')">Add Playlist</button>
-        </div>
-        \`
-    }).join("<hr>")
-
-    document.getElementById("allusersdiv").innerHTML = usersHTML 
-
-    usersJson.forEach(userInfo => {
-        loadPlaylistsForUser(userInfo._id)
-    })
-}
-
-async function loadPlaylistsForUser(userId){
-    // get playlists for that user
-    let response = await fetch("/api/v1/playlists?userId=" + userId)
-    let playlistJSON = await response.json()
-
-    // add html to the right div for that user
-    let playlistHTML = playlistJSON.map(playalistInfo => {
-        return \`
-        <div>
-            <h4>Playlist: \${playalistInfo.title}</h4>
-            <strong>Songs:</strong> \${playalistInfo.songs}
-        </div>
-        \`
-    }).join("")
-
-    document.getElementById("playlist_div_" + userId).innerHTML = playlistHTML
-
-}
-
-async function addPlaylist(id){
-    let title = document.getElementById("add_playlist_title_text_" + id).value
-    let songs = document.getElementById("add_playlist_song_text_" + id).value
-
-    await fetch("/api/v1/playlists", {
-        method: "POST",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            title: title,
-            songs: songs,
-            userId: id
-        })
-    })
-
-}
-
-async function addBand(id){
-    let bandToAdd = document.getElementById("add_band_text_" + id).value
-
-    await fetch("/api/v1/users/bands", {
-        method: "POST",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            userId: id,
-            band: bandToAdd
-        })
-    })
-}
-
-async function deleteUser(id){
-    await fetch("/api/v1/users", {
-        method: "DELETE",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            userId: id
-        })
-    })
-}
-\`\`\``,li=`---
-order: 12
----
-
-\`\`\`
-demo/
-├── routes/
-│   └── api/
-│       └── v1/
-│           └── apiv1.js
-│           └── controllers/
-│               └─ users.js
-├── public/
-│   └── index.html
-│   └── stylesheets/
-│       └── style.css
-│   └── javascripts/
-│       └── index.js
-├── models.js
-└── app.js
-\`\`\`
-
-app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-
-import apiv1Router from './routes/api/v1/apiv1.js'
-
-import models from './models.js'
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use((req, res, next) => {
-    req.models = models
-    next()
-})
-
-app.use('/api/v1', apiv1Router)
-
-export default app;
-\`\`\`
-
-models.js
-\`\`\`
-import mongoose from "mongoose"
-
-const models = {}
-
-console.log("Tryin to connect to mongodb")
-await await mongoose.connect("mongodb+srv://<username>:<pw>@cluster0.i36zdqv.mongodb.net/playlists")
-
-console.log("successfully connected to mondogb")
-
-const userSchema = new mongoose.Schema({
-    username: String,
-    favorite_bands: [String]
-})
-
-models.User = mongoose.model("User", userSchema)
-
-console.log("successfully created db")
-
-export default models
-\`\`\`
-
-apiv1.js
-\`\`\`
-import express from 'express'
-const router = express.Router()
-
-import usersRouter from './controllers/users.js'
-
-router.use('/users', usersRouter)
-
-export default router
-\`\`\`
-
-users.js
-\`\`\`
-import express from 'express'
-const router = express.Router()
-
-router.get('/', async (req, res) => {
-    try {
-        let allUsers = await req.models.User.find()
-        res.json(allUsers)
-    } catch(error) {
-        console.log("error", err)
-        res.status(500).json({status: "server error"})
-    }
-})
-
-router.post('/', async (req, res) => {
-    try {
-        const username = req.body.username
-
-        let newUser = new req.models.User({
-            username: username
-        })
-    
-        await newUser.save()
-
-        res.json({status: 'success'})
-    } catch(error) {
-        console.log("error", err)
-        res.status(500).json({status: "server error"})
-    }
-})
-
-router.post('/bands', async (req, res) => {
-    let userId = req.body.userId
-    let band = req.body.band
-
-    // find the right user
-    let user = await req.models.User.findById(userId)
-
-    // update with the new band
-    if(!user.favorite_bands.includes(band)){
-        user.favorite_bands.push(band)
-    }
-
-    // save
-    await user.save()
-    res.json({status: 'success'})
-})
-
-export default router
-\`\`\`
-
-index.html
-\`\`\`
-<html>
-
-<head>
-  <title>Info upload</title>
-  <link rel="stylesheet" href="/stylesheets/style.css">
-  <script src="javascripts/index.js" ><\/script>
-</head>
-
-<body>
-  <h1>Playlist</h1>
-  <h2>Add User</h2>
-  Name: <input id="name_input" type=text />
-  <br>
-  <button onclick = "addUser()">Add User</button>
-  <div id="results"></div>
-
-  <hr>
-  <h2>All users</h2>
-  <button onclick="loadUsers()">Load Users</button>
-  <div id="allusersdiv">
-    click "Load Users" to see users
-  </div>
-
-</body>
-
-</html>
-\`\`\`
-
-index.js
-\`\`\`
-async function addUser(){
-    let name = document.getElementById("name_input").value
-
-    await fetch("/api/v1/users", {
-        method: "POST",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({username: name})
-    })
-}
-
-async function loadUsers(){
-    document.getElementById("allusersdiv").innerText = "loading..."
-
-    let response = await fetch("/api/v1/users")
-    let usersJson = await response.json()
-
-    let usersHTML = usersJson.map(userInfo => {
-        return \`
-        <hr>
-        <div>
-            <h3>
-                Username: \${userInfo.username}
-                <button onclick="deleteUser('\${userInfo._id}')">Delete</button>
-            </h3>
-            <strong>Favorite Bands:</strong> \${userInfo.favorite_bands ? userInfo.favorite_bands.join(", ") : "" } <br>
-            <strong>Add Band:</strong> <input type="text" id="add_band_text_\${userInfo._id}" />
-            <button onclick="addBand('\${userInfo._id}')">Add Band</button>
-
-            <h3>Playlists</h3>
-            <div id="playlist_div_\${userInfo._id}">Loading playlists...</div>
-
-            <h3>Add Playlist</h3>
-            <strong>Title:</strong> <input type="text" id="add_playlist_title_text_\${userInfo._id}" /> <br>
-            <strong>Songs:</strong> <input type="text" id="add_playlist_song_text_\${userInfo._id}" /> <br>
-            <button onclick="addPlaylist('\${userInfo._id}')">Add Playlist</button>
-        </div>
-        \`
-    }).join("<hr>")
-
-    document.getElementById("allusersdiv").innerHTML = usersHTML 
-
-    usersJson.forEach(userInfo => {
-        loadPlaylistsForUser(userInfo._id)
-    })
-}
-
-async function loadPlaylistsForUser(userId){
-    // get playlists for that user
-    let response = await fetch("/api/v1/playlists?userId=" + userId)
-    let playlistJSON = await response.json()
-
-    // add html to the right div for that user
-    let playlistHTML = playlistJSON.map(playalistInfo => {
-        return \`
-        <div>
-            <h4>Playlist: \${playalistInfo.title}</h4>
-            <strong>Songs:</strong> \${playalistInfo.songs}
-        </div>
-        \`
-    }).join("")
-
-    document.getElementById("playlist_div_" + userId).innerHTML = playlistHTML
-
-}
-
-async function addPlaylist(id){
-    let title = document.getElementById("add_playlist_title_text_" + id).value
-    let songs = document.getElementById("add_playlist_song_text_" + id).value
-
-    await fetch("/api/v1/playlists", {
-        method: "POST",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            title: title,
-            songs: songs,
-            userId: id
-        })
-    })
-
-}
-
-async function addBand(id){
-    let bandToAdd = document.getElementById("add_band_text_" + id).value
-
-    await fetch("/api/v1/users/bands", {
-        method: "POST",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            userId: id,
-            band: bandToAdd
-        })
-    })
-}
-
-async function deleteUser(id){
-    await fetch("/api/v1/users", {
-        method: "DELETE",
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            userId: id
-        })
-    })
-}
-\`\`\``,ui=`---
-order: 14
----
-
-How does our view (browser) get live updates? (e.g., new posts, chat messages)
-- One solution is **polling**, that is, keeping sending a request to the server asking "ifs there anything new?"
-
-websockets
-- create a connection where messages can be sent at any time in either direction
-
-
-app.js
-\`\`\`
-import express from 'express'
-import enableWs from 'express-ws'
-
-const app = express()
-enableWs(app)
-
-// track websocket connections
-let socketCounter = 1
-let allSockets = []
-
-app.ws('/chatSocket', (ws, res) => {
-    const mySocketNum = socketCounter
-    socketCounter++
-    console.log(\`user \${mySocketNum} connected\`)
-
-    // add this ws to the global array tracking all websockets
-    allSockets.push(ws)
-
-    ws.on('message', (chat) => {
-        console.log(\`chat (user \${mySocketNum}): \${chat}\`)
-        allSockets.forEach(socket => {
-            socket.send(mySocketNum + ": " + chat)
-        })
-    })
-
-    ws.on('close', () => {
-        console.log(\`user \${mySocketNum} disconnected\`)
-        console.log("I should probably delete them from the array or something")
-    })
-})
-
-app.get('/', (req, res) => {
-    res.sendFile(process.cwd() + "/index.html")
-})
-
-app.listen(3000, () => {
-    console.log("Example app listening at http://localhost:3000")
-})
-\`\`\`
-
-index.html
-\`\`\`
-<html>
-<head>
-    <script>
-        const socketURL = "ws://localhost:3000/chatSocket"
-        let webSocket = new WebSocket(socketURL)
-
-        function sendChat() {
-            let chatMsg = document.getElementById("textInput").value
-            webSocket.send(chatMsg)
-        }
-
-        webSocket.onmessage = (event) => {
-            const chat = event.data
-            document.getElementById("output")
-                .innerText += chat + "\\n"
-        }
-    <\/script>
-</head>
-<body>
-    <h1>Web socket chat demo!</h1>
-
-    <input type="text" id="textInput" />
-    <button id="sendBtn" onclick="sendChat()">send</button>
-
-    <h3>chat history</h3>
-    <div id = "output"></div>
-</body>
-</html>
-\`\`\``,di=`---
-order: 18
----
-
-- Saving the results of a calculation or request so that in the future, those results can be reused instead of redoing the calculation or request
-	- Caching is often the best first step to make your site faster and able to handle more users
-- Benefits: Makes calculations or requests run faster (or skips them entirely)
-- Risks: The results you saved may be out of date (stale)
-- Also, some requests can’t be cached for different reasons:
-	- The response may be unique each time (e.g., generate a random number)
-	- You want the server to perform an action (e.g., POST or DELETE requests)
-	- You always want most up to date (e.g., bank account balance)
-
-
-### Caching locations
-
-![[caching.png|664]]
-
-<br>
-
-app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-import sessions from 'express-session';
-
-
-// This is a public sample test API key.
-// Don’t submit any personally identifiable information in requests made with this key.
-// Sign in to see your own test API key embedded in code samples.
-import stripeLib from 'stripe'
-const stripe = stripeLib('sk_test_BQokikJOvBiI2HlWgH4olfQ2');
-
-
-import models from './models.js'
-import itemsRouter from './routes/items.js';
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-const oneDay = 1000 * 60 * 60 * 24;
-app.use(sessions({
-    secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
-    saveUninitialized:true,
-    cookie: { maxAge: oneDay },
-    resave: false 
-}))
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use((req, res, next) =>{
-    req.models = models
-    req.stripe = stripe
-    next()
-})
-
-
-app.use('/items', itemsRouter);
-
-export default app;
-\`\`\`
-
-
-items.js
-\`\`\`
-import cache from 'memory-cache'
-import express from 'express';
-var router = express.Router();
-
-// artificially slow down the response
-async function getItemsSlow(req) {
-    const allItems = await req.models.Item.find()
-
-    const sleepSeconds = 5
-    await new Promise(r => setTimeout(r, sleepSeconds * 1000))
-
-    return allItems
-}
-
-router.get("/", async (req, res) => {
-    console.log("got a GET request for all items, first check the cache")
-
-    let allItems = cache.get("allItems")
-
-    if (allItems) {
-        console.log("cache hit: found items in my cache")
-    }
-    else {
-        console.log("cache miss: doing the slow db lookup")
-
-        // let allItems = await req.models.Item.find()
-        allItems = await getItemsSlow(req);
-        console.log("loaded items from db, saving to cache")
-        cache.put("allItems", allItems, 30 * 1000)
-    }
-
-    // res.setHeader('Cache-Control', 'public, max-age=30')
-    res.json(allItems)
-})
-
-router.post("/saveCart", async (req, res) => {
-    console.log(
-        "saving card, session is currently: ", 
-        req.session
-    )
-
-    const cartInfo = req.body
-    //TODO: validate cart info is only item ids and counts
-
-    // for some reason if I save an object (instead of string) 
-    // it gets deleted later
-    req.session.cartInfo = JSON.stringify(cartInfo)
-
-    console.log("session is now", req.session)
-
-    res.json({status: "success"})
-})
-
-router.get('/getCart', async (req, res) => {
-    if(!req.session || !req.session.cartInfo){
-        // if no session or saved cart, just return empty cart
-        res.json([])
-        return
-    }
-
-    const cartInfo = JSON.parse(req.session.cartInfo)
-
-    // add item names and prices to the cart info
-    const combinedCartInfo = await addPricesToCart(cartInfo, req.models)
-
-    res.json(combinedCartInfo)
-})
-
-async function addPricesToCart(cartInfo, models){
-    //cartInfo should start like: [{itemId: 342, itemCount: 2}, {itemId:345, itemCount: 1}, ...]
-
-    // look up in the db all the items listed in my cart
-    const cartItemIds = cartInfo.map(cartItem => cartItem.itemId)
-    const itemsInfo = await models.Item.find().where("_id").in(cartItemIds).exec()
-
-    // itemsInfo will be an array of json, like this:
-    // [{_id:342, name: "orange", price: ...}, {_id: 345, name: "apple", ...},...]
-
-    // transform itemsInfo into an object where I can look up info by the id
-    let itemsInfoById = {}
-    itemsInfo.forEach(itemInfo => {
-        itemsInfoById[itemInfo._id] = itemInfo
-    })
-
-    // itemsInfoById will look like
-    // {
-    //  342: {_id:342, name: "orange", price: ...}
-    //  345: {_id: 345, name: "apple", ...}
-    // }
-
-    // take the cartInfo, and for each item, make a new object that includes the name and price
-    const combinedCartInfo = cartInfo.map(cartItem => {
-        return {
-            itemId: cartItem.itemId, // from user cart
-            itemCount: cartItem.itemCount, // from user cart
-            name: itemsInfoById[cartItem.itemId].name, // from the db
-            price: itemsInfoById[cartItem.itemId].price // from the db
-        }
-    })
-    return combinedCartInfo
-}
-
-async function calculateOrderAmount(req){
-    // get cart info, combine with prices, calculate the total price
-    const cartInfo = JSON.parse(req.session.cartInfo)
-
-    const combinedCartInfo = await addPricesToCart(cartInfo, req.models)
-
-    const totalCost = combinedCartInfo
-        .map(item => item.price * item.itemCount) // get cost for each item type
-        .reduce((prev, curr) => prev + curr)
-
-    return totalCost
-}
-
-
-router.post('/create-payment-intent', async (req, res) => {
-    //look up the order amount
-    let orderAmount = await calculateOrderAmount(req)
-
-    // create a PaymentIntent object with the order amount
-    const paymentIntent = await req.stripe.paymentIntents.create({
-        amount: orderAmount * 100,
-        currency: "usd", // note: 'usd' is actually US cents for some reason (US dollars * 100)
-        automatic_payment_methods: {
-            enabled: true
-        }
-    })
-
-    res.send({
-        clientSecret: paymentIntent.client_secret
-    })
-})
-
-export default router;
-\`\`\``,fi=`---
-order: 16
----
-
-\`\`\`
-demo/
-├── routes/
-│   └── items.js
-├── public/
-│   └── index.html
-│   └── stylesheets/
-│   └── javascripts/
-│       └── index.js
-│       └── checkout.js
-├── models.js
-└── app.js
-\`\`\`
-
-
-app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-import sessions from 'express-session';
-
-
-// This is a public sample test API key.
-// Don’t submit any personally identifiable information in requests made with this key.
-// Sign in to see your own test API key embedded in code samples.
-import stripeLib from 'stripe'
-const stripe = stripeLib('a_key');
-
-
-import models from './models.js'
-import itemsRouter from './routes/items.js';
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-const oneDay = 1000 * 60 * 60 * 24;
-app.use(sessions({
-    secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
-    saveUninitialized:true,
-    cookie: { maxAge: oneDay },
-    resave: false 
-}))
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use((req, res, next) =>{
-    req.models = models
-    req.stripe = stripe
-    next()
-})
-
-app.use('/items', itemsRouter);
-
-export default app;
-\`\`\`
-
-models.js
-\`\`\`
-import mongoose from "mongoose";
-
-let models = {};
-
-console.log("connecting to mongodb");
-// Put your MongoDB Atlas connection string in, or
-await mongoose.connect('mongodb+srv://amelialx99:DgBDwhe7oQWZuKup@cluster0.i36zdqv.mongodb.net/storeDemo');
-console.log("connected to mongodb");
-
-//Add schemas and models
-const itemSchema = new mongoose.Schema({
-    name: String,
-    price: Number
-})
-
-models.Item = mongoose.model("Item", itemSchema)
-
-console.log("finished creating models");
-
-export default models;
-\`\`\`
-
-index.js
-\`\`\`
-async function init(){
-    loadItems();
-}
-
-let allItemIds = []
-
-async function loadItems(){
-  document.getElementById("allitemsdiv").innerHTML = "Loading...";
-
-  //load items from server
-  let response = await fetch("/items");
-  let itemsJson = await response.json();
-
-  allItemIds = itemsJson.map(itemInfo => itemInfo._id);
-
-  //display users
-  let itemsHTML = itemsJson.map(itemInfo => {
-      return \`
-      <hr>
-      <div>
-          <h3>Item: \${itemInfo.name}</h3>
-          <strong>Price: </strong>$<span id="item_price_\${itemInfo._id}">\${itemInfo.price}</span><br>
-          <strong>How many do you want?</strong> <input type="number" id="item_num_\${itemInfo._id}" value=0 /> 
-      </div>\`
-  }).join("<hr>")
-
-  document.getElementById("allitemsdiv").innerHTML = itemsHTML;
-
-}
-
-async function checkout(){
-  let cartInfo = allItemIds.map(itemId => {
-      return {
-          itemId: itemId,
-          itemCount: document.getElementById(\`item_num_\${itemId}\`).value,
-      }
-  })
-
-  cartInfo = cartInfo.filter(itemInfo => itemInfo.itemCount > 0)
-
-  let response = await fetch(
-      "/items/saveCart",
-      {
-          method: "POST",
-          body: JSON.stringify(cartInfo),
-          headers: {'Content-Type': 'application/json'}
-      }
-  );
-
-  //once cart is saved, redirect to the checkout page
-  location.href = "/checkout.html"
-}
-\`\`\`
-
-checkout.js
-\`\`\`
-let totalCost = 0;
-
-async function init(){
-    await loadCart();
-
-    if(totalCost > 0){
-      document.getElementById("payment-div").style.display=""
-      // call functions from Stripe Custom Flow tutorial: https://stripe.com/docs/payments/quickstart
-      initialize();
-      checkStatus();
-    }
-}
-
-async function loadCart(){
-    document.getElementById("yourcartdiv").innerHTML = "Loading...";
-
-    //load items from server
-    let response = await fetch("/items/getCart");
-    let cartJson = await response.json();
-
-    //display cart items
-
-    let cartHTML = cartJson.map(itemInfo => {
-        totalCost += itemInfo.price * itemInfo.itemCount;
-        
-        return \`
-        <hr>
-        <div>
-            <h3>Item: \${itemInfo.name}</h3>
-            <strong>Price: </strong>$\${itemInfo.price}<br>
-            <strong>Count</strong> \${itemInfo.itemCount}
-        </div>\`
-    }).join("<hr>")
-    
-    document.getElementById("yourcartdiv").innerHTML = cartHTML;
-    document.getElementById("total_price").innerText = totalCost;
-}
-
-
-// From Stripe Custom Flow tutorial: https://stripe.com/docs/payments/quickstart
-// changed endpoint to: "/items/create-payment-intent
-
-// This is a public sample test API key.
-// Don’t submit any personally identifiable information in requests made with this key.
-// Sign in to see your own test API key embedded in code samples.
-const stripe = Stripe("pk_test_TYooMQauvdEDq54NiTphI7jx");
-
-// The items the customer wants to buy
-const items = [{ id: "xl-tshirt" }];
-
-let elements;
-
-// initialize();
-// checkStatus();
-
-document
-  .querySelector("#payment-form")
-  .addEventListener("submit", handleSubmit);
-
-// Fetches a payment intent and captures the client secret
-async function initialize() {
-  const response = await fetch("/items/create-payment-intent", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ items }),
-  });
-  const { clientSecret } = await response.json();
-
-  const appearance = {
-    theme: 'stripe',
-  };
-  elements = stripe.elements({ appearance, clientSecret });
-
-  const paymentElementOptions = {
-    layout: "tabs",
-  };
-
-  const paymentElement = elements.create("payment", paymentElementOptions);
-  paymentElement.mount("#payment-element");
-}
-
-async function handleSubmit(e) {
-  e.preventDefault();
-  setLoading(true);
-
-  const { error } = await stripe.confirmPayment({
-    elements,
-    confirmParams: {
-      // Make sure to change this to your payment completion page
-      return_url: "http://localhost:3000/checkout.html",
-    },
-  });
-
-  // This point will only be reached if there is an immediate error when
-  // confirming the payment. Otherwise, your customer will be redirected to
-  // your \`return_url\`. For some payment methods like iDEAL, your customer will
-  // be redirected to an intermediate site first to authorize the payment, then
-  // redirected to the \`return_url\`.
-  if (error.type === "card_error" || error.type === "validation_error") {
-    showMessage(error.message);
-  } else {
-    showMessage("An unexpected error occurred.");
-  }
-
-  setLoading(false);
-}
-
-// Fetches the payment intent status after payment submission
-async function checkStatus() {
-  const clientSecret = new URLSearchParams(window.location.search).get(
-    "payment_intent_client_secret"
-  );
-
-  if (!clientSecret) {
-    return;
-  }
-
-  const { paymentIntent } = await stripe.retrievePaymentIntent(clientSecret);
-
-  switch (paymentIntent.status) {
-    case "succeeded":
-      showMessage("Payment succeeded!");
-      break;
-    case "processing":
-      showMessage("Your payment is processing.");
-      break;
-    case "requires_payment_method":
-      showMessage("Your payment was not successful, please try again.");
-      break;
-    default:
-      showMessage("Something went wrong.");
-      break;
-  }
-}
-
-// ------- UI helpers -------
-
-function showMessage(messageText) {
-  const messageContainer = document.querySelector("#payment-message");
-
-  messageContainer.classList.remove("hidden");
-  messageContainer.textContent = messageText;
-
-  setTimeout(function () {
-    messageContainer.classList.add("hidden");
-    messageContainer.textContent = "";
-  }, 4000);
-}
-
-// Show a spinner on payment submission
-function setLoading(isLoading) {
-  if (isLoading) {
-    // Disable the button and show a spinner
-    document.querySelector("#submit").disabled = true;
-    document.querySelector("#spinner").classList.remove("hidden");
-    document.querySelector("#button-text").classList.add("hidden");
-  } else {
-    document.querySelector("#submit").disabled = false;
-    document.querySelector("#spinner").classList.add("hidden");
-    document.querySelector("#button-text").classList.remove("hidden");
-  }
-}
-\`\`\``,pi=`---
-order: 15
----
-
-### Forward Proxy
-
-A server that sits between a client (like your computer) and the internet. Forwards your requests to websites and sends the responses back to you. It hides the client from the server.
-
-Uses:
-- Security (firewalls)
-- Anonymity (VPNs, or hackers)
-- [[Caching]]
-
-
-### Reverse Proxy
-
-A server that sits in front of web servers. It receives requests from clients and forwards them to the appropriate backend server. It hides the server from the client.
-
-Benefits:
-- Transparent to client
-- Scalable
-
-
-### Microservices
-
-What are they good at?
-- Scaling different parts of your app up or down
-- Letting individuals teams choose their own favorite technology
-	- Maybe the /login team loves C# and the /getAllVideosForUser team loves JavaScript… with microservices, you can let each group choose
-- Troubleshooting/rollouts/rollbacks are by endpoint
-
-
-#### set environment variables before running npm start (mac)
-
-\`\`\`
-export DEBUG="express:* express-starter:server"
-export DEBUG="http-proxy-middleware* node server.js"
-
-export PORT=3000
-\`\`\`
-> macbook has airplay on port 5000, turn off in setting first
-
-
-#### Load Balancing Proxy
-
-\`\`\`
-import request from 'request';
-
-const servers = ['http://localhost:6001', 'http://localhost:6002' ];
-let cur_server_index = 0;
-app.use('/api/square', (req, res) => {
-  try {
-  	cur_server_index = (cur_server_index  + 1) % servers.length;
-  	req.pipe(request({ url: servers[cur_server_index] + req.originalUrl })).pipe(res);
-  } catch (error) {
-	console.log("error in /api/square:" + error)
-	res.status(500).json({status: "error", error: error});
-  }
-})
-\`\`\`
-
-
-\`\`\`
-microservices/
-├── express-reverse-proxy/
-│   └── app.js
-├── express-reverse-double/
-│   └── app.js
-├── express-reverse-square/
-│   └── app.js
-└── react-client/
-\`\`\`
-
-
-express-reverse-proxy/app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-import { createProxyMiddleware } from 'http-proxy-middleware'
-import request from 'request'
-
-import usersRouter from './routes/users.js';
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser()); 
-
-app.use('/users', usersRouter);
-
-app.get('/api/double', createProxyMiddleware({
-    target: 'http://localhost:5000'
-}))
-
-const servers = ['http://localhost:6001', 'http://localhost:6002']
-let cur_server_index = 0
-app.get('/api/square', (req, res) => {
-    try {
-        cur_server_index = (cur_server_index + 1) % servers.length
-        req
-            .pipe(request({
-                url: servers[cur_server_index] + req.originalUrl
-            }))
-            .pipe(res)
-    } catch (err) {
-        console.log("Error in /api/square: ", err)
-        res.status(500).json({ status: "error", error: err })
-    }
-})
-
-app.use('/*', createProxyMiddleware({
-    target: 'http://localhost:4000',
-    pathRewrite: (path, req) => req.baseUrl,
-    changeOrigin: true
-}))
-
-
-export default app;
-\`\`\`
-
-
-express-service-double/app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-
-import usersRouter from './routes/users.js';
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use('/users', usersRouter);
-
-app.get('/api/double', (req, res) => {
-    let num = req.query.num
-    let doubled = num * 2
-    res.send("" + doubled)
-})
-
-export default app;
-\`\`\`
-
-express-service-square/app.js
-\`\`\`
-import express from 'express';
-import path from 'path';
-import cookieParser from 'cookie-parser';
-import logger from 'morgan';
-
-import usersRouter from './routes/users.js';
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-var app = express();
-
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.use('/users', usersRouter);
-
-app.get('/api/square', (req, res) => {
-    let num = req.query.num
-    let squared = num * num
-    res.send("" + squared)
-})
-
-export default app;
-\`\`\`
-
-
-
-![[5-12demo.png|650]]`,mi=`---
-order: 17
----
-
-### NON-automated testing
-
-- Click around and try things yourself!
-- Manual testing (team): usually has a list of things to click through
-- User (research) testing: give users your site and let them click around
-
-
-### Automated Testing of Code
-
-- Definition: Automated tests are additional code that tests the code of a project
-	- This includes how things should go correctly AND incorrectly
-- Types of Tests
-	- [[Unit Testing|Unit tests]]: test ONE thing
-	- Integration Tests: isolate and test code that calls other code, for example, is this code connecting to the db?
-	- System Tests/E2E Tests: test the overall system; E2E is the flow end-to-end, System is in the context of a prod-like environment
-	- Stress Tests: test what happens when parts of the system fail
-- Strategies:
-	- Running Tests: Continuous Integration Testing
-	- How do we know our tests are right?
-		- Code Coverage
-		- We don’t know (Skype/postmortems/rollbacks)
-	- Best practices:
-		- When something breaks in prod, the fix should include a test that would have caught that change/error
-		- CI/CD testing: on PR, if something new is broken, block merge
-
-<br>
-\`npm install --save-dev <package>\`
-- Installs the package as a **development dependency**.
-- Adds it to the \`"devDependencies"\` section in \`package.json\`.
-- Used when the package is **only needed during development** (e.g. for testing, building, or linting).
-
-\`npm test\` run test in project
-<br>
-app.test.js
-\`\`\`
-import { assert } from 'chai'
-import request from 'supertest'
-
-import app from '../app.js'
-
-describe('Static server', () => {
-    it('should return index.html if it is requested', async () => {
-        const res = await request(app).get('/index.html')
-
-        assert.equal(res.statusCode, 200)
-
-        assert.include(
-            res.text,
-            '<script src="javascripts/index.js"><\/script>',
-            "body has html code we recognize from index.html"
-        )
-    })
-
-    it("should return 404 for a non-existing file", async() => {
-        const res = await request(app).get("/fdmaifodamsf.html")
-        assert.equal(res.statusCode, 404)
-    })
-})
-\`\`\`
-
-example.test.js
-\`\`\`
-import assert from 'assert'
-
-describe('DemoTest', () => {
-    it('should say 2+2 = 4', () => {
-        assert.equal(2+2, 4)
-    })
-
-    it("should say 4+4 = 8", () => {
-        assert.equal(4+4, 8)
-    })
-
-        it("should say 1+1 = 3", () => {
-        assert.equal(1+1, 3)
-    })
-})
-\`\`\`
-
-items.test.js
-\`\`\`
-import { assert } from 'chai'
-import request from 'supertest'
-
-import app from '../app.js'
-
-describe('Items integration test (with database)', () => {
-    it('should get items from the db for GET items', async () => {
-        const res = await request(app).get('/items')
-
-        assert.equal(res.statusCode, 200)
-        assert.equal(res.type, 'application/json')
-
-        assert.isArray(res.body)
-        assert.include(res.body[0], {
-            name: "apple", 
-            price: 2.99
-        })
-    })
-})
-\`\`\`
-
-package.json
-\`\`\`
-{
-  "name": "express-starter",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "start": "node ./bin/www",
-    "test": "mocha"
-  },
-  "dependencies": {
-    "cookie-parser": "~1.4.4",
-    "debug": "~2.6.9",
-    "express": "^4.19.2",
-    "express-session": "^1.17.2",
-    "mongoose": "^6.0.11",
-    "morgan": "~1.9.1",
-    "stripe": "^9.0.0"
-  },
-  "devDependencies": {
-    "mocha": "^11.4.0"
-  }
-}
-\`\`\``,hi=`---
-order: 19
----
-
-#### Run a docker container
-
-\`\`\`
-docker run hello-world
-\`\`\`
-Just prints out hello world (good for testing if Docker is working)
-
-\`\`\`
-docker ps
-\`\`\`
-See what is running
-Add “-a” to include stopped containers
-
-\`\`\`
-docker rm CONTAINER_NAME
-\`\`\`
-Remove a docker container
-
-\`\`\`
-docker run -it ubuntu
-\`\`\`
-Run the ubuntu Linux operating system
-Note: “-it” means to run it as an interactive terminal 
-
-\`\`\`
-docker run -p 80:80 nginx
-\`\`\`
-nginx is a popular static web server
-Note: by default, a container is closed to traffic on all ports. 
-- “-p 80:80” says: for traffic coming in on port 80, send it to port 80 inside the container
-
-
-### Docker demo
-
-\`\`\`
-FROM nginx
-COPY . /usr/share/nginx/html
-\`\`\`
-
-The “Dockerfile” is a definition for a docker container.
-It consists of a set of steps, starting “FROM” a specific docker container, and then running additional steps (e.g., copying files) to set up the container the way you want it.
-
-
-### demos
-
-#### nginx/html
-
-\`\`\`
-demo/
-├── index.html
-└── Dockerfile
-\`\`\`
-
-Dockerfile
-\`\`\`
-FROM nginx
-COPY . /usr/share/nginx/html
-\`\`\`
-
-\`\`\`
-docker build -t amelial9/dockerdemo .
-docker run -d -p 80:80 amelial9/dockerdemo
-\`\`\`
-
-
-#### nodedemo
-
-\`\`\`
-demo/
-├── one-of-the-prev-demos
-└── Dockerfile
-\`\`\`
-
-Dockerfile
-\`\`\`
-FROM node
-
-# equivalent to cd /app
-WORKDIR /app
-
-COPY package.json package-lock.json ./
-RUN npm install
-
-COPY . .
-
-EXPOSE 3000
-
-ENTRYPOINT ["npm", "start"]
-\`\`\`
-
-\`\`\`
-docker build -t amelial9/node-app .
-docker run -d -p 4000:3000 amelial9/node-app
-\`\`\`
-`,gi=`---
-order: 0
----
-
-#### variable types
-
-\`\`\`
-bool
-Int, UInt: size inferred by platform
-Float, Double
-Character, String
-\`\`\`
-
-
-#### opereators
-
-\`\`\`
-+ - * / (but not %)
-+= -= *= /= (but not %= ++ or --)
-\`\`\`
-
-
-#### variable declaration
-
-constants: let
-variables: var
-
-
-#### control flow
-
-###### if
-
-\`\`\`
-var temperatureInFahrenheit = 30
-if temperatureInFahrenheit <= 32 {
-  print("It's very cold. Consider wearing a scarf.")
-}
-else if temperatureInFahrenheit > 80 {
-  print("Holy crud! It's hot!")
-}
-else {
-  print("Quit yer whinin'.")
-}
-\`\`\`
-
-
-###### switch
-
-\`\`\`
-let temp = 30
-switch temp {
-  case 0:
-    print("Brr! Freezing!")
-  case 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-       11, 12, 13, 14, 15, 16, 17, 18:
-    print("Still damn cold!")
-  default:
-    print("Meh")
-}
-\`\`\`
-
-
-###### while & repeat while
-
-\`\`\`
-var index : Int = 0
-while index < 5 {
-  print("This is the \\(index)th time I've said this")
-  index += 1
-}
-
-var anotherIndex : Int = 0
-repeat {
-  print("This is the \\(index)th time I've said this")
-  anotherIndex += 1
-} while anotherIndex < 5
-\`\`\`
-
-
-#### composite types
-
-###### arrays
-
-\`\`\`
-var shoppingList : [String] =
-  ["catfish", "water", "tulips", "blue paint"]
-shoppingList[1] = "bottle of water"
-print("I bought a \\(shoppingList[1])")
-print("She bought \\(shoppingList)")
-    
-// Use for-in over an array
-let names = ["Alice", "Bob", "Mallory", "Eve", "Trent"]
-for name in names {
-  print("Hello, \\(name)!")
-}
-\`\`\`
-
-
-###### dictionaries
-
-\`\`\`
-var occupations = [
-    "Malcolm": "Captain",
-    "Kaylee": "Mechanic",
-]
-occupations["Jayne"] = "Public Relations"
-let malJob = occupations["Malcolm"]
-print("Mal is the \\(malJob)")
-print("People work as \\(occupations)")
-    
-var explore = [ 4.5 : "StringValue" ]
-print("Can we key by doubles? \\(explore[4.5])")
-    
-// Use for-in over dictionaries
-for (key, value) in occupations {
-  print("\\(key) is the \\(value)")
-}
-\`\`\`
-
-
-###### enums
-
-\`\`\`
-enum CompassPoint {
-    case North
-    case South
-    case East
-    case West
-}
-enum Planet {
-    case Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune
-}
-    
-var direction = CompassPoint.North
-switch direction {
-    case .North: print("Brrr cold")
-    case .South: print("Watch out for penguins")
-    case .West : print("Where rises the Sun")
-    case .East : print("Where sets the Sun")
-}
-\`\`\`
-
-
-###### tuples
-
-unnamed grouping of values
-\`\`\`
-var city = ("Seattle", "Washington", 5000000)
-var person = ("Teresa", "Nguyen", 39)
-var ssi = city
-ssi = person
-    // Structurally typed!
-print(ssi)
-print(ssi.0)
-\`\`\`
-
-
-#### functions
-
-\`\`\`
-func sayHello(personName : String) -> String {
-    return "Hello, \\(personName)"
-}
-print(sayHello(personName: "Fred"))
-\`\`\`
-
-
-###### nested functions
-
-\`\`\`
-func chooseStepFunction(backwards: Bool) -> (Int) -> Int {
-    func stepForward(input: Int) -> Int { return input + 1 }
-    func stepBackward(input: Int) -> Int { return input - 1 }
-    return backwards ? stepBackward : stepForward
-}
-var currentValue = -2
-let moveNearerToZero = chooseStepFunction(backwards: currentValue > 0)
-while currentValue != 0 {
-    print("\\(currentValue)... ")
-    currentValue = moveNearerToZero(currentValue)
-}
-print("zero!")
-// -2...
-// -1...
-// zero!
-\`\`\``,_i=`---
-order: 1
----
-
-_macros_: the ability to write a source-level construct
-
-
-#### Two kinds of macros
-
-_syntactic_\xA0macros (C, C++ [[Modules, C Preprocessor#C Preprocessor Intro|preprocessor]])
-	simple text drop-in replacement
-	little to no compiler support
-	potentially itself a source of bugs
-_semantic_\xA0macros (Lisp, Scheme, etc)
-	fully checked and understood by the compiler
-	verified correct
-	this is Swift's implementation
-
-
-#### Swift macro types
-
-_freestanding_\xA0macros
-	\`#\`-prefixed
-	appear anywhere in code
-	almost like source-level function calls
-_attached_\xA0macros
-\`@\`-prefixed
-	modify a declaration they're "attached" to
-	resemble other languages' "custom attributes" or "annotations"
-
-
-Freestanding macros: "#function" and "#warning"
-\`\`\`
-func myFunction() {
-    print("Currently running \\(#function)")
-    #warning("Something's wrong")
-}
-\`\`\`
-\`#function\` returns the name of the currently-scoped function
-\`#warning\` issues a warning during compilation
-
-
-An attached macro: "OptionSet"
-\`\`\`
-@OptionSet<Int>
-struct SundaeToppings {
-    private enum Options: Int {
-        case nuts
-        case cherry
-        case fudge
-    }
-}
-\`\`\`
-This macro sets "nuts", "cherry", and "fudge" to be "bit flags" values (1, 2, 4, ...)`,vi=`---
-order: 2
----
-
-new instance
-\`\`\`
-var aPoint = Point(x:2, y:3)
-print("aPoint = \\(aPoint.stringified)")
-var anotherPoint = aPoint
-aPoint.x = 12
-print("anotherPoint = \\(anotherPoint), aPoint = \\(aPoint)")
-\`\`\`
-
-\`\`\`
-class Person {
-  let firstName : String
-  let lastName : String
-  var spouse : Person?
-
-  init(first: String, last: String) {
-      firstName = first
-      lastName = last
-  }
-  deinit {
-    print("\\(firstName) is being deinitialized")
-  }
-}
-
-var b = Person(first: "Brad", last: "Pitt")
-var a = Person(first: "Angela", last: "Jolie")
-b.spouse = angelina
-a.spouse = brad
-\`\`\`
-
-
-defining and calling methods on structs
-\`\`\`
- // ... still in struct Point ...
-  func stringRep() -> String {
-    return "(\\(self.x),\\(self.y))"
-  }
-  static func compare(left: Point, right: Point) -> Bool {
-    return (left.x == right.x) && (left.y == right.y)
-  }
-var o = Point.ORIGIN
-print(o.stringRep())
-if Point.compare(left: o, right: Point.ORIGIN) {
-  print("Yep, they point to the same place")
-}
-o.move(x: 3, y:5)
-print(o.stringRep())
-\`\`\`
-
-\`\`\`
-  init(x:Int32, y:Int32) {
-    self.x = x
-    self.y = y
-  }
-  init(x:Int32, y:Int32, name: String) {
-    self.x = x
-    self.y = y
-    self.name = name
-  }
-  init(y: Int32, x: Int32) {
-    self.x = x
-    self.y = y
-  }
-  init(pt: Point, offsetX: Int32 = 0, offsetY : Int32 = 0) {
-    self = pt
-    self.move(x: offsetX, y:offsetY)
-  }
-}
-\`\`\`
-
-
-###### Failable initializers
-
-Use "init?"
-	Return nil if constuction should fail
-	Makes the receiving reference an optional
-
-Use "init!"
-	Return unwrapped optional
-	Makes the receiving reference an optional
-
-
-`,yi=`---
-order: 4
----
-
-### Delegation
-
-pattern used a lot within iOS
-enables a class to hand off (delegate) some of its responsibilities
-define a [[Protocols|protocol]] to define the expected functionality
-hold one (or more) instances of the delegate in the class
-call to the delegate as the situation warrants/requires
-
-\`\`\`
-class Dice {
-    let sides : Int
-    let generator : RandomNumberGenerator
-    init(sides: Int, generator: RandomNumberGenerator) {
-      self.sides = sides
-      self.generator = generator
-    }
-    func roll() -> Int {
-      return Int(generator.random() * Double(sides)) + 1
-    }
-}
-protocol DiceGame {
-    var dice : Dice { get }
-    func play()
-}
-protocol DiceGameDelegate {
-    func gameDidStart(game: DiceGame)
-    func game(_ game: DiceGame, didStartNewTurnWithDiceRoll diceRoll: Int)
-    func gameDidEnd(game: DiceGame)
-}
-\`\`\`
-`,bi=`---
-order: 5
----
-
-#### Definitions
-
-a "key" is a string that identifies a specific property
-"key path" is dot-separated keys used to specify a sequence of object properties to traverse
-keys or key paths can be runtime strings or compile-time constants
-a "value" is the value stored in the property
-
-
-\`\`\`
-class Person : NSObject {
-  @objc dynamic var firstName = ""
-  @objc dynamic var lastName = ""
-  @objc dynamic var age = 0
-}
-let p = Person()
-p.firstName = "Fred"
-\`\`\`
-
-We can access the property by "key"
-
-\`\`\`
-let pkeyPath = #keyPath(Person.firstName)
-if let value = p.value(forKey: pkeyPath) {
-  print(value)  // "Fred"
-}
-if let value = p.value(forKey: "firstName") {
-  print(value)  // "Fred"
-}
-\`\`\`
-
-
-`,xi=`### Error handling
-
-An example class:
-\`\`\`
-struct Item {
-    var price: Int
-    var count: Int
-}
-class VendingMachine {
-    var inventory = [
-        "Candy Bar": Item(price: 12, count: 7),
-        "Chips": Item(price: 10, count: 4),
-        "Pretzels": Item(price: 7, count: 11)
-    ]
-    var coinsDeposited = 0
-    func dispenseSnack(snack: String) {
-        print("Dispensing \\(snack)")
-    }
-	enum VendingMachineError: Error {
-	    case InvalidSelection(desired: String)
-	    case InsufficientFunds(coinsNeeded: Int)
-	    case OutOfStock
-	}
-	
-	// declare throws
-	func vend(itemNamed name: String) throws -> String {
-		guard var item = inventory[name] else {
-            throw VendingMachineError.InvalidSelection(desired: name)
-        }
-        
-        guard item.count > 0 else {
-            throw VendingMachineError.OutOfStock
-        }
-        
-        guard item.price <= coinsDeposited else {
-            throw VendingMachineError.InsufficientFunds(coinsNeeded: item.price - coinsDeposited)
-        }
-        
-        coinsDeposited -= item.price
-        item.count -= 1
-        inventory[name] = item
-        dispenseSnack(snack: name)
-        return name
-    }
-}
-\`\`\`
-
-catch exceptions
-\`\`\`
-let vm = VendingMachine()
-do {
-    vm.coinsDeposited = 12
-    try vm.vend(itemNamed: "Diet Coke")
-}
-catch VendingMachineError.OutOfStock {
-    print("I don't have any of that")
-}
-catch VendingMachineError.InsufficientFunds(let coinsReq) {
-    print("You need more money: \\(coinsReq), to be precise")
-}
-catch VendingMachineError.InvalidSelection(let desired) 
-    where desired == "Diet Coke" {
-    print("Sorry, we're a Pepsi place")
-}
-catch VendingMachineError.InvalidSelection(_) {
-    print("We don't carry that")
-}
-catch {
-    print("We really have no idea what went wrong")
-}
-\`\`\`
-
-`,Si=`---
-order: 3
----
-
-describes an "intent to conform" for disparate types
-	similar to an interface in C#/Java
-use\xA0\`protocol\`\xA0keyword
-	then declare properties and methods, no implementation
-	static properties/methods are acceptable
-	protocols can also require specific initializers
-classes, enums, structs can all adopt protocols
-	protocol members that modify a struct must be declared with "mutating"
-extend the protocol using inheritance syntax
-
-
-\`\`\`
-protocol FullyNamed {
-    var fullName : String { get }
-}
-    
-protocol RandomNumberGenerator {
-    func random() -> Double
-}
-\`\`\`
-
-
-### Implementing a protocol
-
-\`\`\`
-struct Person : FullyNamed {
-    var fullName : String
-}
-    
-class LinearCongruentialGenerator: 
-    RandomNumberGenerator {
-    
-    var lastRandom = 42.0
-    let m = 139968.0
-    let a = 3877.0
-    let c = 29573.0
-    func random() -> Double {
-      lastRandom = (lastRandom * a + c).truncatingRemainder(dividingBy: m)
-      return lastRandom / m
-    }
-}
-\`\`\``,Ci=`---
-order: 6
----
-
-### Selectors
-
-necessary for Objective-C compatibility/use
-	but also useful in their own right, to add nominative binding capabilities
-references to methods by name
-	with some amount of compiler checking
-selectors can be used to invoke methods
-	permitting a degree of flexibility in setup/invocation
-used extensively in Cocoa and iOS to match-by-capabilities
-
-
-#### restrictions
-
-class must inherit from NSObject
-	necessary for the Obj-C plumbing "underneath"
-members must be annotated with @objc
-	optional name describes the Obj-C name
-usable on methods and property methods
-
-
-#### Syntax
-
-\`#selector\`\xA0obtains method at compile-time
-parameter is method with names separated by colons
-use\xA0\`getter:\`\xA0or\xA0\`setter:\`\xA0to obtain property getter/setter methods
-
-
-\`\`\`
-class SomeClass: NSObject {
-  @objc let property: String
-
-  @objc(doSomethingWithInt:)
-  func doSomething(_ x: Int) { }
-
-  init(property: String) { self.property = property }
-}
-let selectorForMethod = #selector(SomeClass.doSomething(_:))
-let selectorForPropertyGetter = #selector(getter: SomeClass.property)
-\`\`\``,wi=`
-Label (UILabel)
-	simplest of them all: read-only text
-Image (UIImage View)
-	second-simplest of them all: read-only image
-Text (UITextField)
-	single-line/small-area text input field
-TextView (UITextView)
-	multi-line/large-area text input field
-Button (UIButton)
-	simple push-action with a label
-Switch (UISwitch)
-	simple toggle-switch between one value and another`,Ti=`
-Provides:
-	A view controller model to encapsulate the contents of your user interface
-	Handling touch- and motion-based events
-	Graphics and windowing
-	Managing the app's foreground and background execution
-	Customizing the appearance of [[Simple controls|standard UIKit controls]]
-	Animating user-interface content
-	A document model that includes iCloud integration
-
-`,Ei=`---
-order: 7
----
-
-"An automated piece of code that invokes a unit of work in the system and then checks a single assumption about the behavior of that unit of work."
-
-
-#### "AAA" pattern of tests
-
-Arrange
-	establish a baseline
-	this may require several steps
-	may also require the use of "mock objects"
-Act
-	have the code under test do something
-	typically keep it to "just one thing"
-Assert
-	examine the results
-	compare against expected results
-
-
-### XCUnitTest
-
-XCTestCase: base class for unit test suite
-	\`setUp()\`: run before each individual test
-	\`tearDown()\`: run after each individual test
-	write "test" methods
-		accept no parameters
-		return no value
-		prefixed with "test" in the name
-	write "performance test" methods
-		use "self.measure { ... }" to mesaure time to execute
-
-XCTAssert...: assertion functions
-	XCTAssert: expression yields true
-	XCTAssertTrue: boolean condition is true
-	XCTAssertFalse: boolean condition is false
-	XCTAssertNil: expression yields Nil
-	XCTAssertEqual: two expressions are equal
-	XCTAssertNotEqual: two expressions are inequal
-	... and a few others
-	all overloaded to take a trailing "message" argument
-		this message is what's displayed when the test fails`,Di=`---
+### Graphs`,Kr=`---
 order: 1
 ---
 
@@ -9140,7 +5721,7 @@ ON E.id = S.employeeID;
 
 \`FROM Employee E LEFT OUTER JOIN Sales S\`  
 _Start with all rows from the \`Employee\` table, and include matching rows from \`Sales\` — if there is no match, still include the employee with [[NULL]]s for sales data._
-`,Oi=`---
+`,qr=`---
 order: 0
 ---
 A relation R has a set of attributes A, B, C, ...
@@ -9189,7 +5770,7 @@ Types are enforced
 
 \`BIT(BOOLEAN)\` *TRUE/FALSE/NULL*
 
-`,ki=`---
+`,Jr=`---
 order: 6
 ---
 
@@ -9308,7 +5889,7 @@ CREATE TABLE Purchase (
 \`\`\`
 - (name, category) must be a KEY in Product
 
-`,Ai=`---
+`,Yr=`---
 order: 3
 ---
 
@@ -9334,7 +5915,7 @@ All relations must be flat: we say that the relation is in *first normal form*
 | 1         | Alice | Physics  |
 | 2         | Bob   | English  |
 | 2         | Bob   | History  |
-`,ji=`---
+`,Xr=`---
 order: 7
 ---
 
@@ -9366,7 +5947,7 @@ WHERE category = ‘toy’
 \`\`\`
 
 ALL records that match this condition will be updated.
-`,Mi=`---
+`,Zr=`---
 order: 2
 ---
 
@@ -9484,7 +6065,7 @@ the DB designer will designate one as the primary key
 - The \`customer\` in the **Sales** table refers to the \`customer\` in the **Customers** table. This tells us who bought the book.
 
 A **foreign key** is a field (or group of fields) in one table that refers to the **primary key** in another table.
-- It’s how we create relationships between tables in a database.`,Ni=`---
+- It’s how we create relationships between tables in a database.`,Qr=`---
 order: 5
 ---
 
@@ -9498,7 +6079,7 @@ Is NULL equal to NULL?
 - no. bc NULL can be ✨anything✨
 
 special syntax to test for NULL:
-- “x IS NULL” evaluates to True if x is NULL`,Pi=`---
+- “x IS NULL” evaluates to True if x is NULL`,$r=`---
 order: 4
 ---
 
@@ -9533,7 +6114,7 @@ Now imagine the database admin:
 
 - You **don’t have to change** it
 - You **still get the same result**
-- You **don’t even know** anything changed inside`,Fi=`---
+- You **don’t even know** anything changed inside`,ei=`---
 order: 9
 ---
 
@@ -9640,7 +6221,7 @@ FROM Product x, Purchase y
 WHERE x.product_id = y.product_id
 	and y.price > 100
 GROUP BY x.manufacturer, y.month
-\`\`\``,Ii=`---
+\`\`\``,ti=`---
 order: 8
 ---
 
@@ -9690,7 +6271,7 @@ FROM Purchase
 GROUP BY month  
 HAVING sum(quantity) < 10
 ORDER BY sum(quantity)  
-\`\`\``,Li=`---
+\`\`\``,ni=`---
 order: 10
 ---
 
@@ -9783,7 +6364,7 @@ SELECT count(quantity) FROM Purchase
 SELECT count(*)  
 FROM Purchase  
 WHERE quantity IS NOT null;
-\`\`\``,Ri=`---
+\`\`\``,ri=`---
 order: 11
 ---
 
@@ -9863,7 +6444,7 @@ expensive as (
 SELECT cname FROM Company c, cheap, expensive  
 WHERE c.cid = cheap.cid  
 AND c.cid = expensive.cid
-\`\`\``,zi=`---
+\`\`\``,ii=`---
 order: 12
 ---
 
@@ -9909,7 +6490,7 @@ WHERE u.cid = v.cid AND u.city = w.city AND v.price = w.maxprice;
 |city|pname|price|
 |---|---|---|
 |Seattle|MacBook|1999|
-|Seoul|GalaxyTab|1999`,Bi=`---
+|Seoul|GalaxyTab|1999`,ai=`---
 order: 14
 ---
 
@@ -9960,7 +6541,7 @@ order: 14
 **Attributes on Relationships**
 	Relationships can have their own attributes (e.g., date of purchase in a "Buys" relationship).
 
-`,Vi=`---
+`,oi=`---
 order: 15
 ---
 
@@ -9971,7 +6552,7 @@ order: 15
 	- corresponds to a row in an RDBMS table
 - An attribute corresponds to a field  
 - An entity set is a collection of entities of the same type
-- Underline indicates the attribute is part of the [[Keys#Primary Key|Primary Key]]`,Hi=`---
+- Underline indicates the attribute is part of the [[Keys#Primary Key|Primary Key]]`,si=`---
 order: 16
 ---
 
@@ -10024,7 +6605,7 @@ B = {Product1, Product2}
 **Relation R** is **some subset** of A × B — meaning R just **picks certain pairs** out of A × B that actually make sense for the relationship you're modeling.
 
 
-![[relation1.png|582]]`,Ui=`---
+![[relation1.png|582]]`,ci=`---
 order: 13
 ---
 
@@ -10068,7 +6649,7 @@ SELECT *
 FROM Productwithkeys p, marchfirst mf, marchthird mt
 WHERE p.productID = mf.productid
   AND p.productID = mt.productid
-\`\`\``,Wi=`---
+\`\`\``,li=`---
 order: 17
 ---
 
@@ -10095,7 +6676,7 @@ Why do we care about Weak Entities?
 
 ### Weak Relationship
 
-A relationship is weak (identifying) only if it connects a weak entity to its owner (strong entity) and is used to define its primary key.`,Gi=`---
+A relationship is weak (identifying) only if it connects a weak entity to its owner (strong entity) and is used to define its primary key.`,ui=`---
 order: 19
 ---
 
@@ -10124,7 +6705,7 @@ CREATE TABLE Purchase (
 );
 \`\`\`
 
-`,Ki=`---
+`,di=`---
 order: 20
 ---
 
@@ -10172,7 +6753,7 @@ CREATE TABLE Team (
 	number int,
 	sport CHAR(30))
 \`\`\`
-`,qi=`---
+`,fi=`---
 order: 18
 ---
 
@@ -10191,7 +6772,7 @@ order: 18
 
 ![[n1relationshiptorelation.png|526]]
 
-`,Ji=`---
+`,pi=`---
 order: 21
 ---
 
@@ -10359,7 +6940,7 @@ WHERE 200 >= ALL (SELECT price
 	WHERE P.cid = C.cid)
 \`\`\`
 
-> Not supported in some DBMS (avoid)`,Yi=`---
+> Not supported in some DBMS (avoid)`,mi=`---
 order: 23
 ---
 
@@ -10435,7 +7016,7 @@ FROM concerts;
 |Adele|United Kingdom|600000|2|2|2|
 |One Direction|United Kingdom|580000|3|3|3|
 |...|...|...|...|...|...|
-`,Xi=`---
+`,hi=`---
 order: 22
 ---
 
@@ -10526,7 +7107,7 @@ FROM 'Track' ORDER BY Track.Name ASC LIMIT 20;
 - A window function does not cause rows to become [[GROUP BY|grouped]] into a single output row, it creates a whole output column.
 - A window function can be broken into groups and organized easily with keywords like: PARTITION BY and ORDER BY.
 	- PARTITION BY- Divides the aggregate function results between different groupings of data.
-	- ORDER BY- Organize the data being worked on by the aggregate functions and create running calculations`,Zi=`---
+	- ORDER BY- Organize the data being worked on by the aggregate functions and create running calculations`,gi=`---
 order: 26
 ---
 
@@ -10611,7 +7192,7 @@ R<sub>5</sub>(BD)
 B -> D
 
 R<sub>6</sub>(AB)
-AB -> AB`,Qi=`---
+AB -> AB`,_i=`---
 order: 24
 ---
 
@@ -10641,7 +7222,7 @@ If X → Y and X → Z, then X → YZ
 If X → YZ, then X → Y and X → Z
 
 If X → Y and WY → Z, then WX → Z
-`,$i=`---
+`,vi=`---
 order: 25
 ---
 
@@ -10755,7 +7336,7 @@ SSN<sup>+</sup> = SSN, Name, City and is neither SSN nor All Attributes
 | 123-45-6789 | 206-555-6543  |
 | 987-65-4321 | 908-555-2121  |
 | 987-65-4321 | 908-555-1234  |
-`,ea=`---
+`,yi=`---
 order: 27
 ---
 
@@ -10790,7 +7371,7 @@ DROP TABLE IF EXISTS #temp_customers
 
 - lives only during current session.
 - Good for storing intermediate results in scripts
-`,ta=`---
+`,bi=`---
 order: 28
 ---
 
@@ -10842,7 +7423,7 @@ Joins inputs relations on the specified condition
 
 ![[file-20261021105014177.png|578]]
 
-`,na=`---
+`,xi=`---
 order: 32
 ---
 
@@ -10909,7 +7490,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
     - table lock → block all inserts into the table
     - predicate lock → lock the query condition (e.g. price < 10), block anything that would change the query's output
 - slowest, rarely used in production
-`,ra=`---
+`,Si=`---
 order: 31
 ---
 
@@ -10984,7 +7565,7 @@ DBMS builds a waits-for graph, cycle = [[Concurrency Control#2PL Deadlocks|deadl
 Recoverable: a txn only commits after every txn it read from has committed
 
 strict 2PL $\\subset$ 2PL $\\subset$ conflict serializable $\\subset$ serializable
-`,ia=`---
+`,Ci=`---
 order: 30
 ---
 
@@ -11038,7 +7619,7 @@ Rules:
 - serial order = follow the arrows
 
 Faster way: list each element's actions in order, look for cross-txn pairs where at least one is a write
-`,aa=`---
+`,wi=`---
 order: 29
 ---
 
@@ -11075,7 +7656,7 @@ Lost Update
     - committed changes survive crashes ([[Transactions Recovery|recovery]])
 
 Not every DB guarantees full ACID by default (e.g. isolation level is configurable)
-`,oa=`---
+`,Ti=`---
 order: 34
 ---
 
@@ -11385,7 +7966,7 @@ Insurance(pid, provider, policy_nb)
     - matching tuples go to the output buffer, then written to disk or passed to next operator
     - keep going until read all of Insurance
 - Cost: B(R) + B(S)
-`,sa=`---
+`,Ei=`---
 order: 36
 ---
 
@@ -11548,7 +8129,7 @@ WHERE Users.age > 21
 - Things to consider:
     - what is the expected result size for each query?
     - do either of these queries need to be returned ASAP?
-`,ca=`---
+`,Di=`---
 order: 35
 ---
 
@@ -11707,7 +8288,7 @@ Example: index file on age, data file is a sequential file sorted on sid
 - An unclustered index may exist without any ordering on disk
 - Any number per table
 - Data file: sequential file with a different key or heap file
-`,la=`---
+`,Oi=`---
 order: 33
 ---
 
@@ -11824,7 +8405,7 @@ WHERE x.city = 'Seattle' AND z.price > 99
 - Plan 2: join Supplies with $\\sigma_{z.price > 99}$(Parts) first, then Suppliers
 - Which logical plan is better?
     - need an estimate for $\\sigma_{x.city = 'Seattle'}$(Suppliers) vs $\\sigma_{z.price > 99}$(Parts)
-`,ua=`---
+`,ki=`---
 order: 39
 ---
 
@@ -12192,7 +8773,7 @@ List<String> f = r.filter(line -> line.startsWith("ERROR"))
                   .filter(line -> line.contains("sqlite"))
                   .collect();
 \`\`\`
-`,da=`---
+`,Ai=`---
 order: 37
 ---
 
@@ -12294,7 +8875,7 @@ P = processor, M = memory, D = disk
     - $R_N$: $h(A) \\% N = 0$
 - Very good when the hashed attribute approximates a uniform distribution
     - a poorly chosen attribute makes certain nodes bottlenecks → [[Parallel Query Execution#Skew|Skew]]
-`,fa=`---
+`,ji=`---
 order: 38
 ---
 
@@ -12510,7 +9091,7 @@ If using range partition:
     - replicate S tuples with value 'v' to all nodes
 - R = the build relation
 - S = the probe relation
-`,pa=`---
+`,Mi=`---
 order: 41
 ---
 
@@ -12812,7 +9393,7 @@ CREATE DATASET Person(PersonType)
 \`\`\`
 
 - Each object will have a uuid field named "myKey"
-`,ma=`---
+`,Ni=`---
 order: 40
 ---
 
@@ -13040,7 +9621,7 @@ order: 40
     - precompute joins
 - Semi-structured data has limits
     - relies on relational-like patterns in some situations
-`,ha=`---
+`,Pi=`---
 order: 42
 ---
 
@@ -13399,7 +9980,3426 @@ LET people = (SELECT VALUE I2.pname
         - most advanced engines like AsterixDB can "run as fast" as a RDBMS
         - like all things in CS, make sure others can understand it!
     - long-term data analysis will benefit from time spent up front to normalize data into a RDBMS
-`,ga=`---
+`,Fi=`
+\`\`\`
+// node.js framework for web server
+import express from 'express';
+const router = express.Router();
+
+// utilities to work with file paths and directory paths
+import path from 'path';
+path.join(__dirname, 'public')
+
+// Middleware that parses cookies from the HTTP request headers and makes them available in \`req.cookies\`
+import cookieParser from 'cookie-parser';
+app.use(cookieParser());
+\`\`\`
+
+`,Ii=`
+create npm project with \`npm init\`
+
+then \`enter\` / \`return\` through all stuff
+
+\`npm install express\`
+
+in app.js:
+\`\`\`
+const express = require('express')  
+const app = express()  
+  
+app.get('/', (req, res) => {  
+ \xA0res.send('Hello World!')  
+})  
+  
+app.listen(3000, () => {  
+ \xA0console.log('Example app listening at http://localhost:3000')  
+})
+\`\`\`
+
+
+
+--- 
+
+for random errors
+\`\`\`
+npm uninstall express
+npm install express@4.20.0
+\`\`\``,Li="\n```\nresponse = await fetch(url)\nresponseText = await response.text()\n```",Ri=`---
+order: 0
+---
+
+\`\`\`
+import { promises as fs } from 'fs'
+import express from 'express'
+const app = express()
+
+app.get("/", async (req, res) => {
+	console.log("got a request for /")
+	res.type('html')
+	let fileContents = await fs.readFile("index.html")
+	res.send(fileContents)
+})
+
+app.get("/style.css", async (req, res) => {
+	console.log("got a request for style.css")
+	res.type("css")
+	let fileContent = await fs.readFile("style.css")
+	res.send(fileContent)
+})
+
+app.listen(3000, () => {
+	console.log("Example app listening at http://localhost:3000")
+})
+
+\`\`\`
+`,zi=`---
+order: 3
+---
+
+
+app.js
+\`\`\`
+import { promises as fs } from 'fs'
+import express from 'express'
+const app = express()
+
+import fetch from 'node-fetch'
+import parser from 'node-html-parser'
+
+app.get("/", async (req, res) => {
+    console.log("got a request for /")
+    res.type('html')
+    let fileContents = await fs.readFile("index.html")
+    res.send(fileContents)
+})
+
+app.get("/style.css", async (req, res) => {
+    console.log("got a request for style.css")
+    res.type("css")
+    let fileContent = await fs.readFile("style.css")
+    res.send(fileContent)
+})
+
+app.get("/index.js", async (req, res) => {
+    console.log("got a request for index.js")
+    res.type("js")
+    let fileContents = await fs.readFile("index.js")
+    res.send(fileContents)
+})
+
+app.get("/favicon.ico", async (req, res) => {
+    res.type("png")
+    let fileContents = await fs.readFile("favicon.ico")
+    res.send(fileContents)
+})
+
+app.get("/api/auditurl", async (req, res) => {
+    const inputUrl = req.query.url
+    
+    const response = await fetch(inputUrl)
+    const pageText = await response.text()
+
+    console.log(pageText)
+
+    const htmlPage = parser.parse(pageText)
+    const imgTags = htmlPage.querySelectorAll("img")
+
+    var htmlReturn = ""
+    
+    for (let i = 0; i < imgTags.length; i++)
+    {
+        const imgTag = imgTags[i]
+
+        htmlReturn += "<h3>Image " + i + " info: </h3>" 
+        htmlReturn += "alt text: " + imgTag.attributes.alt + "<br>"
+        htmlReturn += "img src: " + imgTag.attributes.src + "<br>"
+        htmlReturn += "<img src='" + inputUrl + imgTag.attributes.src + "' />"
+    }
+
+    res.type("html")
+    res.send(htmlReturn)
+
+})
+
+app.listen(3000, () => {
+    console.log("Example app listening at http://localhost:3000")
+})
+\`\`\`
+
+index.js
+\`\`\`
+async function auditUrl() {
+    let inputUrl = document.getElementById("urlInput").value
+    let response = await fetch("api/auditurl?url=" + inputUrl)
+    let resultText = await response.text()
+
+    document.getElementById("results").innerHTML = resultText;
+}
+\`\`\`
+
+index.html
+\`\`\`
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <script src="index.js"><\/script>
+    </head>
+    <body>
+        <h1>Audit Image Tags</h1>
+        <input type="text" id="urlInput" />
+        <button onclick="auditUrl()">Audit Img Tags for URL</button>
+        <br>
+        <br>
+        <div id="results"></div>
+    </body>
+</html>
+\`\`\`
+
+style.css
+\`\`\`
+h1 {
+    color: pink
+}
+
+body {
+    background-color: lightyellow
+}
+
+button {
+    background-color: lightcoral;
+    color: white;
+    border-color: skyblue;
+}
+
+img {
+    max-height: 300px;
+    max-width: auto;
+}
+\`\`\``,Bi=`---
+order: 1
+---
+
+app.js 
+\`\`\`
+import { promises as fs } from 'fs'
+import express from 'express'
+const app = express()
+
+app.get("/", async (req, res) => {
+	console.log("got a request for /")
+	res.type('html')
+	let fileContents = await fs.readFile("index.html")
+	res.send(fileContents)
+})
+
+app.get("/style.css", async (req, res) => {
+	console.log("got a request for style.css")
+	res.type("css")
+	let fileContent = await fs.readFile("style.css")
+	res.send(fileContent)
+})
+
+app.get("/index.js", async (req, res) => {
+    console.log("got a request for index.js")
+    res.type("js")
+    let fileContents = await fs.readFile("index.js")
+    res.send(fileContents)
+})
+
+app.get("/favicon.ico", async (req, res) => {
+    res.type("png")
+    let fileContents = await fs.readFile("favicon.ico")
+    res.send(fileContents)
+})
+
+app.listen(3000, () => {
+    console.log("Example app listening at http://localhost:3000")
+})
+\`\`\`
+
+index.html
+\`\`\`
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <script src="index.js"><\/script>
+    </head>
+    <body>
+        <h1>Current Time Demo</h1>
+        <button onclick="checkTime()">Check Time</button>
+        <br>
+        <br>
+        <div id="results"></div>
+    </body>
+</html>
+\`\`\`
+
+index.js
+\`\`\`
+async function checkTime() {
+    let response = await fetch("api/getTime")
+    let resultText = await response.text()
+
+    document.getElementById("results").innerHTML = resultText
+}
+\`\`\`
+
+style.css
+\`\`\`
+h1 {
+    color: pink
+}
+
+body {
+    background-color: lightyellow
+}
+
+button {
+    background-color: lightcoral;
+    color: white;
+    border-color: skyblue;
+}
+\`\`\``,Vi=`---
+order: 2
+---
+
+app.js
+\`\`\`
+import { promises as fs } from 'fs'
+import pluralize from 'pluralize'
+import express from 'express'
+const app = express()
+
+app.get("/", async (req, res) => {
+    console.log("got a request for /")
+    res.type('html')
+    let fileContents = await fs.readFile("index.html")
+    res.send(fileContents)
+})
+
+app.get("/style.css", async (req, res) => {
+    console.log("got a request for style.css")
+    res.type("css")
+    let fileContent = await fs.readFile("style.css")
+    res.send(fileContent)
+})
+
+app.get("/index.js", async (req, res) => {
+    console.log("got a request for index.js")
+    res.type("js")
+    let fileContents = await fs.readFile("index.js")
+    res.send(fileContents)
+})
+
+app.get("/favicon.ico", async (req, res) => {
+    res.type("png")
+    let fileContents = await fs.readFile("favicon.ico")
+    res.send(fileContents)
+})
+
+app.get("/api/pluralize", (req, res) => {
+    const inputWord = req.query.word
+    const pluralWord = pluralize(inputWord)    
+    res.type("txt")
+    res.send(pluralWord)
+})
+
+app.listen(3000, () => {
+    console.log("Example app listening at http://localhost:3000")
+})
+\`\`\`
+
+index.html
+\`\`\`
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <script src="index.js"><\/script>
+    </head>
+    <body>
+        <h1>Pluralize Demo</h1>
+        <input type="text" id="wordinput" />
+        <button onclick="pluralizeWord()">Pluralize!</button>
+        <br>
+        <br>
+        <div id="results"></div>
+    </body>
+</html>
+\`\`\`
+
+index.js
+\`\`\`
+async function pluralizeWord() {
+    let inputWord = document.getElementById("wordinput").value
+    let response = await fetch("api/pluralize?word=" + inputWord)
+    let resultText = await response.text()
+
+    document.getElementById("results").innerHTML = resultText
+}
+\`\`\`
+
+style.css
+\`\`\`
+h1 {
+    color: pink
+}
+
+body {
+    background-color: lightyellow
+}
+
+button {
+    background-color: lightcoral;
+    color: white;
+    border-color: skyblue;
+}
+\`\`\``,Hi=`---
+order: 5
+---
+
+### 🗂 Files on My Server
+
+- **userData.json**: JSON file used to store user information.
+
+
+### 🖥 My Page Server
+
+- Acts as the intermediary between the user's browser and the JSON file.
+
+
+#### Server-Side File Operations
+
+- \`fs.readFile(...)\`: Reads user data from \`userData.json\`.
+- \`fs.writeFile(...)\`: Writes user data to \`userData.json\`.
+
+
+### 🌐 My Site in a User's Browser
+
+- Interface where users interact with the application.
+
+
+#### Browser-Server Communication
+
+- **GET Request**:
+    - Endpoint used to **load users** from the server.
+    - Triggers a read from \`userData.json\`.
+        
+- **POST Request (with JSON body)**:
+    - Used to **save user info**.
+    - Sends data to server, which writes to \`userData.json\`.`,Ui=`
+Model-View-Controller
+
+A way of organizing full stack web application code
+	Model: Database and data representation
+	View: How the data is displayed
+	Controller: Connecting the model to the view
+		Letting the view perform actions on the data
+			For example, CRUD actions (Create, Read, Update, Delete)
+	In our code:
+		Model: Database, database connection and data organization definitions
+		View: The client code in the public directory (html, css, js)
+		Controller: The route handlers, allowing the view to perform operations on the model
+
+
+#### Model
+
+Database, [[MongoDB connection|database connection]] and data organizaitn definitions
+
+
+#### Controllers
+
+The route handlers, allowing the view to perform operations on the model
+
+
+#### View
+
+The client code in the "public directory" (html, css, js)
+
+
+\`\`\`
+project-root/
+│
+├── public/              # View
+│   ├── images/
+│   ├── javascripts/
+│   ├── stylesheets/
+│   └── index.html
+│
+├── routes/              # Controller
+│   └── api/v1/
+│       ├── controllers/
+│       │   └── users.js
+│       ├── apiv1.js
+│       └── index.js
+│
+├── models.js            # Model
+│
+├── app.js
+├── package.json
+├── package-lock.json
+└── .gitignore
+\`\`\`
+
+`,Wi=`---
+order: 7
+---
+
+Functions that run during each request (or a subset of requests)
+- These functions are chained together, each one calling the next function (in the variable next)
+	- At the end they finally call your api endpoint handler (e.g., app.get("/users", …))
+- They generally either
+	- Modify the request
+	- Modify the response
+	- Log something
+
+
+ #### Structure of a middleware function:
+\`\`\`
+app.use(function (req, res, next) {
+	// modify req, res, or log something
+	next(); // call the next function (middleware or handler)
+});
+\`\`\`
+
+
+`,Gi=`---
+order: 6
+---
+
+\`\`\`
+import mongoose from 'mongoose'
+
+let models = {}
+
+console.log('Connecting to mongodb')
+
+// TODO: Insert mongodb connection URL below
+await mongoose.connect('mongodb://localhost:27017/userDemo)
+
+console.log('Connected to mongodb')
+
+const userSchema = new mongoose.Schema({
+	first_name: String,
+	last_name: String,
+	favorite_ice_cream: String
+})
+
+models.User = mongoose.model('User', userSchema)
+
+export default models
+\`\`\`
+
+
+> remember to edit IP access list
+
+![[ipaccesslist.png|646]]`,Ki=`---
+order: 4
+---
+
+\`\`\`
+DEMO_PTEROSAURS/
+├── data/
+│   └── pterosaur.json
+├── public/
+│   ├── stylesheets/
+│   ├── index.html
+│   └── index.js
+├── routes/
+│   ├── api.js
+│   └── users.js
+└── app.js
+\`\`\`
+
+
+app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+
+import usersRouter from './routes/users.js';
+import apiRouter from "./routes/api.js"
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use('/users', usersRouter);
+app.use('/api', apiRouter)
+
+export default app;
+\`\`\`
+
+api.js
+\`\`\`
+import express from 'express'
+import { promises as fs } from 'fs'
+
+var router = express.Router()
+
+router.get('/getPterosaurs', async (req, res) => {
+    const data = await fs.readFile("data/pterosaur.json")
+    let pterosaurInfo = JSON.parse(data)
+
+    let filteredPterosaurInfo = 
+        pterosaurInfo.filter(item => {
+            if (item.img != "") {
+                return true
+            }
+            else {
+                return false
+            }
+        })
+
+    res.json(filteredPterosaurInfo)
+});
+
+export default router;
+\`\`\`
+
+index.html
+\`\`\`
+<html>
+
+  <head>
+    <title>Pterosaur</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="index.js"><\/script>
+  </head>
+
+  <body>
+    <h1>Pterosaur</h1>
+    <p>See Pterosaur Deta!</p>
+    <button onClick="getPterosaurs()">Load Pterosaurs</button>
+    <div id="results"></div>
+  </body>
+
+</html>
+\`\`\`
+
+
+index.js
+\`\`\`
+async function getPterosaurs() {
+    let response = await fetch("api/getPterosaurs")
+    let dataJson = await response.json()
+
+    let pterosaurHtml = dataJson.map(item => {
+        return \`
+            <div>
+                <p>\${item.Genus}</p>
+                <img src=\${item.img} />
+            </div>\`
+    }).join("")
+
+    document.getElementById("results").innerHTML = pterosaurHtml
+}
+\`\`\``,qi=`---
+order: 10
+---
+
+SQL Injection
+- vulnerability that occurs when an application allows a user to insert or “inject” arbitrary SQL code into a query
+
+
+app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+
+import usersRouter from './routes/users.js';
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use('/users', usersRouter);
+
+export default app;
+\`\`\`
+
+
+routes/user.js
+\`\`\`
+import sqlite3 from 'sqlite3'
+import express from 'express';
+var router = express.Router();
+
+// create/load database
+let db = new sqlite3.Database(':memory:', (err) => {
+  if(err){
+    return console.error(err.message)
+  }
+  console.log("Connected to the in-memory sqlite database")
+})
+
+db.serialize(() => {
+  db
+    .run('CREATE TABLE people(first_name text, last_name text)')
+    .run(\`INSERT INTO people(first_name, last_name)
+          VALUES ("Kyle", "Thayer"),
+                 ("Kyle", "Chandler"),
+                 ("David", "Pham")
+      \`)
+    .run('CREATE TABLE secret_table(message text)')
+    .run(\`INSERT INTO secret_table(message)
+        VALUES ('The password for Kyle is: pa55w0rd'),
+               ('The treasure is hidden on the 5th floor')
+      \`)
+})
+
+/* GET users listing. */
+router.get('/', function(req, res, next) {
+  let nameSearch = req.query.nameSearch
+  nameSearch = nameSearch ? nameSearch : ""
+
+  db.all(\`SELECT * FROM people WHERE first_name = "\${nameSearch}"\`,
+    (err, allRows) => {
+      if(err){
+        console.log("db error: " + err)
+        res.send("db error: " + err)
+        return 
+      }
+      if(!allRows){
+        res.send("no matches")
+        return ""
+      }
+      const matchingPeople = allRows.map(
+        row => \`\${row.first_name} \${row.last_name}\`
+      ).join("\\n")
+      res.send(matchingPeople)
+    }
+  )
+});
+
+export default router;
+\`\`\``,Ji=`---
+order: 8
+---
+
+\`\`\`
+USER_DATA/
+├── routes/
+│   └── api.js
+│   └── users.js
+├── public/
+│   └── index.html
+│   └── index.js
+│   └── stylesheets/
+│       └── style.css
+├── models.js
+└── app.js
+\`\`\`
+
+
+app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+
+import models from "./models.js"
+
+import usersRouter from './routes/users.js';
+import apiRouter from './routes/api.js'
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use((req, res, next) => {
+    req.models = models
+    next()
+})
+
+app.use('/users', usersRouter);
+app.use('/api', apiRouter)
+
+
+export default app;
+\`\`\`
+
+
+model.js
+\`\`\`
+import mongoose from 'mongoose'
+
+const models = {}
+
+console.log("connecting to mongodb")
+
+await mongoose.connect("mongodb+srv://<myusername>:<mypw>@cluster0.i36zdqv.mongodb.net/<tablename>")
+
+console.log("successfully connected to mongodb!")
+
+const userSchema = new mongoose.Schema({
+    first_name: String,
+    last_name: String,
+    favorite_ice_cream: String
+})
+
+models.User = mongoose.model('User', userSchema)
+
+console.log("finished creating models")
+
+export default models
+\`\`\`
+
+
+api.js
+\`\`\`
+import { promises as fs } from 'fs'
+import express from 'express'
+const router = express.Router();
+
+router.get('/getUsers', async (req, res) => {
+    let allUsers = await req.models.User.find()
+    res.json(allUsers)
+})
+
+router.post('/users', async (req, res) => {
+    console.log(req.body)
+
+    const newUser = new req.models.User({
+        first_name: req.body.first_name,
+        last_name: req.body.last_name,
+        favorite_ice_cream: req.body.favorite_ice_cream
+    })
+
+    await newUser.save()
+
+    res.send("success")
+})
+
+export default router;
+\`\`\`
+
+
+users.js
+\`\`\`
+import express from 'express';
+var router = express.Router();
+
+router.get('/', function(req, res, next) {
+  res.send('respond with a resource');
+});
+
+export default router;
+\`\`\`
+
+
+index.html
+\`\`\`
+<html>
+
+<head>
+  <title>User Info Uploader</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="index.js"><\/script>
+</head>
+
+<body>
+  <h1>User Info Uploader</h1>
+  First Name: <input type="text" id="first_name_input" />
+  <br>
+  <br>
+  Last Name: <input type="text" id="last_name_input" />
+  <br>
+  <br>
+  Favorite Ice Cream: <input type="text" id="favorite_ice_cream_input" />
+  <br>
+  <br>
+  <button onclick="createUser()">Create User</button>
+  <br>
+  <br>
+  <button onclick="getUsers()">Load Users</button>
+  <div id="results"></div>
+</body>
+
+</html>
+\`\`\`
+
+
+index.js
+\`\`\`
+async function getUsers(){
+    let response = await fetch("api/getUsers")
+    let dataJson = await response.json()
+
+    document.getElementById("results").innerHTML = JSON.stringify(dataJson)
+}
+
+async function createUser(){
+    // data from html
+    let first_name = document.getElementById("first_name_input").value
+    let last_name = document.getElementById("last_name_input").value
+    let favorite_ice_cream = document.getElementById("favorite_ice_cream_input").value
+
+    let myData = {
+        first_name: first_name,
+        last_name: last_name,
+        favorite_ice_cream: favorite_ice_cream
+    }
+    // send the data to server as a "POST" request
+    const response = await fetch('api/users', {
+        method: "POST",
+        body: JSON.stringify(myData),
+        headers: {
+            'Content-Type' : 'application/json'
+        }
+    })
+}
+\`\`\``,Yi=`---
+order: 9
+---
+
+Cross Site Scripting Attacks
+- vulnerability that allows attackers to inject malicious scripts into web pages viewed by other users
+
+
+\`\`\`
+import * as cheerio from 'cheerio';
+import express from 'express';
+const app = express();
+
+
+const escapeHTML = str => String(str).replace(/[&<>'"]/g, 
+    tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+
+
+// This string mocks what a user might *try* to input on the client side of your site... 
+// you should not allow this/clean it up
+const userInputWithHTML = "<span id=userInput>Don't allow <em>tags</em> to be <strong>rendered</strong></span>"
+
+// This function mocks the unsafe way of doing this: it doesn't clean the string
+// or check if anything vulnerable is in here. When you see it rendered, you'll notice 
+// that user inputted <em> and <strong> remain
+function vulnerableAddUserInput(){
+  return \`
+  <p>
+  <strong>Here is the user input:</strong> \${userInputWithHTML}
+  </p>
+  \`
+}
+
+// use an excapeHTML function to clean the user input first
+function fixWithFunction () {
+  return \`
+  <p>
+  <strong>Here is the user input: </strong> \${escapeHTML(userInputWithHTML)}
+  </p>
+  \`
+}
+
+function fixWithInnerText() {
+  let htmlString = \`
+  <p>
+  <strong>Here is the user input: </strong> <span id='userInput1'></span>
+  \`
+
+  const parsedHTML = cheerio.load(htmlString)
+  parsedHTML("#userInput1").text(userInputWithHTML)
+  return parsedHTML.html()
+}
+
+// Below are the sections we'll be working though to learn how to avoid XSS
+app.get('/', (req, res) => {
+  res.send(\`
+  <html><body>
+  <h1> demo for xss escaping</h1>
+
+  <h2> vulnerable user input </h2>
+  \${vulnerableAddUserInput()}
+
+  <h2> fix with function </h2>
+  \${fixWithFunction()}
+
+  <h2> fix with inner HTML </h2>
+  \${fixWithInnerText()}
+  
+  </body>
+  </html>
+  \`)
+})
+
+app.listen(3000, ()=>{
+  console.log('Example app listening at http://localhost:3000')
+})
+\`\`\`
+
+
+`,Xi=`---
+order: 11
+---
+
+\`\`\`
+demo1/
+├── routes/
+│   └── users.js
+├── public/
+│   └── index.html
+│   └── stylesheets/
+│       └── style.css
+│   └── javascripts/
+│       └── index.js
+└── app.js
+\`\`\`
+
+
+app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+import sessions from 'express-session'
+
+import usersRouter from './routes/users.js';
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+const oneDay = 1000 * 60 * 60 * 24
+app.use(sessions({
+    secret: "this is some secret key I am making up as9eu034htov9ny9yn3n",
+    saveUninitialized: true,
+    cookie: {maxAge: oneDay},
+    resave: false
+}))
+
+app.use('/users', usersRouter);
+
+export default app;
+\`\`\`
+
+
+users.js
+\`\`\`
+import express from 'express';
+var router = express.Router();
+
+/* GET users listing. */
+router.get('/', function(req, res, next) {
+  if(req.session.userid){
+    res.send(\`Here is the information for you (\${req.session.userid})\`)
+  } else{
+    res.status(401).send("Error: you must be logged in")
+  }
+});
+
+
+router.post('/login', (req, res) => {
+
+  if(req.body.username == "kylethayer" && req.body.password == "asdasd"){
+    req.session.userid = "kylethayer"
+    res.send("you logged in")
+  } else if(req.body.username == "anotheruser" && req.body.password == "pwd"){
+    req.session.userid = "anotheruser"
+    res.send("you logged in")
+  } else {
+    res.send("wrong login info")
+  }
+})
+
+router.post('/logout', (req, res) => {
+  req.session.destroy()
+  res.send("you are logged out")
+})
+
+export default router;
+\`\`\`
+
+
+index.html
+\`\`\`
+<html>
+
+<head>
+  <title>Express</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="javascripts/index.js"><\/script>
+</head>
+
+<body>
+  <h1>Express</h1>
+  <p>Welcome to Express</p>
+  <a href="/users/">Get your user info</a>
+  <h3>login</h3>
+  Username: <input type=text id="username_input"></input><br>
+  Password: <input type=text id="password_input"></input>
+  <button onclick="login()">Log in</button> 
+  <button onclick="logout()">Log out</button>
+  <div id="results"></div>
+</body>
+
+</html>
+\`\`\`
+
+
+index.js
+\`\`\`
+async function login(){
+    let username = document.getElementById("username_input").value
+    let password = document.getElementById("password_input").value
+    let loginData = {
+        username: username,
+        password: password
+    } 
+    let response = await fetch(
+        "/users/login",
+        {
+            method: "POST",
+            body: JSON.stringify(loginData),
+            headers: {
+                'Content-Type': 'application/json'
+              }
+        }
+    );
+    let responesText = await response.text();
+    document.getElementById("results").innerText = responesText;
+}
+
+async function logout(){
+    let response = await fetch(
+        '/users/logout',
+        {
+            method: "POST"
+        }
+    )
+    let responesText = await response.text();
+    document.getElementById("results").innerText = responesText;
+}
+\`\`\`
+
+
+### Microsoft Azure auth
+
+\`\`\`
+// 	npm install https://gitpkg.now.sh/kylethayer/ms-identity-javascript-nodejs-tutorial-msal-node-v2-/Common/msal-node-wrapper?main
+// (for mac install, you might need to put quotes around the package name)
+
+import WebAppAuthProvider from 'msal-node-wrapper'
+
+const authConfig = {
+    auth: {
+   	clientId: "Client ID or Application ID HERE",
+    	authority: "https://login.microsoftonline.com/Paste_the_Tenant_directory_ID_Here",
+    	clientSecret: "Client or Application secret here (NOT THE 'secret id', but the 'secret value')",
+    	redirectUri: "/redirect"
+    },
+	system: {
+    	loggerOptions: {
+        	loggerCallback(loglevel, message, containsPii) {
+            	console.log(message);
+        	},
+        	piiLoggingEnabled: false,
+        	logLevel: 3,
+    	}
+	}
+};
+...
+app.enable('trust proxy')
+...
+app.use(sessions(...))
+
+const authProvider = await WebAppAuthProvider.WebAppAuthProvider.initialize(authConfig);
+app.use(authProvider.authenticate());
+...
+app.get('/signin', (req, res, next) => {
+   	 return req.authContext.login({
+   		 postLoginRedirectUri: "/", // redirect here after login
+   	 })(req, res, next);
+    
+});
+app.get('/signout', (req, res, next) => {
+   	 return req.authContext.logout({
+   		 postLogoutRedirectUri: "/", // redirect here after logout
+   	 })(req, res, next);
+    
+});
+app.use(authProvider.interactionErrorHandler());
+\`\`\``,Zi=`---
+order: 13
+---
+
+\`\`\`
+demo/
+├── routes/
+│   └── api/
+│       └── v1/
+│           └── apiv1.js
+│           └── controllers/
+│               └─ users.js
+├── public/
+│   └── index.html
+│   └── stylesheets/
+│       └── style.css
+│   └── javascripts/
+│       └── index.js
+├── models.js
+└── app.js
+\`\`\`
+
+app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+
+import apiv1Router from './routes/api/v1/apiv1.js'
+
+import models from './models.js'
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use((req, res, next) => {
+    req.models = models
+    next()
+})
+
+app.use('/api/v1', apiv1Router)
+
+export default app;
+\`\`\`
+
+models.js
+\`\`\`
+import mongoose from "mongoose"
+
+const models = {}
+
+console.log("Trying to connect to mongodb")
+await mongoose.connect("mongodb+srv://amelialx99:DgBDwhe7oQWZuKup@cluster0.i36zdqv.mongodb.net/playlists")
+
+console.log("successfully connected to mongodb")
+
+const userSchema = new mongoose.Schema({
+    username: String,
+    favorite_bands: [String]
+})
+
+models.User = mongoose.model("User", userSchema)
+
+const playlistSchema = new mongoose.Schema({
+    title: String,
+    songs: String,
+    user: {type: mongoose.Schema.Types.ObjectId, ref: "User"}
+})
+
+models.Playlist = mongoose.model("Playlist", playlistSchema)
+
+console.log("successfully created database models")
+
+export default models
+\`\`\`
+
+apiv1.js
+\`\`\`
+import express from 'express'
+const router = express.Router()
+
+import usersRouter from './controllers/users.js'
+import playlistsRouter from './controllers/playlists.js'
+
+router.use('/users', usersRouter)
+router.use('/playlists', playlistsRouter)
+
+export default router
+\`\`\`
+
+users.js
+\`\`\`
+import express from 'express'
+const router = express.Router()
+
+router.get('/', async (req, res) => {
+    try{
+        let allUsers = await req.models.User.find()
+        res.json(allUsers)
+    } catch(err){
+        console.log("error", err)
+        res.status(500).json({status: "server error"})
+    }
+})
+
+router.post('/', async (req, res) => {
+    try{
+        const username = req.body.username
+        let newUser = new req.models.User({
+            username: username
+        })
+
+        await newUser.save()
+
+        res.json({status: 'success'})
+    } catch(err){
+        console.log("error", err)
+        res.status(500).json({status: "server error"})
+    }
+})
+
+router.delete('/', async (req, res) => {
+    let userId = req.body.userId
+
+    // delete all playlists for the user, then the user itself
+    await req.models.Playlist.deleteMany({user: userId})
+    await req.models.User.deleteOne({_id: userId})
+
+    res.send({status: "success"})
+})
+
+router.post('/bands', async (req, res) => {
+    let userId = req.body.userId
+    let band = req.body.band
+
+    // find the right user
+    let user = await req.models.User.findById(userId)
+
+    // update with the new band (if it wasn't already there)
+    if(!user.favorite_bands.includes(band)){
+        user.favorite_bands.push(band)
+    }
+
+    // save
+    await user.save()
+    res.json({status: 'success'})
+    // TODO: catch errors
+})
+
+export default router
+\`\`\`
+
+index.html
+\`\`\`
+<html>
+
+<head>
+  <title>Info upload</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="javascripts/index.js" ><\/script>
+</head>
+
+<body>
+  <h1>Playlist</h1>
+  <h2>Add User</h2>
+  Name: <input id="name_input" type=text />
+  <br>
+  <button onclick = "addUser()">Add User</button>
+  <div id="results"></div>
+
+  <hr>
+  <h2>All users</h2>
+  <button onclick="loadUsers()">Load Users</button>
+  <div id="allusersdiv">
+    click "Load Users" to see users
+  </div>
+
+</body>
+
+</html>
+\`\`\`
+
+index.js
+\`\`\`
+async function addUser(){
+    let name = document.getElementById("name_input").value
+
+    await fetch("/api/v1/users", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username: name})
+    })
+}
+
+async function loadUsers(){
+    document.getElementById("allusersdiv").innerText = "loading..."
+
+    let response = await fetch("/api/v1/users")
+    let usersJson = await response.json()
+
+    let usersHTML = usersJson.map(userInfo => {
+        return \`
+        <hr>
+        <div>
+            <h3>
+                Username: \${userInfo.username}
+                <button onclick="deleteUser('\${userInfo._id}')">Delete</button>
+            </h3>
+            <strong>Favorite Bands:</strong> \${userInfo.favorite_bands ? userInfo.favorite_bands.join(", ") : ""} <br>
+            <strong>Add Band:</strong> <input type="text" id="add_band_text_\${userInfo._id}" />
+            <button onclick="addBand('\${userInfo._id}')">Add Band</button>
+
+            <h3>Playlists</h3>
+            <div id="playlist_div_\${userInfo._id}">Loading playlists...</div>
+
+            <h3>Add Playlist</h3>
+            <strong>Title:</strong> <input type="text" id="add_playlist_title_text_\${userInfo._id}" /> <br>
+            <strong>Songs:</strong> <input type="text" id="add_playlist_song_text_\${userInfo._id}" /> <br>
+            <button onclick="addPlaylist('\${userInfo._id}')">Add Playlist</button>
+        </div>
+        \`
+    }).join("<hr>")
+
+    document.getElementById("allusersdiv").innerHTML = usersHTML 
+
+    usersJson.forEach(userInfo => {
+        loadPlaylistsForUser(userInfo._id)
+    })
+}
+
+async function loadPlaylistsForUser(userId){
+    // get playlists for that user
+    let response = await fetch("/api/v1/playlists?userId=" + userId)
+    let playlistJSON = await response.json()
+
+    // add html to the right div for that user
+    let playlistHTML = playlistJSON.map(playalistInfo => {
+        return \`
+        <div>
+            <h4>Playlist: \${playalistInfo.title}</h4>
+            <strong>Songs:</strong> \${playalistInfo.songs}
+        </div>
+        \`
+    }).join("")
+
+    document.getElementById("playlist_div_" + userId).innerHTML = playlistHTML
+
+}
+
+async function addPlaylist(id){
+    let title = document.getElementById("add_playlist_title_text_" + id).value
+    let songs = document.getElementById("add_playlist_song_text_" + id).value
+
+    await fetch("/api/v1/playlists", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            title: title,
+            songs: songs,
+            userId: id
+        })
+    })
+
+}
+
+async function addBand(id){
+    let bandToAdd = document.getElementById("add_band_text_" + id).value
+
+    await fetch("/api/v1/users/bands", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            userId: id,
+            band: bandToAdd
+        })
+    })
+}
+
+async function deleteUser(id){
+    await fetch("/api/v1/users", {
+        method: "DELETE",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            userId: id
+        })
+    })
+}
+\`\`\``,Qi=`---
+order: 12
+---
+
+\`\`\`
+demo/
+├── routes/
+│   └── api/
+│       └── v1/
+│           └── apiv1.js
+│           └── controllers/
+│               └─ users.js
+├── public/
+│   └── index.html
+│   └── stylesheets/
+│       └── style.css
+│   └── javascripts/
+│       └── index.js
+├── models.js
+└── app.js
+\`\`\`
+
+app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+
+import apiv1Router from './routes/api/v1/apiv1.js'
+
+import models from './models.js'
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use((req, res, next) => {
+    req.models = models
+    next()
+})
+
+app.use('/api/v1', apiv1Router)
+
+export default app;
+\`\`\`
+
+models.js
+\`\`\`
+import mongoose from "mongoose"
+
+const models = {}
+
+console.log("Tryin to connect to mongodb")
+await await mongoose.connect("mongodb+srv://<username>:<pw>@cluster0.i36zdqv.mongodb.net/playlists")
+
+console.log("successfully connected to mondogb")
+
+const userSchema = new mongoose.Schema({
+    username: String,
+    favorite_bands: [String]
+})
+
+models.User = mongoose.model("User", userSchema)
+
+console.log("successfully created db")
+
+export default models
+\`\`\`
+
+apiv1.js
+\`\`\`
+import express from 'express'
+const router = express.Router()
+
+import usersRouter from './controllers/users.js'
+
+router.use('/users', usersRouter)
+
+export default router
+\`\`\`
+
+users.js
+\`\`\`
+import express from 'express'
+const router = express.Router()
+
+router.get('/', async (req, res) => {
+    try {
+        let allUsers = await req.models.User.find()
+        res.json(allUsers)
+    } catch(error) {
+        console.log("error", err)
+        res.status(500).json({status: "server error"})
+    }
+})
+
+router.post('/', async (req, res) => {
+    try {
+        const username = req.body.username
+
+        let newUser = new req.models.User({
+            username: username
+        })
+    
+        await newUser.save()
+
+        res.json({status: 'success'})
+    } catch(error) {
+        console.log("error", err)
+        res.status(500).json({status: "server error"})
+    }
+})
+
+router.post('/bands', async (req, res) => {
+    let userId = req.body.userId
+    let band = req.body.band
+
+    // find the right user
+    let user = await req.models.User.findById(userId)
+
+    // update with the new band
+    if(!user.favorite_bands.includes(band)){
+        user.favorite_bands.push(band)
+    }
+
+    // save
+    await user.save()
+    res.json({status: 'success'})
+})
+
+export default router
+\`\`\`
+
+index.html
+\`\`\`
+<html>
+
+<head>
+  <title>Info upload</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="javascripts/index.js" ><\/script>
+</head>
+
+<body>
+  <h1>Playlist</h1>
+  <h2>Add User</h2>
+  Name: <input id="name_input" type=text />
+  <br>
+  <button onclick = "addUser()">Add User</button>
+  <div id="results"></div>
+
+  <hr>
+  <h2>All users</h2>
+  <button onclick="loadUsers()">Load Users</button>
+  <div id="allusersdiv">
+    click "Load Users" to see users
+  </div>
+
+</body>
+
+</html>
+\`\`\`
+
+index.js
+\`\`\`
+async function addUser(){
+    let name = document.getElementById("name_input").value
+
+    await fetch("/api/v1/users", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username: name})
+    })
+}
+
+async function loadUsers(){
+    document.getElementById("allusersdiv").innerText = "loading..."
+
+    let response = await fetch("/api/v1/users")
+    let usersJson = await response.json()
+
+    let usersHTML = usersJson.map(userInfo => {
+        return \`
+        <hr>
+        <div>
+            <h3>
+                Username: \${userInfo.username}
+                <button onclick="deleteUser('\${userInfo._id}')">Delete</button>
+            </h3>
+            <strong>Favorite Bands:</strong> \${userInfo.favorite_bands ? userInfo.favorite_bands.join(", ") : "" } <br>
+            <strong>Add Band:</strong> <input type="text" id="add_band_text_\${userInfo._id}" />
+            <button onclick="addBand('\${userInfo._id}')">Add Band</button>
+
+            <h3>Playlists</h3>
+            <div id="playlist_div_\${userInfo._id}">Loading playlists...</div>
+
+            <h3>Add Playlist</h3>
+            <strong>Title:</strong> <input type="text" id="add_playlist_title_text_\${userInfo._id}" /> <br>
+            <strong>Songs:</strong> <input type="text" id="add_playlist_song_text_\${userInfo._id}" /> <br>
+            <button onclick="addPlaylist('\${userInfo._id}')">Add Playlist</button>
+        </div>
+        \`
+    }).join("<hr>")
+
+    document.getElementById("allusersdiv").innerHTML = usersHTML 
+
+    usersJson.forEach(userInfo => {
+        loadPlaylistsForUser(userInfo._id)
+    })
+}
+
+async function loadPlaylistsForUser(userId){
+    // get playlists for that user
+    let response = await fetch("/api/v1/playlists?userId=" + userId)
+    let playlistJSON = await response.json()
+
+    // add html to the right div for that user
+    let playlistHTML = playlistJSON.map(playalistInfo => {
+        return \`
+        <div>
+            <h4>Playlist: \${playalistInfo.title}</h4>
+            <strong>Songs:</strong> \${playalistInfo.songs}
+        </div>
+        \`
+    }).join("")
+
+    document.getElementById("playlist_div_" + userId).innerHTML = playlistHTML
+
+}
+
+async function addPlaylist(id){
+    let title = document.getElementById("add_playlist_title_text_" + id).value
+    let songs = document.getElementById("add_playlist_song_text_" + id).value
+
+    await fetch("/api/v1/playlists", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            title: title,
+            songs: songs,
+            userId: id
+        })
+    })
+
+}
+
+async function addBand(id){
+    let bandToAdd = document.getElementById("add_band_text_" + id).value
+
+    await fetch("/api/v1/users/bands", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            userId: id,
+            band: bandToAdd
+        })
+    })
+}
+
+async function deleteUser(id){
+    await fetch("/api/v1/users", {
+        method: "DELETE",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            userId: id
+        })
+    })
+}
+\`\`\``,$i=`---
+order: 14
+---
+
+How does our view (browser) get live updates? (e.g., new posts, chat messages)
+- One solution is **polling**, that is, keeping sending a request to the server asking "ifs there anything new?"
+
+websockets
+- create a connection where messages can be sent at any time in either direction
+
+
+app.js
+\`\`\`
+import express from 'express'
+import enableWs from 'express-ws'
+
+const app = express()
+enableWs(app)
+
+// track websocket connections
+let socketCounter = 1
+let allSockets = []
+
+app.ws('/chatSocket', (ws, res) => {
+    const mySocketNum = socketCounter
+    socketCounter++
+    console.log(\`user \${mySocketNum} connected\`)
+
+    // add this ws to the global array tracking all websockets
+    allSockets.push(ws)
+
+    ws.on('message', (chat) => {
+        console.log(\`chat (user \${mySocketNum}): \${chat}\`)
+        allSockets.forEach(socket => {
+            socket.send(mySocketNum + ": " + chat)
+        })
+    })
+
+    ws.on('close', () => {
+        console.log(\`user \${mySocketNum} disconnected\`)
+        console.log("I should probably delete them from the array or something")
+    })
+})
+
+app.get('/', (req, res) => {
+    res.sendFile(process.cwd() + "/index.html")
+})
+
+app.listen(3000, () => {
+    console.log("Example app listening at http://localhost:3000")
+})
+\`\`\`
+
+index.html
+\`\`\`
+<html>
+<head>
+    <script>
+        const socketURL = "ws://localhost:3000/chatSocket"
+        let webSocket = new WebSocket(socketURL)
+
+        function sendChat() {
+            let chatMsg = document.getElementById("textInput").value
+            webSocket.send(chatMsg)
+        }
+
+        webSocket.onmessage = (event) => {
+            const chat = event.data
+            document.getElementById("output")
+                .innerText += chat + "\\n"
+        }
+    <\/script>
+</head>
+<body>
+    <h1>Web socket chat demo!</h1>
+
+    <input type="text" id="textInput" />
+    <button id="sendBtn" onclick="sendChat()">send</button>
+
+    <h3>chat history</h3>
+    <div id = "output"></div>
+</body>
+</html>
+\`\`\``,ea=`---
+order: 18
+---
+
+- Saving the results of a calculation or request so that in the future, those results can be reused instead of redoing the calculation or request
+	- Caching is often the best first step to make your site faster and able to handle more users
+- Benefits: Makes calculations or requests run faster (or skips them entirely)
+- Risks: The results you saved may be out of date (stale)
+- Also, some requests can’t be cached for different reasons:
+	- The response may be unique each time (e.g., generate a random number)
+	- You want the server to perform an action (e.g., POST or DELETE requests)
+	- You always want most up to date (e.g., bank account balance)
+
+
+### Caching locations
+
+![[caching.png|664]]
+
+<br>
+
+app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+import sessions from 'express-session';
+
+
+// This is a public sample test API key.
+// Don’t submit any personally identifiable information in requests made with this key.
+// Sign in to see your own test API key embedded in code samples.
+import stripeLib from 'stripe'
+const stripe = stripeLib('sk_test_BQokikJOvBiI2HlWgH4olfQ2');
+
+
+import models from './models.js'
+import itemsRouter from './routes/items.js';
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+const oneDay = 1000 * 60 * 60 * 24;
+app.use(sessions({
+    secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
+    saveUninitialized:true,
+    cookie: { maxAge: oneDay },
+    resave: false 
+}))
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use((req, res, next) =>{
+    req.models = models
+    req.stripe = stripe
+    next()
+})
+
+
+app.use('/items', itemsRouter);
+
+export default app;
+\`\`\`
+
+
+items.js
+\`\`\`
+import cache from 'memory-cache'
+import express from 'express';
+var router = express.Router();
+
+// artificially slow down the response
+async function getItemsSlow(req) {
+    const allItems = await req.models.Item.find()
+
+    const sleepSeconds = 5
+    await new Promise(r => setTimeout(r, sleepSeconds * 1000))
+
+    return allItems
+}
+
+router.get("/", async (req, res) => {
+    console.log("got a GET request for all items, first check the cache")
+
+    let allItems = cache.get("allItems")
+
+    if (allItems) {
+        console.log("cache hit: found items in my cache")
+    }
+    else {
+        console.log("cache miss: doing the slow db lookup")
+
+        // let allItems = await req.models.Item.find()
+        allItems = await getItemsSlow(req);
+        console.log("loaded items from db, saving to cache")
+        cache.put("allItems", allItems, 30 * 1000)
+    }
+
+    // res.setHeader('Cache-Control', 'public, max-age=30')
+    res.json(allItems)
+})
+
+router.post("/saveCart", async (req, res) => {
+    console.log(
+        "saving card, session is currently: ", 
+        req.session
+    )
+
+    const cartInfo = req.body
+    //TODO: validate cart info is only item ids and counts
+
+    // for some reason if I save an object (instead of string) 
+    // it gets deleted later
+    req.session.cartInfo = JSON.stringify(cartInfo)
+
+    console.log("session is now", req.session)
+
+    res.json({status: "success"})
+})
+
+router.get('/getCart', async (req, res) => {
+    if(!req.session || !req.session.cartInfo){
+        // if no session or saved cart, just return empty cart
+        res.json([])
+        return
+    }
+
+    const cartInfo = JSON.parse(req.session.cartInfo)
+
+    // add item names and prices to the cart info
+    const combinedCartInfo = await addPricesToCart(cartInfo, req.models)
+
+    res.json(combinedCartInfo)
+})
+
+async function addPricesToCart(cartInfo, models){
+    //cartInfo should start like: [{itemId: 342, itemCount: 2}, {itemId:345, itemCount: 1}, ...]
+
+    // look up in the db all the items listed in my cart
+    const cartItemIds = cartInfo.map(cartItem => cartItem.itemId)
+    const itemsInfo = await models.Item.find().where("_id").in(cartItemIds).exec()
+
+    // itemsInfo will be an array of json, like this:
+    // [{_id:342, name: "orange", price: ...}, {_id: 345, name: "apple", ...},...]
+
+    // transform itemsInfo into an object where I can look up info by the id
+    let itemsInfoById = {}
+    itemsInfo.forEach(itemInfo => {
+        itemsInfoById[itemInfo._id] = itemInfo
+    })
+
+    // itemsInfoById will look like
+    // {
+    //  342: {_id:342, name: "orange", price: ...}
+    //  345: {_id: 345, name: "apple", ...}
+    // }
+
+    // take the cartInfo, and for each item, make a new object that includes the name and price
+    const combinedCartInfo = cartInfo.map(cartItem => {
+        return {
+            itemId: cartItem.itemId, // from user cart
+            itemCount: cartItem.itemCount, // from user cart
+            name: itemsInfoById[cartItem.itemId].name, // from the db
+            price: itemsInfoById[cartItem.itemId].price // from the db
+        }
+    })
+    return combinedCartInfo
+}
+
+async function calculateOrderAmount(req){
+    // get cart info, combine with prices, calculate the total price
+    const cartInfo = JSON.parse(req.session.cartInfo)
+
+    const combinedCartInfo = await addPricesToCart(cartInfo, req.models)
+
+    const totalCost = combinedCartInfo
+        .map(item => item.price * item.itemCount) // get cost for each item type
+        .reduce((prev, curr) => prev + curr)
+
+    return totalCost
+}
+
+
+router.post('/create-payment-intent', async (req, res) => {
+    //look up the order amount
+    let orderAmount = await calculateOrderAmount(req)
+
+    // create a PaymentIntent object with the order amount
+    const paymentIntent = await req.stripe.paymentIntents.create({
+        amount: orderAmount * 100,
+        currency: "usd", // note: 'usd' is actually US cents for some reason (US dollars * 100)
+        automatic_payment_methods: {
+            enabled: true
+        }
+    })
+
+    res.send({
+        clientSecret: paymentIntent.client_secret
+    })
+})
+
+export default router;
+\`\`\``,ta=`---
+order: 16
+---
+
+\`\`\`
+demo/
+├── routes/
+│   └── items.js
+├── public/
+│   └── index.html
+│   └── stylesheets/
+│   └── javascripts/
+│       └── index.js
+│       └── checkout.js
+├── models.js
+└── app.js
+\`\`\`
+
+
+app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+import sessions from 'express-session';
+
+
+// This is a public sample test API key.
+// Don’t submit any personally identifiable information in requests made with this key.
+// Sign in to see your own test API key embedded in code samples.
+import stripeLib from 'stripe'
+const stripe = stripeLib('a_key');
+
+
+import models from './models.js'
+import itemsRouter from './routes/items.js';
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+const oneDay = 1000 * 60 * 60 * 24;
+app.use(sessions({
+    secret: "thisismysecrctekeyfhrgfgrfrty84fwir767",
+    saveUninitialized:true,
+    cookie: { maxAge: oneDay },
+    resave: false 
+}))
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use((req, res, next) =>{
+    req.models = models
+    req.stripe = stripe
+    next()
+})
+
+app.use('/items', itemsRouter);
+
+export default app;
+\`\`\`
+
+models.js
+\`\`\`
+import mongoose from "mongoose";
+
+let models = {};
+
+console.log("connecting to mongodb");
+// Put your MongoDB Atlas connection string in, or
+await mongoose.connect('mongodb+srv://amelialx99:DgBDwhe7oQWZuKup@cluster0.i36zdqv.mongodb.net/storeDemo');
+console.log("connected to mongodb");
+
+//Add schemas and models
+const itemSchema = new mongoose.Schema({
+    name: String,
+    price: Number
+})
+
+models.Item = mongoose.model("Item", itemSchema)
+
+console.log("finished creating models");
+
+export default models;
+\`\`\`
+
+index.js
+\`\`\`
+async function init(){
+    loadItems();
+}
+
+let allItemIds = []
+
+async function loadItems(){
+  document.getElementById("allitemsdiv").innerHTML = "Loading...";
+
+  //load items from server
+  let response = await fetch("/items");
+  let itemsJson = await response.json();
+
+  allItemIds = itemsJson.map(itemInfo => itemInfo._id);
+
+  //display users
+  let itemsHTML = itemsJson.map(itemInfo => {
+      return \`
+      <hr>
+      <div>
+          <h3>Item: \${itemInfo.name}</h3>
+          <strong>Price: </strong>$<span id="item_price_\${itemInfo._id}">\${itemInfo.price}</span><br>
+          <strong>How many do you want?</strong> <input type="number" id="item_num_\${itemInfo._id}" value=0 /> 
+      </div>\`
+  }).join("<hr>")
+
+  document.getElementById("allitemsdiv").innerHTML = itemsHTML;
+
+}
+
+async function checkout(){
+  let cartInfo = allItemIds.map(itemId => {
+      return {
+          itemId: itemId,
+          itemCount: document.getElementById(\`item_num_\${itemId}\`).value,
+      }
+  })
+
+  cartInfo = cartInfo.filter(itemInfo => itemInfo.itemCount > 0)
+
+  let response = await fetch(
+      "/items/saveCart",
+      {
+          method: "POST",
+          body: JSON.stringify(cartInfo),
+          headers: {'Content-Type': 'application/json'}
+      }
+  );
+
+  //once cart is saved, redirect to the checkout page
+  location.href = "/checkout.html"
+}
+\`\`\`
+
+checkout.js
+\`\`\`
+let totalCost = 0;
+
+async function init(){
+    await loadCart();
+
+    if(totalCost > 0){
+      document.getElementById("payment-div").style.display=""
+      // call functions from Stripe Custom Flow tutorial: https://stripe.com/docs/payments/quickstart
+      initialize();
+      checkStatus();
+    }
+}
+
+async function loadCart(){
+    document.getElementById("yourcartdiv").innerHTML = "Loading...";
+
+    //load items from server
+    let response = await fetch("/items/getCart");
+    let cartJson = await response.json();
+
+    //display cart items
+
+    let cartHTML = cartJson.map(itemInfo => {
+        totalCost += itemInfo.price * itemInfo.itemCount;
+        
+        return \`
+        <hr>
+        <div>
+            <h3>Item: \${itemInfo.name}</h3>
+            <strong>Price: </strong>$\${itemInfo.price}<br>
+            <strong>Count</strong> \${itemInfo.itemCount}
+        </div>\`
+    }).join("<hr>")
+    
+    document.getElementById("yourcartdiv").innerHTML = cartHTML;
+    document.getElementById("total_price").innerText = totalCost;
+}
+
+
+// From Stripe Custom Flow tutorial: https://stripe.com/docs/payments/quickstart
+// changed endpoint to: "/items/create-payment-intent
+
+// This is a public sample test API key.
+// Don’t submit any personally identifiable information in requests made with this key.
+// Sign in to see your own test API key embedded in code samples.
+const stripe = Stripe("pk_test_TYooMQauvdEDq54NiTphI7jx");
+
+// The items the customer wants to buy
+const items = [{ id: "xl-tshirt" }];
+
+let elements;
+
+// initialize();
+// checkStatus();
+
+document
+  .querySelector("#payment-form")
+  .addEventListener("submit", handleSubmit);
+
+// Fetches a payment intent and captures the client secret
+async function initialize() {
+  const response = await fetch("/items/create-payment-intent", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items }),
+  });
+  const { clientSecret } = await response.json();
+
+  const appearance = {
+    theme: 'stripe',
+  };
+  elements = stripe.elements({ appearance, clientSecret });
+
+  const paymentElementOptions = {
+    layout: "tabs",
+  };
+
+  const paymentElement = elements.create("payment", paymentElementOptions);
+  paymentElement.mount("#payment-element");
+}
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  setLoading(true);
+
+  const { error } = await stripe.confirmPayment({
+    elements,
+    confirmParams: {
+      // Make sure to change this to your payment completion page
+      return_url: "http://localhost:3000/checkout.html",
+    },
+  });
+
+  // This point will only be reached if there is an immediate error when
+  // confirming the payment. Otherwise, your customer will be redirected to
+  // your \`return_url\`. For some payment methods like iDEAL, your customer will
+  // be redirected to an intermediate site first to authorize the payment, then
+  // redirected to the \`return_url\`.
+  if (error.type === "card_error" || error.type === "validation_error") {
+    showMessage(error.message);
+  } else {
+    showMessage("An unexpected error occurred.");
+  }
+
+  setLoading(false);
+}
+
+// Fetches the payment intent status after payment submission
+async function checkStatus() {
+  const clientSecret = new URLSearchParams(window.location.search).get(
+    "payment_intent_client_secret"
+  );
+
+  if (!clientSecret) {
+    return;
+  }
+
+  const { paymentIntent } = await stripe.retrievePaymentIntent(clientSecret);
+
+  switch (paymentIntent.status) {
+    case "succeeded":
+      showMessage("Payment succeeded!");
+      break;
+    case "processing":
+      showMessage("Your payment is processing.");
+      break;
+    case "requires_payment_method":
+      showMessage("Your payment was not successful, please try again.");
+      break;
+    default:
+      showMessage("Something went wrong.");
+      break;
+  }
+}
+
+// ------- UI helpers -------
+
+function showMessage(messageText) {
+  const messageContainer = document.querySelector("#payment-message");
+
+  messageContainer.classList.remove("hidden");
+  messageContainer.textContent = messageText;
+
+  setTimeout(function () {
+    messageContainer.classList.add("hidden");
+    messageContainer.textContent = "";
+  }, 4000);
+}
+
+// Show a spinner on payment submission
+function setLoading(isLoading) {
+  if (isLoading) {
+    // Disable the button and show a spinner
+    document.querySelector("#submit").disabled = true;
+    document.querySelector("#spinner").classList.remove("hidden");
+    document.querySelector("#button-text").classList.add("hidden");
+  } else {
+    document.querySelector("#submit").disabled = false;
+    document.querySelector("#spinner").classList.add("hidden");
+    document.querySelector("#button-text").classList.remove("hidden");
+  }
+}
+\`\`\``,na=`---
+order: 15
+---
+
+### Forward Proxy
+
+A server that sits between a client (like your computer) and the internet. Forwards your requests to websites and sends the responses back to you. It hides the client from the server.
+
+Uses:
+- Security (firewalls)
+- Anonymity (VPNs, or hackers)
+- [[Caching]]
+
+
+### Reverse Proxy
+
+A server that sits in front of web servers. It receives requests from clients and forwards them to the appropriate backend server. It hides the server from the client.
+
+Benefits:
+- Transparent to client
+- Scalable
+
+
+### Microservices
+
+What are they good at?
+- Scaling different parts of your app up or down
+- Letting individuals teams choose their own favorite technology
+	- Maybe the /login team loves C# and the /getAllVideosForUser team loves JavaScript… with microservices, you can let each group choose
+- Troubleshooting/rollouts/rollbacks are by endpoint
+
+
+#### set environment variables before running npm start (mac)
+
+\`\`\`
+export DEBUG="express:* express-starter:server"
+export DEBUG="http-proxy-middleware* node server.js"
+
+export PORT=3000
+\`\`\`
+> macbook has airplay on port 5000, turn off in setting first
+
+
+#### Load Balancing Proxy
+
+\`\`\`
+import request from 'request';
+
+const servers = ['http://localhost:6001', 'http://localhost:6002' ];
+let cur_server_index = 0;
+app.use('/api/square', (req, res) => {
+  try {
+  	cur_server_index = (cur_server_index  + 1) % servers.length;
+  	req.pipe(request({ url: servers[cur_server_index] + req.originalUrl })).pipe(res);
+  } catch (error) {
+	console.log("error in /api/square:" + error)
+	res.status(500).json({status: "error", error: error});
+  }
+})
+\`\`\`
+
+
+\`\`\`
+microservices/
+├── express-reverse-proxy/
+│   └── app.js
+├── express-reverse-double/
+│   └── app.js
+├── express-reverse-square/
+│   └── app.js
+└── react-client/
+\`\`\`
+
+
+express-reverse-proxy/app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+import { createProxyMiddleware } from 'http-proxy-middleware'
+import request from 'request'
+
+import usersRouter from './routes/users.js';
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser()); 
+
+app.use('/users', usersRouter);
+
+app.get('/api/double', createProxyMiddleware({
+    target: 'http://localhost:5000'
+}))
+
+const servers = ['http://localhost:6001', 'http://localhost:6002']
+let cur_server_index = 0
+app.get('/api/square', (req, res) => {
+    try {
+        cur_server_index = (cur_server_index + 1) % servers.length
+        req
+            .pipe(request({
+                url: servers[cur_server_index] + req.originalUrl
+            }))
+            .pipe(res)
+    } catch (err) {
+        console.log("Error in /api/square: ", err)
+        res.status(500).json({ status: "error", error: err })
+    }
+})
+
+app.use('/*', createProxyMiddleware({
+    target: 'http://localhost:4000',
+    pathRewrite: (path, req) => req.baseUrl,
+    changeOrigin: true
+}))
+
+
+export default app;
+\`\`\`
+
+
+express-service-double/app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+
+import usersRouter from './routes/users.js';
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use('/users', usersRouter);
+
+app.get('/api/double', (req, res) => {
+    let num = req.query.num
+    let doubled = num * 2
+    res.send("" + doubled)
+})
+
+export default app;
+\`\`\`
+
+express-service-square/app.js
+\`\`\`
+import express from 'express';
+import path from 'path';
+import cookieParser from 'cookie-parser';
+import logger from 'morgan';
+
+import usersRouter from './routes/users.js';
+
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use('/users', usersRouter);
+
+app.get('/api/square', (req, res) => {
+    let num = req.query.num
+    let squared = num * num
+    res.send("" + squared)
+})
+
+export default app;
+\`\`\`
+
+
+
+![[5-12demo.png|650]]`,ra=`---
+order: 17
+---
+
+### NON-automated testing
+
+- Click around and try things yourself!
+- Manual testing (team): usually has a list of things to click through
+- User (research) testing: give users your site and let them click around
+
+
+### Automated Testing of Code
+
+- Definition: Automated tests are additional code that tests the code of a project
+	- This includes how things should go correctly AND incorrectly
+- Types of Tests
+	- [[Unit Testing|Unit tests]]: test ONE thing
+	- Integration Tests: isolate and test code that calls other code, for example, is this code connecting to the db?
+	- System Tests/E2E Tests: test the overall system; E2E is the flow end-to-end, System is in the context of a prod-like environment
+	- Stress Tests: test what happens when parts of the system fail
+- Strategies:
+	- Running Tests: Continuous Integration Testing
+	- How do we know our tests are right?
+		- Code Coverage
+		- We don’t know (Skype/postmortems/rollbacks)
+	- Best practices:
+		- When something breaks in prod, the fix should include a test that would have caught that change/error
+		- CI/CD testing: on PR, if something new is broken, block merge
+
+<br>
+\`npm install --save-dev <package>\`
+- Installs the package as a **development dependency**.
+- Adds it to the \`"devDependencies"\` section in \`package.json\`.
+- Used when the package is **only needed during development** (e.g. for testing, building, or linting).
+
+\`npm test\` run test in project
+<br>
+app.test.js
+\`\`\`
+import { assert } from 'chai'
+import request from 'supertest'
+
+import app from '../app.js'
+
+describe('Static server', () => {
+    it('should return index.html if it is requested', async () => {
+        const res = await request(app).get('/index.html')
+
+        assert.equal(res.statusCode, 200)
+
+        assert.include(
+            res.text,
+            '<script src="javascripts/index.js"><\/script>',
+            "body has html code we recognize from index.html"
+        )
+    })
+
+    it("should return 404 for a non-existing file", async() => {
+        const res = await request(app).get("/fdmaifodamsf.html")
+        assert.equal(res.statusCode, 404)
+    })
+})
+\`\`\`
+
+example.test.js
+\`\`\`
+import assert from 'assert'
+
+describe('DemoTest', () => {
+    it('should say 2+2 = 4', () => {
+        assert.equal(2+2, 4)
+    })
+
+    it("should say 4+4 = 8", () => {
+        assert.equal(4+4, 8)
+    })
+
+        it("should say 1+1 = 3", () => {
+        assert.equal(1+1, 3)
+    })
+})
+\`\`\`
+
+items.test.js
+\`\`\`
+import { assert } from 'chai'
+import request from 'supertest'
+
+import app from '../app.js'
+
+describe('Items integration test (with database)', () => {
+    it('should get items from the db for GET items', async () => {
+        const res = await request(app).get('/items')
+
+        assert.equal(res.statusCode, 200)
+        assert.equal(res.type, 'application/json')
+
+        assert.isArray(res.body)
+        assert.include(res.body[0], {
+            name: "apple", 
+            price: 2.99
+        })
+    })
+})
+\`\`\`
+
+package.json
+\`\`\`
+{
+  "name": "express-starter",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node ./bin/www",
+    "test": "mocha"
+  },
+  "dependencies": {
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "express": "^4.19.2",
+    "express-session": "^1.17.2",
+    "mongoose": "^6.0.11",
+    "morgan": "~1.9.1",
+    "stripe": "^9.0.0"
+  },
+  "devDependencies": {
+    "mocha": "^11.4.0"
+  }
+}
+\`\`\``,ia=`---
+order: 19
+---
+
+#### Run a docker container
+
+\`\`\`
+docker run hello-world
+\`\`\`
+Just prints out hello world (good for testing if Docker is working)
+
+\`\`\`
+docker ps
+\`\`\`
+See what is running
+Add “-a” to include stopped containers
+
+\`\`\`
+docker rm CONTAINER_NAME
+\`\`\`
+Remove a docker container
+
+\`\`\`
+docker run -it ubuntu
+\`\`\`
+Run the ubuntu Linux operating system
+Note: “-it” means to run it as an interactive terminal 
+
+\`\`\`
+docker run -p 80:80 nginx
+\`\`\`
+nginx is a popular static web server
+Note: by default, a container is closed to traffic on all ports. 
+- “-p 80:80” says: for traffic coming in on port 80, send it to port 80 inside the container
+
+
+### Docker demo
+
+\`\`\`
+FROM nginx
+COPY . /usr/share/nginx/html
+\`\`\`
+
+The “Dockerfile” is a definition for a docker container.
+It consists of a set of steps, starting “FROM” a specific docker container, and then running additional steps (e.g., copying files) to set up the container the way you want it.
+
+
+### demos
+
+#### nginx/html
+
+\`\`\`
+demo/
+├── index.html
+└── Dockerfile
+\`\`\`
+
+Dockerfile
+\`\`\`
+FROM nginx
+COPY . /usr/share/nginx/html
+\`\`\`
+
+\`\`\`
+docker build -t amelial9/dockerdemo .
+docker run -d -p 80:80 amelial9/dockerdemo
+\`\`\`
+
+
+#### nodedemo
+
+\`\`\`
+demo/
+├── one-of-the-prev-demos
+└── Dockerfile
+\`\`\`
+
+Dockerfile
+\`\`\`
+FROM node
+
+# equivalent to cd /app
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+ENTRYPOINT ["npm", "start"]
+\`\`\`
+
+\`\`\`
+docker build -t amelial9/node-app .
+docker run -d -p 4000:3000 amelial9/node-app
+\`\`\`
+`,aa=`---
+order: 0
+---
+
+#### variable types
+
+\`\`\`
+bool
+Int, UInt: size inferred by platform
+Float, Double
+Character, String
+\`\`\`
+
+
+#### opereators
+
+\`\`\`
++ - * / (but not %)
++= -= *= /= (but not %= ++ or --)
+\`\`\`
+
+
+#### variable declaration
+
+constants: let
+variables: var
+
+
+#### control flow
+
+###### if
+
+\`\`\`
+var temperatureInFahrenheit = 30
+if temperatureInFahrenheit <= 32 {
+  print("It's very cold. Consider wearing a scarf.")
+}
+else if temperatureInFahrenheit > 80 {
+  print("Holy crud! It's hot!")
+}
+else {
+  print("Quit yer whinin'.")
+}
+\`\`\`
+
+
+###### switch
+
+\`\`\`
+let temp = 30
+switch temp {
+  case 0:
+    print("Brr! Freezing!")
+  case 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+       11, 12, 13, 14, 15, 16, 17, 18:
+    print("Still damn cold!")
+  default:
+    print("Meh")
+}
+\`\`\`
+
+
+###### while & repeat while
+
+\`\`\`
+var index : Int = 0
+while index < 5 {
+  print("This is the \\(index)th time I've said this")
+  index += 1
+}
+
+var anotherIndex : Int = 0
+repeat {
+  print("This is the \\(index)th time I've said this")
+  anotherIndex += 1
+} while anotherIndex < 5
+\`\`\`
+
+
+#### composite types
+
+###### arrays
+
+\`\`\`
+var shoppingList : [String] =
+  ["catfish", "water", "tulips", "blue paint"]
+shoppingList[1] = "bottle of water"
+print("I bought a \\(shoppingList[1])")
+print("She bought \\(shoppingList)")
+    
+// Use for-in over an array
+let names = ["Alice", "Bob", "Mallory", "Eve", "Trent"]
+for name in names {
+  print("Hello, \\(name)!")
+}
+\`\`\`
+
+
+###### dictionaries
+
+\`\`\`
+var occupations = [
+    "Malcolm": "Captain",
+    "Kaylee": "Mechanic",
+]
+occupations["Jayne"] = "Public Relations"
+let malJob = occupations["Malcolm"]
+print("Mal is the \\(malJob)")
+print("People work as \\(occupations)")
+    
+var explore = [ 4.5 : "StringValue" ]
+print("Can we key by doubles? \\(explore[4.5])")
+    
+// Use for-in over dictionaries
+for (key, value) in occupations {
+  print("\\(key) is the \\(value)")
+}
+\`\`\`
+
+
+###### enums
+
+\`\`\`
+enum CompassPoint {
+    case North
+    case South
+    case East
+    case West
+}
+enum Planet {
+    case Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune
+}
+    
+var direction = CompassPoint.North
+switch direction {
+    case .North: print("Brrr cold")
+    case .South: print("Watch out for penguins")
+    case .West : print("Where rises the Sun")
+    case .East : print("Where sets the Sun")
+}
+\`\`\`
+
+
+###### tuples
+
+unnamed grouping of values
+\`\`\`
+var city = ("Seattle", "Washington", 5000000)
+var person = ("Teresa", "Nguyen", 39)
+var ssi = city
+ssi = person
+    // Structurally typed!
+print(ssi)
+print(ssi.0)
+\`\`\`
+
+
+#### functions
+
+\`\`\`
+func sayHello(personName : String) -> String {
+    return "Hello, \\(personName)"
+}
+print(sayHello(personName: "Fred"))
+\`\`\`
+
+
+###### nested functions
+
+\`\`\`
+func chooseStepFunction(backwards: Bool) -> (Int) -> Int {
+    func stepForward(input: Int) -> Int { return input + 1 }
+    func stepBackward(input: Int) -> Int { return input - 1 }
+    return backwards ? stepBackward : stepForward
+}
+var currentValue = -2
+let moveNearerToZero = chooseStepFunction(backwards: currentValue > 0)
+while currentValue != 0 {
+    print("\\(currentValue)... ")
+    currentValue = moveNearerToZero(currentValue)
+}
+print("zero!")
+// -2...
+// -1...
+// zero!
+\`\`\``,oa=`---
+order: 1
+---
+
+_macros_: the ability to write a source-level construct
+
+
+#### Two kinds of macros
+
+_syntactic_\xA0macros (C, C++ [[Modules, C Preprocessor#C Preprocessor Intro|preprocessor]])
+	simple text drop-in replacement
+	little to no compiler support
+	potentially itself a source of bugs
+_semantic_\xA0macros (Lisp, Scheme, etc)
+	fully checked and understood by the compiler
+	verified correct
+	this is Swift's implementation
+
+
+#### Swift macro types
+
+_freestanding_\xA0macros
+	\`#\`-prefixed
+	appear anywhere in code
+	almost like source-level function calls
+_attached_\xA0macros
+\`@\`-prefixed
+	modify a declaration they're "attached" to
+	resemble other languages' "custom attributes" or "annotations"
+
+
+Freestanding macros: "#function" and "#warning"
+\`\`\`
+func myFunction() {
+    print("Currently running \\(#function)")
+    #warning("Something's wrong")
+}
+\`\`\`
+\`#function\` returns the name of the currently-scoped function
+\`#warning\` issues a warning during compilation
+
+
+An attached macro: "OptionSet"
+\`\`\`
+@OptionSet<Int>
+struct SundaeToppings {
+    private enum Options: Int {
+        case nuts
+        case cherry
+        case fudge
+    }
+}
+\`\`\`
+This macro sets "nuts", "cherry", and "fudge" to be "bit flags" values (1, 2, 4, ...)`,sa=`---
+order: 2
+---
+
+new instance
+\`\`\`
+var aPoint = Point(x:2, y:3)
+print("aPoint = \\(aPoint.stringified)")
+var anotherPoint = aPoint
+aPoint.x = 12
+print("anotherPoint = \\(anotherPoint), aPoint = \\(aPoint)")
+\`\`\`
+
+\`\`\`
+class Person {
+  let firstName : String
+  let lastName : String
+  var spouse : Person?
+
+  init(first: String, last: String) {
+      firstName = first
+      lastName = last
+  }
+  deinit {
+    print("\\(firstName) is being deinitialized")
+  }
+}
+
+var b = Person(first: "Brad", last: "Pitt")
+var a = Person(first: "Angela", last: "Jolie")
+b.spouse = angelina
+a.spouse = brad
+\`\`\`
+
+
+defining and calling methods on structs
+\`\`\`
+ // ... still in struct Point ...
+  func stringRep() -> String {
+    return "(\\(self.x),\\(self.y))"
+  }
+  static func compare(left: Point, right: Point) -> Bool {
+    return (left.x == right.x) && (left.y == right.y)
+  }
+var o = Point.ORIGIN
+print(o.stringRep())
+if Point.compare(left: o, right: Point.ORIGIN) {
+  print("Yep, they point to the same place")
+}
+o.move(x: 3, y:5)
+print(o.stringRep())
+\`\`\`
+
+\`\`\`
+  init(x:Int32, y:Int32) {
+    self.x = x
+    self.y = y
+  }
+  init(x:Int32, y:Int32, name: String) {
+    self.x = x
+    self.y = y
+    self.name = name
+  }
+  init(y: Int32, x: Int32) {
+    self.x = x
+    self.y = y
+  }
+  init(pt: Point, offsetX: Int32 = 0, offsetY : Int32 = 0) {
+    self = pt
+    self.move(x: offsetX, y:offsetY)
+  }
+}
+\`\`\`
+
+
+###### Failable initializers
+
+Use "init?"
+	Return nil if constuction should fail
+	Makes the receiving reference an optional
+
+Use "init!"
+	Return unwrapped optional
+	Makes the receiving reference an optional
+
+
+`,ca=`---
+order: 4
+---
+
+### Delegation
+
+pattern used a lot within iOS
+enables a class to hand off (delegate) some of its responsibilities
+define a [[Protocols|protocol]] to define the expected functionality
+hold one (or more) instances of the delegate in the class
+call to the delegate as the situation warrants/requires
+
+\`\`\`
+class Dice {
+    let sides : Int
+    let generator : RandomNumberGenerator
+    init(sides: Int, generator: RandomNumberGenerator) {
+      self.sides = sides
+      self.generator = generator
+    }
+    func roll() -> Int {
+      return Int(generator.random() * Double(sides)) + 1
+    }
+}
+protocol DiceGame {
+    var dice : Dice { get }
+    func play()
+}
+protocol DiceGameDelegate {
+    func gameDidStart(game: DiceGame)
+    func game(_ game: DiceGame, didStartNewTurnWithDiceRoll diceRoll: Int)
+    func gameDidEnd(game: DiceGame)
+}
+\`\`\`
+`,la=`---
+order: 5
+---
+
+#### Definitions
+
+a "key" is a string that identifies a specific property
+"key path" is dot-separated keys used to specify a sequence of object properties to traverse
+keys or key paths can be runtime strings or compile-time constants
+a "value" is the value stored in the property
+
+
+\`\`\`
+class Person : NSObject {
+  @objc dynamic var firstName = ""
+  @objc dynamic var lastName = ""
+  @objc dynamic var age = 0
+}
+let p = Person()
+p.firstName = "Fred"
+\`\`\`
+
+We can access the property by "key"
+
+\`\`\`
+let pkeyPath = #keyPath(Person.firstName)
+if let value = p.value(forKey: pkeyPath) {
+  print(value)  // "Fred"
+}
+if let value = p.value(forKey: "firstName") {
+  print(value)  // "Fred"
+}
+\`\`\`
+
+
+`,ua=`### Error handling
+
+An example class:
+\`\`\`
+struct Item {
+    var price: Int
+    var count: Int
+}
+class VendingMachine {
+    var inventory = [
+        "Candy Bar": Item(price: 12, count: 7),
+        "Chips": Item(price: 10, count: 4),
+        "Pretzels": Item(price: 7, count: 11)
+    ]
+    var coinsDeposited = 0
+    func dispenseSnack(snack: String) {
+        print("Dispensing \\(snack)")
+    }
+	enum VendingMachineError: Error {
+	    case InvalidSelection(desired: String)
+	    case InsufficientFunds(coinsNeeded: Int)
+	    case OutOfStock
+	}
+	
+	// declare throws
+	func vend(itemNamed name: String) throws -> String {
+		guard var item = inventory[name] else {
+            throw VendingMachineError.InvalidSelection(desired: name)
+        }
+        
+        guard item.count > 0 else {
+            throw VendingMachineError.OutOfStock
+        }
+        
+        guard item.price <= coinsDeposited else {
+            throw VendingMachineError.InsufficientFunds(coinsNeeded: item.price - coinsDeposited)
+        }
+        
+        coinsDeposited -= item.price
+        item.count -= 1
+        inventory[name] = item
+        dispenseSnack(snack: name)
+        return name
+    }
+}
+\`\`\`
+
+catch exceptions
+\`\`\`
+let vm = VendingMachine()
+do {
+    vm.coinsDeposited = 12
+    try vm.vend(itemNamed: "Diet Coke")
+}
+catch VendingMachineError.OutOfStock {
+    print("I don't have any of that")
+}
+catch VendingMachineError.InsufficientFunds(let coinsReq) {
+    print("You need more money: \\(coinsReq), to be precise")
+}
+catch VendingMachineError.InvalidSelection(let desired) 
+    where desired == "Diet Coke" {
+    print("Sorry, we're a Pepsi place")
+}
+catch VendingMachineError.InvalidSelection(_) {
+    print("We don't carry that")
+}
+catch {
+    print("We really have no idea what went wrong")
+}
+\`\`\`
+
+`,da=`---
+order: 3
+---
+
+describes an "intent to conform" for disparate types
+	similar to an interface in C#/Java
+use\xA0\`protocol\`\xA0keyword
+	then declare properties and methods, no implementation
+	static properties/methods are acceptable
+	protocols can also require specific initializers
+classes, enums, structs can all adopt protocols
+	protocol members that modify a struct must be declared with "mutating"
+extend the protocol using inheritance syntax
+
+
+\`\`\`
+protocol FullyNamed {
+    var fullName : String { get }
+}
+    
+protocol RandomNumberGenerator {
+    func random() -> Double
+}
+\`\`\`
+
+
+### Implementing a protocol
+
+\`\`\`
+struct Person : FullyNamed {
+    var fullName : String
+}
+    
+class LinearCongruentialGenerator: 
+    RandomNumberGenerator {
+    
+    var lastRandom = 42.0
+    let m = 139968.0
+    let a = 3877.0
+    let c = 29573.0
+    func random() -> Double {
+      lastRandom = (lastRandom * a + c).truncatingRemainder(dividingBy: m)
+      return lastRandom / m
+    }
+}
+\`\`\``,fa=`---
+order: 6
+---
+
+### Selectors
+
+necessary for Objective-C compatibility/use
+	but also useful in their own right, to add nominative binding capabilities
+references to methods by name
+	with some amount of compiler checking
+selectors can be used to invoke methods
+	permitting a degree of flexibility in setup/invocation
+used extensively in Cocoa and iOS to match-by-capabilities
+
+
+#### restrictions
+
+class must inherit from NSObject
+	necessary for the Obj-C plumbing "underneath"
+members must be annotated with @objc
+	optional name describes the Obj-C name
+usable on methods and property methods
+
+
+#### Syntax
+
+\`#selector\`\xA0obtains method at compile-time
+parameter is method with names separated by colons
+use\xA0\`getter:\`\xA0or\xA0\`setter:\`\xA0to obtain property getter/setter methods
+
+
+\`\`\`
+class SomeClass: NSObject {
+  @objc let property: String
+
+  @objc(doSomethingWithInt:)
+  func doSomething(_ x: Int) { }
+
+  init(property: String) { self.property = property }
+}
+let selectorForMethod = #selector(SomeClass.doSomething(_:))
+let selectorForPropertyGetter = #selector(getter: SomeClass.property)
+\`\`\``,pa=`
+Label (UILabel)
+	simplest of them all: read-only text
+Image (UIImage View)
+	second-simplest of them all: read-only image
+Text (UITextField)
+	single-line/small-area text input field
+TextView (UITextView)
+	multi-line/large-area text input field
+Button (UIButton)
+	simple push-action with a label
+Switch (UISwitch)
+	simple toggle-switch between one value and another`,ma=`
+Provides:
+	A view controller model to encapsulate the contents of your user interface
+	Handling touch- and motion-based events
+	Graphics and windowing
+	Managing the app's foreground and background execution
+	Customizing the appearance of [[Simple controls|standard UIKit controls]]
+	Animating user-interface content
+	A document model that includes iCloud integration
+
+`,ha=`---
+order: 7
+---
+
+"An automated piece of code that invokes a unit of work in the system and then checks a single assumption about the behavior of that unit of work."
+
+
+#### "AAA" pattern of tests
+
+Arrange
+	establish a baseline
+	this may require several steps
+	may also require the use of "mock objects"
+Act
+	have the code under test do something
+	typically keep it to "just one thing"
+Assert
+	examine the results
+	compare against expected results
+
+
+### XCUnitTest
+
+XCTestCase: base class for unit test suite
+	\`setUp()\`: run before each individual test
+	\`tearDown()\`: run after each individual test
+	write "test" methods
+		accept no parameters
+		return no value
+		prefixed with "test" in the name
+	write "performance test" methods
+		use "self.measure { ... }" to mesaure time to execute
+
+XCTAssert...: assertion functions
+	XCTAssert: expression yields true
+	XCTAssertTrue: boolean condition is true
+	XCTAssertFalse: boolean condition is false
+	XCTAssertNil: expression yields Nil
+	XCTAssertEqual: two expressions are equal
+	XCTAssertNotEqual: two expressions are inequal
+	... and a few others
+	all overloaded to take a trailing "message" argument
+		this message is what's displayed when the test fails`,ga=`---
 order: 0
 ---
 Few takeaways on how to work with agents from lauren tan's [talk](https://x.com/poteto/status/2102050467505430555)
@@ -13410,7 +13410,7 @@ Few takeaways on how to work with agents from lauren tan's [talk](https://x.com/
 	- feature map: what feature exists and how a user reaches them (shortcuts, which element to click)
 - your codebase is the agent's memory. agents will learn whatever existing patterns they see, including workarounds, which spread like virus
 - an agent-friendly codebase might not be the one that's easiest for human to work with
-	- agents love shortcuts, so make the shortcut the correct path. strict boundaries`,_a={"CSE 333/Style checklist.md":`2026-10-20T12:32:00-07:00`,"CSE 333/week 1-2/Intro.md":`2026-10-01T00:10:11-07:00`,"CSE 333/week 1-2/Memory, Data, Parameters.md":`2026-10-03T18:48:59-07:00`,"CSE 333/week 1-2/Modules, C Preprocessor.md":`2026-10-12T17:15:25-07:00`,"CSE 333/week 1-2/Pointers.md":`2026-10-05T20:08:57-07:00`,"CSE 333/week 1-2/Structs, Heap.md":`2026-10-07T15:09:32-07:00`,"CSE 333/week 3-4/Buffering, POSIX I／O, System Calls.md":`2026-10-17T01:29:38-07:00`,"CSE 333/week 3-4/C++ Classes, Constructors, and Copies.md":`2026-10-23T23:08:37-07:00`,"CSE 333/week 3-4/C++ References, Const, Classes.md":`2026-10-21T14:12:13-07:00`,"CSE 333/week 3-4/C++ intro.md":`2026-10-19T17:13:40-07:00`,"CSE 333/week 3-4/Linking, File I／O.md":`2026-10-12T17:15:25-07:00`,"CSE 333/week 3-4/Makefiles, C++ Preview.md":`2026-10-17T01:29:38-07:00`,"CSE 333/week 5-6/C++ Class Details, Heap.md":`2026-10-26T14:16:44-07:00`,"CSE 333/week 5-6/C++ STL, Smart Pointer.md":`2026-11-06T01:47:38-08:00`,"CSE 333/week 5-6/C++ Smart Pointers.md":`2026-11-07T17:01:55-08:00`,"CSE 333/week 5-6/C++ Standard Template Library.md":`2026-10-30T17:30:14-07:00`,"CSE 333/week 5-6/C++ Templates.md":`2026-10-28T16:59:34-07:00`,"CSE 333/week 7-8/C++ Casts, Networks Introduction.md":`2026-11-16T17:26:47-08:00`,"CSE 333/week 7-8/C++ Inheritance I.md":`2026-11-11T00:59:40-08:00`,"CSE 333/week 7-8/C++ Inheritance II, Casts.md":`2026-11-13T23:38:18-08:00`,"CSE 333/week 7-8/Client-side & Server-side Network Programming.md":`2026-11-22T02:04:45-08:00`,"CSE 333/week 7-8/Sockets, DNS.md":`2026-11-18T17:06:47-08:00`,"CSE 333/week 9-11/Concurrency with Processes.md":`2026-12-05T21:51:44-08:00`,"CSE 333/week 9-11/Concurrency with Threads.md":`2026-12-02T18:35:03-08:00`,"CSE 333/week 9-11/HTTP.md":`2026-11-24T01:22:03-08:00`,"CSE 333/week 9-11/Introduction to Concurrency.md":`2026-11-30T17:57:25-08:00`,"CSE 444/week 1-2/DBMS architecture.md":`2026-04-03T23:55:21-07:00`,"CSE 444/week 1-2/Indexing.md":`2026-04-10T03:11:09-07:00`,"CSE 444/week 1-2/Relational Model Review.md":`2026-04-01T13:30:22-07:00`,"CSE 444/week 1-2/Review.md":`2026-03-30T13:36:00-07:00`,"CSE 444/week 1-2/Storage.md":`2026-04-06T18:38:59-07:00`,"CSE 444/week 3-4/Query Optimization.md":`2026-04-25T21:11:47-07:00`,"CSE 444/week 3-4/Query execution and operator algorithms.md":`2026-04-18T03:03:03-07:00`,"CSE 444/week 3-4/Query plan costs.md":`2026-04-25T21:11:47-07:00`,"CSE 444/week 5-6/Concurrency Control.md":`2026-04-30T03:14:32-07:00`,"CSE 444/week 5-6/Optimistic Concurrency Control.md":`2026-05-04T16:21:19-07:00`,"CSE 444/week 7-8/Parallel DBMSs.md":`2026-05-18T13:21:26-07:00`,"CSE 444/week 7-8/Transactions Recovery.md":`2026-05-13T03:03:41-07:00`,"CSE 444/week 9-10/Column Stores.md":`2026-06-06T20:44:35-07:00`,"CSE 444/week 9-10/MapReduce.md":`2026-05-27T13:26:15-07:00`,"CSE 444/week 9-10/Replication.md":`2026-06-06T20:44:35-07:00`,"CSE 444/week 9-10/Spark.md":`2026-05-30T16:45:53-07:00`,"CSE 444/week 9-10/Two-Phase Commit.md":`2026-06-01T13:28:06-07:00`,"DSA/Algo review.md":`2026-08-29T03:09:35-05:00`,"DSA/Big-O Notation.md":`2026-03-21T22:23:56-07:00`,"DSA/DP.md":`2026-03-21T22:23:56-07:00`,"DSA/DSA Patterns - I.md":`2026-03-21T22:23:56-07:00`,"DSA/DSA Patterns - II.md":`2026-03-21T22:23:56-07:00`,"INFO 441/00_Imports.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/00_node project with express server.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/AJAX.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/Simple server template.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/audit img tags.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/checkTime.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/pluralize.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/JSON File Data Flow.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/MVC.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/Middleware.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/MongoDB connection.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/Pterosaurs.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/SQL Injection.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/User Data Demo (MongoDB).md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/XSS (Cross Site Scripting Attacks).md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 5-6/Session (authentication).md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 5-6/User Actions Part 2.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 5-6/User Actions.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 5-6/Websockets.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 7-8/Caching.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 7-8/Carts & Payments.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 7-8/Microservices and Proxies.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 7-8/Testing.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 9-10/Docker.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 1-2/Intro.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 1-2/Macros.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 1-2/Object-orientated Swift.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Dynamic Swft.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Key-Value Coding.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Object-orientated Swift Part 2.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Protocols.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Selectors.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Simple controls.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/UIKit.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Unit Testing.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/01_basic sql/JOINs.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/01_basic sql/Relations and datatypes.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/02_relational model/Create table.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/02_relational model/First normal form.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/02_relational model/INSERT, UPDATE, DELETE.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/02_relational model/Keys.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/02_relational model/NULL.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/02_relational model/Physical data dependence.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/03_intermediate SQL/GROUP BY.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/03_intermediate SQL/HAVING.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/03_intermediate SQL/Simple Aggregation.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/03_intermediate SQL/WITH.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/03_intermediate SQL/Witnesses.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/04_conceptual modeling/Conceptual Database Design.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/04_conceptual modeling/Entity Relationship Diagram.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/04_conceptual modeling/Relationship.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/04_conceptual modeling/SELF JOIN Practice.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/04_conceptual modeling/Weak Entity Sets.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/05_relational schema/CHECK Constraint.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/05_relational schema/FK Constraints.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/05_relational schema/From ERD to relational schema.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/06_logical db design review/Nested Queries.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/07_window functions/Row Number, Rank, Dense Rank.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/07_window functions/Window Functions.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/08_functional dependencies, normalization, views/BCNF Decomposition.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/08_functional dependencies, normalization, views/Functional dependencies.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/08_functional dependencies, normalization, views/Normalization.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/08_functional dependencies, normalization, views/Views & Temp Tables.md":`2026-03-21T22:23:56-07:00`,"Introduction to Database Systems/09_relational algebra/Relational Algebra.md":`2026-10-21T10:51:42-07:00`,"Introduction to Database Systems/10_transactions/Isolation Levels.md":`2026-11-16T02:51:21-08:00`,"Introduction to Database Systems/10_transactions/Locking.md":`2026-11-16T02:51:21-08:00`,"Introduction to Database Systems/10_transactions/Serializability.md":`2026-11-16T02:51:21-08:00`,"Introduction to Database Systems/10_transactions/Transactions & ACID.md":`2026-11-16T02:51:21-08:00`,"Introduction to Database Systems/11_cost estimation, indexes/Cardinality Estimation.md":`2026-11-16T18:21:19-08:00`,"Introduction to Database Systems/11_cost estimation, indexes/Index Cost & Tuning.md":`2026-11-16T03:32:49-08:00`,"Introduction to Database Systems/11_cost estimation, indexes/Indexes.md":`2026-11-16T03:32:49-08:00`,"Introduction to Database Systems/11_cost estimation, indexes/Logical Plans.md":`2026-11-16T18:21:19-08:00`,"Introduction to Database Systems/12_parallel databases, mapreduce, spark/MapReduce and Spark.md":`2026-12-05T19:32:27-08:00`,"Introduction to Database Systems/12_parallel databases, mapreduce, spark/Parallel DBMS.md":`2026-11-16T03:32:49-08:00`,"Introduction to Database Systems/12_parallel databases, mapreduce, spark/Parallel Query Execution.md":`2026-11-16T03:32:49-08:00`,"Introduction to Database Systems/13_semi-structured data/SQL++ Basics and Types.md":`2026-11-16T03:32:49-08:00`,"Introduction to Database Systems/13_semi-structured data/Semi-structured Data.md":`2026-11-16T03:32:49-08:00`,"Introduction to Database Systems/13_semi-structured data/Unnesting and Nesting.md":`2026-11-16T03:32:49-08:00`,"dump/agents.md":`2026-10-18T21:31:48-07:00`,"sync.md":`2026-06-06T20:44:35-07:00`},va=[{id:`sql-notes`,name:`SQL notes`,subtitle:`About SQL and databases`,vaultFolder:`Introduction to Database Systems`},{id:`systems-programming`,name:`Systems Programming`,subtitle:`CSE 333`,vaultFolder:`CSE 333`},{id:`database-systems-internals`,name:`Database Systems Internals`,subtitle:`CSE 444; About databases, more advanced`,vaultFolder:`CSE 444`},{id:`server-side-development`,name:`Server-side Development`,subtitle:`Notes about server from INFO 441`,vaultFolder:`INFO 441`},{id:`ios-development`,name:`iOS Development`,subtitle:`Notes about iOS from INFO 449`,vaultFolder:`INFO 449`},{id:`dump`,name:`dump`,subtitle:`my brain dump`,vaultFolder:`dump`},{id:`dsa`,name:`DSA`,subtitle:``,vaultFolder:`DSA`}];function ya(e){return va.find(t=>t.id===e)}var ba=/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;function xa(e){let t=e.match(ba);if(!t)return;let n=/^order:\s*(\d+)\s*$/m.exec(t[1]);if(n)return Number.parseInt(n[1],10)}function Sa(e){return(e.split(/[/\\]/).pop()??e).replace(/\.md$/i,``)}function Ca(e){let t=e.match(ba);return t?e.slice(t[0].length):e}function wa(e){return e.replace(/\\/g,`/`).replace(/\/+/g,`/`)}var Ta=Object.assign({"../../../millynotes vault/CSE 333/Style checklist.md":Qn,"../../../millynotes vault/CSE 333/week 1-2/Intro.md":$n,"../../../millynotes vault/CSE 333/week 1-2/Memory, Data, Parameters.md":er,"../../../millynotes vault/CSE 333/week 1-2/Modules, C Preprocessor.md":tr,"../../../millynotes vault/CSE 333/week 1-2/Pointers.md":nr,"../../../millynotes vault/CSE 333/week 1-2/Structs, Heap.md":rr,"../../../millynotes vault/CSE 333/week 3-4/Buffering, POSIX I／O, System Calls.md":ir,"../../../millynotes vault/CSE 333/week 3-4/C++ Classes, Constructors, and Copies.md":ar,"../../../millynotes vault/CSE 333/week 3-4/C++ References, Const, Classes.md":or,"../../../millynotes vault/CSE 333/week 3-4/C++ intro.md":sr,"../../../millynotes vault/CSE 333/week 3-4/Linking, File I／O.md":cr,"../../../millynotes vault/CSE 333/week 3-4/Makefiles, C++ Preview.md":lr,"../../../millynotes vault/CSE 333/week 5-6/C++ Class Details, Heap.md":ur,"../../../millynotes vault/CSE 333/week 5-6/C++ STL, Smart Pointer.md":dr,"../../../millynotes vault/CSE 333/week 5-6/C++ Smart Pointers.md":fr,"../../../millynotes vault/CSE 333/week 5-6/C++ Standard Template Library.md":pr,"../../../millynotes vault/CSE 333/week 5-6/C++ Templates.md":mr,"../../../millynotes vault/CSE 333/week 7-8/C++ Casts, Networks Introduction.md":hr,"../../../millynotes vault/CSE 333/week 7-8/C++ Inheritance I.md":gr,"../../../millynotes vault/CSE 333/week 7-8/C++ Inheritance II, Casts.md":_r,"../../../millynotes vault/CSE 333/week 7-8/Client-side & Server-side Network Programming.md":vr,"../../../millynotes vault/CSE 333/week 7-8/Sockets, DNS.md":yr,"../../../millynotes vault/CSE 333/week 9-11/Concurrency with Processes.md":br,"../../../millynotes vault/CSE 333/week 9-11/Concurrency with Threads.md":xr,"../../../millynotes vault/CSE 333/week 9-11/HTTP.md":Sr,"../../../millynotes vault/CSE 333/week 9-11/Introduction to Concurrency.md":Cr,"../../../millynotes vault/CSE 444/week 1-2/DBMS architecture.md":wr,"../../../millynotes vault/CSE 444/week 1-2/Indexing.md":Tr,"../../../millynotes vault/CSE 444/week 1-2/Relational Model Review.md":Er,"../../../millynotes vault/CSE 444/week 1-2/Review.md":Dr,"../../../millynotes vault/CSE 444/week 1-2/Storage.md":Or,"../../../millynotes vault/CSE 444/week 3-4/Query Optimization.md":kr,"../../../millynotes vault/CSE 444/week 3-4/Query execution and operator algorithms.md":Ar,"../../../millynotes vault/CSE 444/week 3-4/Query plan costs.md":jr,"../../../millynotes vault/CSE 444/week 5-6/Concurrency Control.md":Mr,"../../../millynotes vault/CSE 444/week 5-6/Optimistic Concurrency Control.md":Nr,"../../../millynotes vault/CSE 444/week 7-8/Parallel DBMSs.md":Pr,"../../../millynotes vault/CSE 444/week 7-8/Transactions Recovery.md":Fr,"../../../millynotes vault/CSE 444/week 9-10/Column Stores.md":Ir,"../../../millynotes vault/CSE 444/week 9-10/MapReduce.md":Lr,"../../../millynotes vault/CSE 444/week 9-10/Replication.md":Rr,"../../../millynotes vault/CSE 444/week 9-10/Spark.md":zr,"../../../millynotes vault/CSE 444/week 9-10/Two-Phase Commit.md":Br,"../../../millynotes vault/DSA/Algo review.md":Vr,"../../../millynotes vault/DSA/Big-O Notation.md":Hr,"../../../millynotes vault/DSA/DP.md":Ur,"../../../millynotes vault/DSA/DSA Patterns - I.md":Wr,"../../../millynotes vault/DSA/DSA Patterns - II.md":Gr,"../../../millynotes vault/INFO 441/00_Imports.md":Kr,"../../../millynotes vault/INFO 441/week 1-2/00_node project with express server.md":qr,"../../../millynotes vault/INFO 441/week 1-2/AJAX.md":Jr,"../../../millynotes vault/INFO 441/week 1-2/Simple server template.md":Yr,"../../../millynotes vault/INFO 441/week 1-2/audit img tags.md":Xr,"../../../millynotes vault/INFO 441/week 1-2/checkTime.md":Zr,"../../../millynotes vault/INFO 441/week 1-2/pluralize.md":Qr,"../../../millynotes vault/INFO 441/week 3-4/JSON File Data Flow.md":$r,"../../../millynotes vault/INFO 441/week 3-4/MVC.md":ei,"../../../millynotes vault/INFO 441/week 3-4/Middleware.md":ti,"../../../millynotes vault/INFO 441/week 3-4/MongoDB connection.md":ni,"../../../millynotes vault/INFO 441/week 3-4/Pterosaurs.md":ri,"../../../millynotes vault/INFO 441/week 3-4/SQL Injection.md":ii,"../../../millynotes vault/INFO 441/week 3-4/User Data Demo (MongoDB).md":ai,"../../../millynotes vault/INFO 441/week 3-4/XSS (Cross Site Scripting Attacks).md":oi,"../../../millynotes vault/INFO 441/week 5-6/Session (authentication).md":si,"../../../millynotes vault/INFO 441/week 5-6/User Actions Part 2.md":ci,"../../../millynotes vault/INFO 441/week 5-6/User Actions.md":li,"../../../millynotes vault/INFO 441/week 5-6/Websockets.md":ui,"../../../millynotes vault/INFO 441/week 7-8/Caching.md":di,"../../../millynotes vault/INFO 441/week 7-8/Carts & Payments.md":fi,"../../../millynotes vault/INFO 441/week 7-8/Microservices and Proxies.md":pi,"../../../millynotes vault/INFO 441/week 7-8/Testing.md":mi,"../../../millynotes vault/INFO 441/week 9-10/Docker.md":hi,"../../../millynotes vault/INFO 449/week 1-2/Intro.md":gi,"../../../millynotes vault/INFO 449/week 1-2/Macros.md":_i,"../../../millynotes vault/INFO 449/week 1-2/Object-orientated Swift.md":vi,"../../../millynotes vault/INFO 449/week 3-4/Dynamic Swft.md":yi,"../../../millynotes vault/INFO 449/week 3-4/Key-Value Coding.md":bi,"../../../millynotes vault/INFO 449/week 3-4/Object-orientated Swift Part 2.md":xi,"../../../millynotes vault/INFO 449/week 3-4/Protocols.md":Si,"../../../millynotes vault/INFO 449/week 3-4/Selectors.md":Ci,"../../../millynotes vault/INFO 449/week 3-4/Simple controls.md":wi,"../../../millynotes vault/INFO 449/week 3-4/UIKit.md":Ti,"../../../millynotes vault/INFO 449/week 3-4/Unit Testing.md":Ei,"../../../millynotes vault/Introduction to Database Systems/01_basic sql/JOINs.md":Di,"../../../millynotes vault/Introduction to Database Systems/01_basic sql/Relations and datatypes.md":Oi,"../../../millynotes vault/Introduction to Database Systems/02_relational model/Create table.md":ki,"../../../millynotes vault/Introduction to Database Systems/02_relational model/First normal form.md":Ai,"../../../millynotes vault/Introduction to Database Systems/02_relational model/INSERT, UPDATE, DELETE.md":ji,"../../../millynotes vault/Introduction to Database Systems/02_relational model/Keys.md":Mi,"../../../millynotes vault/Introduction to Database Systems/02_relational model/NULL.md":Ni,"../../../millynotes vault/Introduction to Database Systems/02_relational model/Physical data dependence.md":Pi,"../../../millynotes vault/Introduction to Database Systems/03_intermediate SQL/GROUP BY.md":Fi,"../../../millynotes vault/Introduction to Database Systems/03_intermediate SQL/HAVING.md":Ii,"../../../millynotes vault/Introduction to Database Systems/03_intermediate SQL/Simple Aggregation.md":Li,"../../../millynotes vault/Introduction to Database Systems/03_intermediate SQL/WITH.md":Ri,"../../../millynotes vault/Introduction to Database Systems/03_intermediate SQL/Witnesses.md":zi,"../../../millynotes vault/Introduction to Database Systems/04_conceptual modeling/Conceptual Database Design.md":Bi,"../../../millynotes vault/Introduction to Database Systems/04_conceptual modeling/Entity Relationship Diagram.md":Vi,"../../../millynotes vault/Introduction to Database Systems/04_conceptual modeling/Relationship.md":Hi,"../../../millynotes vault/Introduction to Database Systems/04_conceptual modeling/SELF JOIN Practice.md":Ui,"../../../millynotes vault/Introduction to Database Systems/04_conceptual modeling/Weak Entity Sets.md":Wi,"../../../millynotes vault/Introduction to Database Systems/05_relational schema/CHECK Constraint.md":Gi,"../../../millynotes vault/Introduction to Database Systems/05_relational schema/FK Constraints.md":Ki,"../../../millynotes vault/Introduction to Database Systems/05_relational schema/From ERD to relational schema.md":qi,"../../../millynotes vault/Introduction to Database Systems/06_logical db design review/Nested Queries.md":Ji,"../../../millynotes vault/Introduction to Database Systems/07_window functions/Row Number, Rank, Dense Rank.md":Yi,"../../../millynotes vault/Introduction to Database Systems/07_window functions/Window Functions.md":Xi,"../../../millynotes vault/Introduction to Database Systems/08_functional dependencies, normalization, views/BCNF Decomposition.md":Zi,"../../../millynotes vault/Introduction to Database Systems/08_functional dependencies, normalization, views/Functional dependencies.md":Qi,"../../../millynotes vault/Introduction to Database Systems/08_functional dependencies, normalization, views/Normalization.md":$i,"../../../millynotes vault/Introduction to Database Systems/08_functional dependencies, normalization, views/Views & Temp Tables.md":ea,"../../../millynotes vault/Introduction to Database Systems/09_relational algebra/Relational Algebra.md":ta,"../../../millynotes vault/Introduction to Database Systems/10_transactions/Isolation Levels.md":na,"../../../millynotes vault/Introduction to Database Systems/10_transactions/Locking.md":ra,"../../../millynotes vault/Introduction to Database Systems/10_transactions/Serializability.md":ia,"../../../millynotes vault/Introduction to Database Systems/10_transactions/Transactions & ACID.md":aa,"../../../millynotes vault/Introduction to Database Systems/11_cost estimation, indexes/Cardinality Estimation.md":oa,"../../../millynotes vault/Introduction to Database Systems/11_cost estimation, indexes/Index Cost & Tuning.md":sa,"../../../millynotes vault/Introduction to Database Systems/11_cost estimation, indexes/Indexes.md":ca,"../../../millynotes vault/Introduction to Database Systems/11_cost estimation, indexes/Logical Plans.md":la,"../../../millynotes vault/Introduction to Database Systems/12_parallel databases, mapreduce, spark/MapReduce and Spark.md":ua,"../../../millynotes vault/Introduction to Database Systems/12_parallel databases, mapreduce, spark/Parallel DBMS.md":da,"../../../millynotes vault/Introduction to Database Systems/12_parallel databases, mapreduce, spark/Parallel Query Execution.md":fa,"../../../millynotes vault/Introduction to Database Systems/13_semi-structured data/SQL++ Basics and Types.md":pa,"../../../millynotes vault/Introduction to Database Systems/13_semi-structured data/Semi-structured Data.md":ma,"../../../millynotes vault/Introduction to Database Systems/13_semi-structured data/Unnesting and Nesting.md":ha,"../../../millynotes vault/dump/agents.md":ga,"../../../millynotes vault/sync.md":``}),Ea=va.map(e=>e.vaultFolder);function Da(e,t){let n=e.replace(/\\/g,`/`),r=`millynotes vault/${t}/`,i=n.lastIndexOf(r);return i===-1?null:n.slice(i+r.length)}var Oa=new Map;for(let[e,t]of Object.entries(Ta))for(let n of Ea){let r=Da(e,n);if(r){Oa.set(`${n}::${wa(r)}`,t);break}}function ka(e,t){let n=`${e}::${wa(t)}`;return Oa.get(n)??null}function Aa(e,t){return`/category/${encodeURIComponent(e)}/note/${encodeURIComponent(t)}`}function ja(e){let t=[];for(let[n,r]of Object.entries(Ta)){let i=Da(n,e);if(i===null)continue;let a=xa(r);a!==void 0&&t.push({title:Sa(i),order:a,relativePath:i})}return t.sort((e,t)=>e.order-t.order),t}var Ma=new Map(va.map(e=>[e.vaultFolder,e]));function Na(e,t=40){let n=e.trim().toLowerCase();if(n.length<2)return[];let r=n.split(/\s+/).filter(Boolean);if(r.length===0)return[];let i=[];outer:for(let[e,n]of Object.entries(Ta)){let a=null,o=null;for(let t of Ea){let n=Da(e,t);if(n!==null){a=t,o=n;break}}if(!a||o===null)continue;let s=Ma.get(a);if(!s||xa(n)===void 0)continue;let c=Sa(o),l=wa(o),u=`${c}\n${l}\n${Ca(n)}`.toLowerCase();if(r.every(e=>u.includes(e))&&(i.push({categoryId:s.id,categoryName:s.name,relativePath:l,title:c}),i.length>=t))break outer}return i.sort((e,t)=>e.title.localeCompare(t.title,void 0,{sensitivity:`base`})),i}function Pa(e=12){let t=[];for(let e of va)for(let n of ja(e.vaultFolder)){let r=_a[`${e.vaultFolder}/${wa(n.relativePath)}`];r&&t.push({categoryId:e.id,categoryName:e.name,relativePath:wa(n.relativePath),title:n.title,added:new Date(r)})}return t.sort((e,t)=>t.added.getTime()-e.added.getTime()),t.slice(0,e)}var Fa=o((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.fragment`);function r(e,n,r){var i=null;if(r!==void 0&&(i=``+r),n.key!==void 0&&(i=``+n.key),`key`in n)for(var a in r={},n)a!==`key`&&(r[a]=n[a]);else r=n;return n=r.ref,{$$typeof:t,type:e,key:i,ref:n===void 0?null:n,props:r}}e.Fragment=n,e.jsx=r,e.jsxs=r})),D=o(((e,t)=>{t.exports=Fa()}))(),Ia=new Map(va.map(e=>[e.id,ja(e.vaultFolder)]));function La(e){let t=/^\/category\/([^/]+)/.exec(e);return t?decodeURIComponent(t[1]):void 0}function Ra(){let{pathname:e}=lt(),t=La(e),[n,r]=(0,v.useState)({}),i=e=>n[e]??e===t,a=e=>r(t=>({...t,[e]:!i(e)}));return(0,D.jsxs)(`nav`,{className:`sidebar`,"aria-label":`Notes`,children:[(0,D.jsx)(`p`,{className:`sidebar__heading`,children:`Categories`}),(0,D.jsx)(`ul`,{className:`sidebar__list`,children:va.map(t=>{let n=Ia.get(t.id)??[],r=i(t.id);return(0,D.jsxs)(`li`,{className:`sidebar__group`,children:[(0,D.jsxs)(`div`,{className:`sidebar__group-row`,children:[(0,D.jsx)(Fn,{to:`/category/${t.id}`,end:!0,className:`sidebar__category`,children:t.name}),n.length>0?(0,D.jsx)(`button`,{type:`button`,className:`sidebar__toggle`,"aria-expanded":r,"aria-label":`${r?`Collapse`:`Expand`} ${t.name}`,onClick:()=>a(t.id),children:(0,D.jsx)(`svg`,{width:12,height:12,viewBox:`0 0 12 12`,"aria-hidden":!0,children:(0,D.jsx)(`path`,{d:`M4.5 2.5 8 6l-3.5 3.5`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.4`,strokeLinecap:`round`,strokeLinejoin:`round`})})}):null]}),r?(0,D.jsx)(`ul`,{className:`sidebar__notes`,children:n.map(n=>{let r=Aa(t.id,n.relativePath);return(0,D.jsx)(`li`,{children:(0,D.jsx)(Pn,{to:r,className:`sidebar__note`,"aria-current":e===r?`page`:void 0,children:n.title})},n.relativePath)})}):null]},t.id)})})]})}function za(){let{pathname:e}=lt(),[t,n]=(0,v.useState)(``),[r,i]=(0,v.useState)(!1),[a,o]=(0,v.useState)(!1),[s,c]=(0,v.useState)(!1),l=(0,v.useRef)(null),u=(0,v.useMemo)(()=>Na(t),[t]),d=t.trim().length>=2,f=r&&d;(0,v.useLayoutEffect)(()=>{window.scrollTo(0,0)},[e]),(0,v.useEffect)(()=>{o(!1),i(!1),c(!1)},[e]),(0,v.useEffect)(()=>{let e=e=>{l.current?.contains(e.target)||i(!1)};return document.addEventListener(`mousedown`,e),()=>document.removeEventListener(`mousedown`,e)},[]),(0,v.useEffect)(()=>{if(!a&&!s)return;let e=e=>{e.key===`Escape`&&(o(!1),c(!1))};return window.addEventListener(`keydown`,e),()=>window.removeEventListener(`keydown`,e)},[a,s]);let p=()=>{o(!0),i(!0)},m=(0,D.jsx)(`ul`,{className:`nav__search-results`,id:`nav-search-results`,role:`listbox`,"aria-label":`Search results`,hidden:!f,children:d&&u.length===0?(0,D.jsx)(`li`,{className:`nav__search-empty`,role:`option`,children:`No notes match.`}):u.map(e=>(0,D.jsx)(`li`,{role:`option`,children:(0,D.jsxs)(Pn,{className:`nav__search-hit`,to:Aa(e.categoryId,e.relativePath),onMouseDown:e=>e.preventDefault(),onClick:()=>{i(!1),o(!1)},children:[(0,D.jsx)(`span`,{className:`nav__search-hit-title`,children:e.title}),(0,D.jsx)(`span`,{className:`nav__search-hit-meta`,children:e.categoryName})]})},`${e.categoryId}::${e.relativePath}`))});return(0,D.jsxs)(`div`,{className:`layout`,children:[(0,D.jsx)(`header`,{className:`nav`,children:(0,D.jsxs)(`div`,{className:`nav__inner`,children:[(0,D.jsxs)(`div`,{className:`nav__title-group`,children:[(0,D.jsx)(`button`,{type:`button`,className:`nav__menu-btn`,"aria-label":s?`Close menu`:`Open menu`,"aria-expanded":s,"aria-controls":`site-sidebar`,onClick:()=>c(e=>!e),children:(0,D.jsx)(`svg`,{width:18,height:18,viewBox:`0 0 24 24`,"aria-hidden":!0,children:(0,D.jsx)(`path`,{d:`M4 7h16M4 12h16M4 17h16`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`,strokeLinecap:`round`})})}),(0,D.jsx)(`img`,{className:`nav__portrait`,src:`/portrait.svg`,width:40,height:40,alt:``}),(0,D.jsx)(`h1`,{className:`nav__brand`,children:(0,D.jsx)(Pn,{to:`/`,className:`nav__brand-link`,children:`Amelia's Notes & Brain Dump.`})})]}),(0,D.jsxs)(`div`,{className:`nav__search-wrap`,ref:l,children:[(0,D.jsxs)(`label`,{className:`nav__search nav__search--desktop`,"aria-label":`Search`,children:[(0,D.jsx)(`input`,{type:`search`,placeholder:`Search…`,autoComplete:`off`,value:t,onChange:e=>{n(e.target.value),i(!0)},onFocus:()=>i(!0),"aria-autocomplete":`list`,"aria-controls":`nav-search-results`,"aria-expanded":f}),m]}),(0,D.jsx)(`button`,{type:`button`,className:`nav__search-btn`,"aria-label":`Open search`,onClick:p,children:(0,D.jsxs)(`svg`,{className:`nav__search-btn-icon`,width:18,height:18,viewBox:`0 0 24 24`,"aria-hidden":!0,children:[(0,D.jsx)(`circle`,{cx:`11`,cy:`11`,r:`6.5`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`}),(0,D.jsx)(`path`,{d:`M16.2 16.2 20 20`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`,strokeLinecap:`round`})]})})]})]})}),a?(0,D.jsxs)(`div`,{className:`nav__search-mobile`,role:`dialog`,"aria-modal":`true`,"aria-label":`Search notes`,children:[(0,D.jsx)(`button`,{type:`button`,className:`nav__search-mobile-backdrop`,"aria-label":`Close search`,onClick:()=>o(!1)}),(0,D.jsxs)(`div`,{className:`nav__search-mobile-panel`,children:[(0,D.jsx)(`label`,{className:`nav__search nav__search--mobile-field`,"aria-label":`Search`,children:(0,D.jsx)(`input`,{type:`search`,placeholder:`Search…`,autoComplete:`off`,value:t,onChange:e=>{n(e.target.value),i(!0)},onFocus:()=>i(!0),"aria-autocomplete":`list`,"aria-controls":`nav-search-results-mobile`,"aria-expanded":f,autoFocus:!0})}),(0,D.jsx)(`ul`,{className:`nav__search-results nav__search-results--mobile`,id:`nav-search-results-mobile`,role:`listbox`,"aria-label":`Search results`,children:d&&u.length===0?(0,D.jsx)(`li`,{className:`nav__search-empty`,role:`option`,children:`No notes match.`}):u.map(e=>(0,D.jsx)(`li`,{role:`option`,children:(0,D.jsxs)(Pn,{className:`nav__search-hit`,to:Aa(e.categoryId,e.relativePath),onMouseDown:e=>e.preventDefault(),onClick:()=>{i(!1),o(!1)},children:[(0,D.jsx)(`span`,{className:`nav__search-hit-title`,children:e.title}),(0,D.jsx)(`span`,{className:`nav__search-hit-meta`,children:e.categoryName})]})},`m-${e.categoryId}::${e.relativePath}`))})]})]}):null,(0,D.jsxs)(`div`,{className:`shell`,children:[s?(0,D.jsx)(`button`,{type:`button`,className:`shell__backdrop`,"aria-label":`Close menu`,onClick:()=>c(!1)}):null,(0,D.jsx)(`aside`,{id:`site-sidebar`,className:`shell__sidebar${s?` shell__sidebar--open`:``}`,children:(0,D.jsx)(Ra,{})}),(0,D.jsx)(`main`,{className:`shell__main`,children:(0,D.jsx)(Vt,{})})]}),(0,D.jsx)(`footer`,{className:`footer`,children:(0,D.jsx)(`p`,{children:`© 2026 Amelia Li`})})]})}var Ba=12,Va=new Intl.DateTimeFormat(void 0,{month:`short`,day:`numeric`,year:`numeric`});function Ha(){let e=Pa(Ba);return(0,D.jsxs)(`section`,{className:`recent`,"aria-labelledby":`recent-heading`,children:[(0,D.jsx)(`h2`,{id:`recent-heading`,className:`recent__heading`,children:`Recently added`}),(0,D.jsx)(`ul`,{className:`recent__list`,children:e.map(e=>(0,D.jsx)(`li`,{className:`recent__row`,children:(0,D.jsxs)(Pn,{to:Aa(e.categoryId,e.relativePath),className:`recent__link`,children:[(0,D.jsx)(`span`,{className:`recent__title`,children:e.title}),(0,D.jsxs)(`span`,{className:`recent__meta`,children:[(0,D.jsx)(`span`,{children:e.categoryName}),(0,D.jsx)(`time`,{dateTime:e.added.toISOString(),children:Va.format(e.added)})]})]})},`${e.categoryId}::${e.relativePath}`))})]})}function Ua(){let{categoryId:e}=gt(),t=e?ya(e):void 0;if(!t)return(0,D.jsx)(Bt,{to:`/`,replace:!0});let n=ja(t.vaultFolder);return(0,D.jsxs)(`section`,{className:`category-detail`,"aria-labelledby":`category-title`,children:[(0,D.jsxs)(`h1`,{id:`category-title`,className:`category-detail__title`,children:[`Category: `,t.name]}),(0,D.jsx)(`ul`,{className:`category-detail__list`,children:n.map(e=>(0,D.jsx)(`li`,{className:`category-detail__row`,children:(0,D.jsx)(Pn,{to:Aa(t.id,e.relativePath),className:`category-detail__link`,children:e.title})},e.relativePath))})]})}function Wa(e){let t=[],n=String(e||``),r=n.indexOf(`,`),i=0,a=!1;for(;!a;){r===-1&&(r=n.length,a=!0);let e=n.slice(i,r).trim();(e||!a)&&t.push(e),i=r+1,r=n.indexOf(`,`,i)}return t}function Ga(e,t){let n=t||{};return(e[e.length-1]===``?[...e,``]:e).join((n.padRight?` `:``)+`,`+(n.padLeft===!1?``:` `)).trim()}var Ka=/^[$_\p{ID_Start}][$_\u{200C}\u{200D}\p{ID_Continue}]*$/u,qa=/^[$_\p{ID_Start}][-$_\u{200C}\u{200D}\p{ID_Continue}]*$/u,Ja={};function Ya(e,t){return((t||Ja).jsx?qa:Ka).test(e)}var Xa=/[ \t\n\f\r]/g;function Za(e){return typeof e==`object`?e.type===`text`?Qa(e.value):!1:Qa(e)}function Qa(e){return e.replace(Xa,``)===``}var $a=class{constructor(e,t,n){this.normal=t,this.property=e,n&&(this.space=n)}};$a.prototype.normal={},$a.prototype.property={},$a.prototype.space=void 0;function eo(e,t){let n={},r={};for(let t of e)Object.assign(n,t.property),Object.assign(r,t.normal);return new $a(n,r,t)}function to(e){return e.toLowerCase()}var no=class{constructor(e,t){this.attribute=t,this.property=e}};no.prototype.attribute=``,no.prototype.booleanish=!1,no.prototype.boolean=!1,no.prototype.commaOrSpaceSeparated=!1,no.prototype.commaSeparated=!1,no.prototype.defined=!1,no.prototype.mustUseProperty=!1,no.prototype.number=!1,no.prototype.overloadedBoolean=!1,no.prototype.property=``,no.prototype.spaceSeparated=!1,no.prototype.space=void 0;var ro=s({boolean:()=>ao,booleanish:()=>oo,commaOrSpaceSeparated:()=>uo,commaSeparated:()=>lo,number:()=>O,overloadedBoolean:()=>so,spaceSeparated:()=>co}),io=0,ao=fo(),oo=fo(),so=fo(),O=fo(),co=fo(),lo=fo(),uo=fo();function fo(){return 2**++io}var po=Object.keys(ro),mo=class extends no{constructor(e,t,n,r){let i=-1;if(super(e,t),ho(this,`space`,r),typeof n==`number`)for(;++i<po.length;){let e=po[i];ho(this,po[i],(n&ro[e])===ro[e])}}};mo.prototype.defined=!0;function ho(e,t,n){n&&(e[t]=n)}function go(e){let t={},n={};for(let[r,i]of Object.entries(e.properties)){let a=new mo(r,e.transform(e.attributes||{},r),i,e.space);e.mustUseProperty&&e.mustUseProperty.includes(r)&&(a.mustUseProperty=!0),t[r]=a,n[to(r)]=r,n[to(a.attribute)]=r}return new $a(t,n,e.space)}var _o=go({properties:{ariaActiveDescendant:null,ariaAtomic:oo,ariaAutoComplete:null,ariaBusy:oo,ariaChecked:oo,ariaColCount:O,ariaColIndex:O,ariaColSpan:O,ariaControls:co,ariaCurrent:null,ariaDescribedBy:co,ariaDetails:null,ariaDisabled:oo,ariaDropEffect:co,ariaErrorMessage:null,ariaExpanded:oo,ariaFlowTo:co,ariaGrabbed:oo,ariaHasPopup:null,ariaHidden:oo,ariaInvalid:null,ariaKeyShortcuts:null,ariaLabel:null,ariaLabelledBy:co,ariaLevel:O,ariaLive:null,ariaModal:oo,ariaMultiLine:oo,ariaMultiSelectable:oo,ariaOrientation:null,ariaOwns:co,ariaPlaceholder:null,ariaPosInSet:O,ariaPressed:oo,ariaReadOnly:oo,ariaRelevant:null,ariaRequired:oo,ariaRoleDescription:co,ariaRowCount:O,ariaRowIndex:O,ariaRowSpan:O,ariaSelected:oo,ariaSetSize:O,ariaSort:null,ariaValueMax:O,ariaValueMin:O,ariaValueNow:O,ariaValueText:null,role:null},transform(e,t){return t===`role`?t:`aria-`+t.slice(4).toLowerCase()}});function vo(e,t){return t in e?e[t]:t}function yo(e,t){return vo(e,t.toLowerCase())}var bo=go({attributes:{acceptcharset:`accept-charset`,classname:`class`,htmlfor:`for`,httpequiv:`http-equiv`},mustUseProperty:[`checked`,`multiple`,`muted`,`selected`],properties:{abbr:null,accept:lo,acceptCharset:co,accessKey:co,action:null,allow:null,allowFullScreen:ao,allowPaymentRequest:ao,allowUserMedia:ao,alt:null,as:null,async:ao,autoCapitalize:null,autoComplete:co,autoFocus:ao,autoPlay:ao,blocking:co,capture:null,charSet:null,checked:ao,cite:null,className:co,cols:O,colSpan:null,content:null,contentEditable:oo,controls:ao,controlsList:co,coords:O|lo,crossOrigin:null,data:null,dateTime:null,decoding:null,default:ao,defer:ao,dir:null,dirName:null,disabled:ao,download:so,draggable:oo,encType:null,enterKeyHint:null,fetchPriority:null,form:null,formAction:null,formEncType:null,formMethod:null,formNoValidate:ao,formTarget:null,headers:co,height:O,hidden:so,high:O,href:null,hrefLang:null,htmlFor:co,httpEquiv:co,id:null,imageSizes:null,imageSrcSet:null,inert:ao,inputMode:null,integrity:null,is:null,isMap:ao,itemId:null,itemProp:co,itemRef:co,itemScope:ao,itemType:co,kind:null,label:null,lang:null,language:null,list:null,loading:null,loop:ao,low:O,manifest:null,max:null,maxLength:O,media:null,method:null,min:null,minLength:O,multiple:ao,muted:ao,name:null,nonce:null,noModule:ao,noValidate:ao,onAbort:null,onAfterPrint:null,onAuxClick:null,onBeforeMatch:null,onBeforePrint:null,onBeforeToggle:null,onBeforeUnload:null,onBlur:null,onCancel:null,onCanPlay:null,onCanPlayThrough:null,onChange:null,onClick:null,onClose:null,onContextLost:null,onContextMenu:null,onContextRestored:null,onCopy:null,onCueChange:null,onCut:null,onDblClick:null,onDrag:null,onDragEnd:null,onDragEnter:null,onDragExit:null,onDragLeave:null,onDragOver:null,onDragStart:null,onDrop:null,onDurationChange:null,onEmptied:null,onEnded:null,onError:null,onFocus:null,onFormData:null,onHashChange:null,onInput:null,onInvalid:null,onKeyDown:null,onKeyPress:null,onKeyUp:null,onLanguageChange:null,onLoad:null,onLoadedData:null,onLoadedMetadata:null,onLoadEnd:null,onLoadStart:null,onMessage:null,onMessageError:null,onMouseDown:null,onMouseEnter:null,onMouseLeave:null,onMouseMove:null,onMouseOut:null,onMouseOver:null,onMouseUp:null,onOffline:null,onOnline:null,onPageHide:null,onPageShow:null,onPaste:null,onPause:null,onPlay:null,onPlaying:null,onPopState:null,onProgress:null,onRateChange:null,onRejectionHandled:null,onReset:null,onResize:null,onScroll:null,onScrollEnd:null,onSecurityPolicyViolation:null,onSeeked:null,onSeeking:null,onSelect:null,onSlotChange:null,onStalled:null,onStorage:null,onSubmit:null,onSuspend:null,onTimeUpdate:null,onToggle:null,onUnhandledRejection:null,onUnload:null,onVolumeChange:null,onWaiting:null,onWheel:null,open:ao,optimum:O,pattern:null,ping:co,placeholder:null,playsInline:ao,popover:null,popoverTarget:null,popoverTargetAction:null,poster:null,preload:null,readOnly:ao,referrerPolicy:null,rel:co,required:ao,reversed:ao,rows:O,rowSpan:O,sandbox:co,scope:null,scoped:ao,seamless:ao,selected:ao,shadowRootClonable:ao,shadowRootDelegatesFocus:ao,shadowRootMode:null,shape:null,size:O,sizes:null,slot:null,span:O,spellCheck:oo,src:null,srcDoc:null,srcLang:null,srcSet:null,start:O,step:null,style:null,tabIndex:O,target:null,title:null,translate:null,type:null,typeMustMatch:ao,useMap:null,value:oo,width:O,wrap:null,writingSuggestions:null,align:null,aLink:null,archive:co,axis:null,background:null,bgColor:null,border:O,borderColor:null,bottomMargin:O,cellPadding:null,cellSpacing:null,char:null,charOff:null,classId:null,clear:null,code:null,codeBase:null,codeType:null,color:null,compact:ao,declare:ao,event:null,face:null,frame:null,frameBorder:null,hSpace:O,leftMargin:O,link:null,longDesc:null,lowSrc:null,marginHeight:O,marginWidth:O,noResize:ao,noHref:ao,noShade:ao,noWrap:ao,object:null,profile:null,prompt:null,rev:null,rightMargin:O,rules:null,scheme:null,scrolling:oo,standby:null,summary:null,text:null,topMargin:O,valueType:null,version:null,vAlign:null,vLink:null,vSpace:O,allowTransparency:null,autoCorrect:null,autoSave:null,disablePictureInPicture:ao,disableRemotePlayback:ao,prefix:null,property:null,results:O,security:null,unselectable:null},space:`html`,transform:yo}),xo=go({attributes:{accentHeight:`accent-height`,alignmentBaseline:`alignment-baseline`,arabicForm:`arabic-form`,baselineShift:`baseline-shift`,capHeight:`cap-height`,className:`class`,clipPath:`clip-path`,clipRule:`clip-rule`,colorInterpolation:`color-interpolation`,colorInterpolationFilters:`color-interpolation-filters`,colorProfile:`color-profile`,colorRendering:`color-rendering`,crossOrigin:`crossorigin`,dataType:`datatype`,dominantBaseline:`dominant-baseline`,enableBackground:`enable-background`,fillOpacity:`fill-opacity`,fillRule:`fill-rule`,floodColor:`flood-color`,floodOpacity:`flood-opacity`,fontFamily:`font-family`,fontSize:`font-size`,fontSizeAdjust:`font-size-adjust`,fontStretch:`font-stretch`,fontStyle:`font-style`,fontVariant:`font-variant`,fontWeight:`font-weight`,glyphName:`glyph-name`,glyphOrientationHorizontal:`glyph-orientation-horizontal`,glyphOrientationVertical:`glyph-orientation-vertical`,hrefLang:`hreflang`,horizAdvX:`horiz-adv-x`,horizOriginX:`horiz-origin-x`,horizOriginY:`horiz-origin-y`,imageRendering:`image-rendering`,letterSpacing:`letter-spacing`,lightingColor:`lighting-color`,markerEnd:`marker-end`,markerMid:`marker-mid`,markerStart:`marker-start`,navDown:`nav-down`,navDownLeft:`nav-down-left`,navDownRight:`nav-down-right`,navLeft:`nav-left`,navNext:`nav-next`,navPrev:`nav-prev`,navRight:`nav-right`,navUp:`nav-up`,navUpLeft:`nav-up-left`,navUpRight:`nav-up-right`,onAbort:`onabort`,onActivate:`onactivate`,onAfterPrint:`onafterprint`,onBeforePrint:`onbeforeprint`,onBegin:`onbegin`,onCancel:`oncancel`,onCanPlay:`oncanplay`,onCanPlayThrough:`oncanplaythrough`,onChange:`onchange`,onClick:`onclick`,onClose:`onclose`,onCopy:`oncopy`,onCueChange:`oncuechange`,onCut:`oncut`,onDblClick:`ondblclick`,onDrag:`ondrag`,onDragEnd:`ondragend`,onDragEnter:`ondragenter`,onDragExit:`ondragexit`,onDragLeave:`ondragleave`,onDragOver:`ondragover`,onDragStart:`ondragstart`,onDrop:`ondrop`,onDurationChange:`ondurationchange`,onEmptied:`onemptied`,onEnd:`onend`,onEnded:`onended`,onError:`onerror`,onFocus:`onfocus`,onFocusIn:`onfocusin`,onFocusOut:`onfocusout`,onHashChange:`onhashchange`,onInput:`oninput`,onInvalid:`oninvalid`,onKeyDown:`onkeydown`,onKeyPress:`onkeypress`,onKeyUp:`onkeyup`,onLoad:`onload`,onLoadedData:`onloadeddata`,onLoadedMetadata:`onloadedmetadata`,onLoadStart:`onloadstart`,onMessage:`onmessage`,onMouseDown:`onmousedown`,onMouseEnter:`onmouseenter`,onMouseLeave:`onmouseleave`,onMouseMove:`onmousemove`,onMouseOut:`onmouseout`,onMouseOver:`onmouseover`,onMouseUp:`onmouseup`,onMouseWheel:`onmousewheel`,onOffline:`onoffline`,onOnline:`ononline`,onPageHide:`onpagehide`,onPageShow:`onpageshow`,onPaste:`onpaste`,onPause:`onpause`,onPlay:`onplay`,onPlaying:`onplaying`,onPopState:`onpopstate`,onProgress:`onprogress`,onRateChange:`onratechange`,onRepeat:`onrepeat`,onReset:`onreset`,onResize:`onresize`,onScroll:`onscroll`,onSeeked:`onseeked`,onSeeking:`onseeking`,onSelect:`onselect`,onShow:`onshow`,onStalled:`onstalled`,onStorage:`onstorage`,onSubmit:`onsubmit`,onSuspend:`onsuspend`,onTimeUpdate:`ontimeupdate`,onToggle:`ontoggle`,onUnload:`onunload`,onVolumeChange:`onvolumechange`,onWaiting:`onwaiting`,onZoom:`onzoom`,overlinePosition:`overline-position`,overlineThickness:`overline-thickness`,paintOrder:`paint-order`,panose1:`panose-1`,pointerEvents:`pointer-events`,referrerPolicy:`referrerpolicy`,renderingIntent:`rendering-intent`,shapeRendering:`shape-rendering`,stopColor:`stop-color`,stopOpacity:`stop-opacity`,strikethroughPosition:`strikethrough-position`,strikethroughThickness:`strikethrough-thickness`,strokeDashArray:`stroke-dasharray`,strokeDashOffset:`stroke-dashoffset`,strokeLineCap:`stroke-linecap`,strokeLineJoin:`stroke-linejoin`,strokeMiterLimit:`stroke-miterlimit`,strokeOpacity:`stroke-opacity`,strokeWidth:`stroke-width`,tabIndex:`tabindex`,textAnchor:`text-anchor`,textDecoration:`text-decoration`,textRendering:`text-rendering`,transformOrigin:`transform-origin`,typeOf:`typeof`,underlinePosition:`underline-position`,underlineThickness:`underline-thickness`,unicodeBidi:`unicode-bidi`,unicodeRange:`unicode-range`,unitsPerEm:`units-per-em`,vAlphabetic:`v-alphabetic`,vHanging:`v-hanging`,vIdeographic:`v-ideographic`,vMathematical:`v-mathematical`,vectorEffect:`vector-effect`,vertAdvY:`vert-adv-y`,vertOriginX:`vert-origin-x`,vertOriginY:`vert-origin-y`,wordSpacing:`word-spacing`,writingMode:`writing-mode`,xHeight:`x-height`,playbackOrder:`playbackorder`,timelineBegin:`timelinebegin`},properties:{about:uo,accentHeight:O,accumulate:null,additive:null,alignmentBaseline:null,alphabetic:O,amplitude:O,arabicForm:null,ascent:O,attributeName:null,attributeType:null,azimuth:O,bandwidth:null,baselineShift:null,baseFrequency:null,baseProfile:null,bbox:null,begin:null,bias:O,by:null,calcMode:null,capHeight:O,className:co,clip:null,clipPath:null,clipPathUnits:null,clipRule:null,color:null,colorInterpolation:null,colorInterpolationFilters:null,colorProfile:null,colorRendering:null,content:null,contentScriptType:null,contentStyleType:null,crossOrigin:null,cursor:null,cx:null,cy:null,d:null,dataType:null,defaultAction:null,descent:O,diffuseConstant:O,direction:null,display:null,dur:null,divisor:O,dominantBaseline:null,download:ao,dx:null,dy:null,edgeMode:null,editable:null,elevation:O,enableBackground:null,end:null,event:null,exponent:O,externalResourcesRequired:null,fill:null,fillOpacity:O,fillRule:null,filter:null,filterRes:null,filterUnits:null,floodColor:null,floodOpacity:null,focusable:null,focusHighlight:null,fontFamily:null,fontSize:null,fontSizeAdjust:null,fontStretch:null,fontStyle:null,fontVariant:null,fontWeight:null,format:null,fr:null,from:null,fx:null,fy:null,g1:lo,g2:lo,glyphName:lo,glyphOrientationHorizontal:null,glyphOrientationVertical:null,glyphRef:null,gradientTransform:null,gradientUnits:null,handler:null,hanging:O,hatchContentUnits:null,hatchUnits:null,height:null,href:null,hrefLang:null,horizAdvX:O,horizOriginX:O,horizOriginY:O,id:null,ideographic:O,imageRendering:null,initialVisibility:null,in:null,in2:null,intercept:O,k:O,k1:O,k2:O,k3:O,k4:O,kernelMatrix:uo,kernelUnitLength:null,keyPoints:null,keySplines:null,keyTimes:null,kerning:null,lang:null,lengthAdjust:null,letterSpacing:null,lightingColor:null,limitingConeAngle:O,local:null,markerEnd:null,markerMid:null,markerStart:null,markerHeight:null,markerUnits:null,markerWidth:null,mask:null,maskContentUnits:null,maskUnits:null,mathematical:null,max:null,media:null,mediaCharacterEncoding:null,mediaContentEncodings:null,mediaSize:O,mediaTime:null,method:null,min:null,mode:null,name:null,navDown:null,navDownLeft:null,navDownRight:null,navLeft:null,navNext:null,navPrev:null,navRight:null,navUp:null,navUpLeft:null,navUpRight:null,numOctaves:null,observer:null,offset:null,onAbort:null,onActivate:null,onAfterPrint:null,onBeforePrint:null,onBegin:null,onCancel:null,onCanPlay:null,onCanPlayThrough:null,onChange:null,onClick:null,onClose:null,onCopy:null,onCueChange:null,onCut:null,onDblClick:null,onDrag:null,onDragEnd:null,onDragEnter:null,onDragExit:null,onDragLeave:null,onDragOver:null,onDragStart:null,onDrop:null,onDurationChange:null,onEmptied:null,onEnd:null,onEnded:null,onError:null,onFocus:null,onFocusIn:null,onFocusOut:null,onHashChange:null,onInput:null,onInvalid:null,onKeyDown:null,onKeyPress:null,onKeyUp:null,onLoad:null,onLoadedData:null,onLoadedMetadata:null,onLoadStart:null,onMessage:null,onMouseDown:null,onMouseEnter:null,onMouseLeave:null,onMouseMove:null,onMouseOut:null,onMouseOver:null,onMouseUp:null,onMouseWheel:null,onOffline:null,onOnline:null,onPageHide:null,onPageShow:null,onPaste:null,onPause:null,onPlay:null,onPlaying:null,onPopState:null,onProgress:null,onRateChange:null,onRepeat:null,onReset:null,onResize:null,onScroll:null,onSeeked:null,onSeeking:null,onSelect:null,onShow:null,onStalled:null,onStorage:null,onSubmit:null,onSuspend:null,onTimeUpdate:null,onToggle:null,onUnload:null,onVolumeChange:null,onWaiting:null,onZoom:null,opacity:null,operator:null,order:null,orient:null,orientation:null,origin:null,overflow:null,overlay:null,overlinePosition:O,overlineThickness:O,paintOrder:null,panose1:null,path:null,pathLength:O,patternContentUnits:null,patternTransform:null,patternUnits:null,phase:null,ping:co,pitch:null,playbackOrder:null,pointerEvents:null,points:null,pointsAtX:O,pointsAtY:O,pointsAtZ:O,preserveAlpha:null,preserveAspectRatio:null,primitiveUnits:null,propagate:null,property:uo,r:null,radius:null,referrerPolicy:null,refX:null,refY:null,rel:uo,rev:uo,renderingIntent:null,repeatCount:null,repeatDur:null,requiredExtensions:uo,requiredFeatures:uo,requiredFonts:uo,requiredFormats:uo,resource:null,restart:null,result:null,rotate:null,rx:null,ry:null,scale:null,seed:null,shapeRendering:null,side:null,slope:null,snapshotTime:null,specularConstant:O,specularExponent:O,spreadMethod:null,spacing:null,startOffset:null,stdDeviation:null,stemh:null,stemv:null,stitchTiles:null,stopColor:null,stopOpacity:null,strikethroughPosition:O,strikethroughThickness:O,string:null,stroke:null,strokeDashArray:uo,strokeDashOffset:null,strokeLineCap:null,strokeLineJoin:null,strokeMiterLimit:O,strokeOpacity:O,strokeWidth:null,style:null,surfaceScale:O,syncBehavior:null,syncBehaviorDefault:null,syncMaster:null,syncTolerance:null,syncToleranceDefault:null,systemLanguage:uo,tabIndex:O,tableValues:null,target:null,targetX:O,targetY:O,textAnchor:null,textDecoration:null,textRendering:null,textLength:null,timelineBegin:null,title:null,transformBehavior:null,type:null,typeOf:uo,to:null,transform:null,transformOrigin:null,u1:null,u2:null,underlinePosition:O,underlineThickness:O,unicode:null,unicodeBidi:null,unicodeRange:null,unitsPerEm:O,values:null,vAlphabetic:O,vMathematical:O,vectorEffect:null,vHanging:O,vIdeographic:O,version:null,vertAdvY:O,vertOriginX:O,vertOriginY:O,viewBox:null,viewTarget:null,visibility:null,width:null,widths:null,wordSpacing:null,writingMode:null,x:null,x1:null,x2:null,xChannelSelector:null,xHeight:O,y:null,y1:null,y2:null,yChannelSelector:null,z:null,zoomAndPan:null},space:`svg`,transform:vo}),So=go({properties:{xLinkActuate:null,xLinkArcRole:null,xLinkHref:null,xLinkRole:null,xLinkShow:null,xLinkTitle:null,xLinkType:null},space:`xlink`,transform(e,t){return`xlink:`+t.slice(5).toLowerCase()}}),Co=go({attributes:{xmlnsxlink:`xmlns:xlink`},properties:{xmlnsXLink:null,xmlns:null},space:`xmlns`,transform:yo}),wo=go({properties:{xmlBase:null,xmlLang:null,xmlSpace:null},space:`xml`,transform(e,t){return`xml:`+t.slice(3).toLowerCase()}}),To={classId:`classID`,dataType:`datatype`,itemId:`itemID`,strokeDashArray:`strokeDasharray`,strokeDashOffset:`strokeDashoffset`,strokeLineCap:`strokeLinecap`,strokeLineJoin:`strokeLinejoin`,strokeMiterLimit:`strokeMiterlimit`,typeOf:`typeof`,xLinkActuate:`xlinkActuate`,xLinkArcRole:`xlinkArcrole`,xLinkHref:`xlinkHref`,xLinkRole:`xlinkRole`,xLinkShow:`xlinkShow`,xLinkTitle:`xlinkTitle`,xLinkType:`xlinkType`,xmlnsXLink:`xmlnsXlink`},Eo=/[A-Z]/g,Do=/-[a-z]/g,Oo=/^data[-\w.:]+$/i;function ko(e,t){let n=to(t),r=t,i=no;if(n in e.normal)return e.property[e.normal[n]];if(n.length>4&&n.slice(0,4)===`data`&&Oo.test(t)){if(t.charAt(4)===`-`){let e=t.slice(5).replace(Do,jo);r=`data`+e.charAt(0).toUpperCase()+e.slice(1)}else{let e=t.slice(4);if(!Do.test(e)){let n=e.replace(Eo,Ao);n.charAt(0)!==`-`&&(n=`-`+n),t=`data`+n}}i=mo}return new i(r,t)}function Ao(e){return`-`+e.toLowerCase()}function jo(e){return e.charAt(1).toUpperCase()}var Mo=eo([_o,bo,So,Co,wo],`html`),No=eo([_o,xo,So,Co,wo],`svg`);function Po(e){let t=String(e||``).trim();return t?t.split(/[ \t\n\r\f]+/g):[]}function Fo(e){return e.join(` `).trim()}var Io=o(((e,t)=>{var n=/\/\*[^*]*\*+([^/*][^*]*\*+)*\//g,r=/\n/g,i=/^\s*/,a=/^(\*?[-#/*\\\w]+(\[[0-9a-z_-]+\])?)\s*/,o=/^:\s*/,s=/^((?:'(?:\\'|.)*?'|"(?:\\"|.)*?"|\([^)]*?\)|[^};])+)/,c=/^[;\s]*/,l=/^\s+|\s+$/g,u=`
+	- agents love shortcuts, so make the shortcut the correct path. strict boundaries`,_a={"CSE 333/Style checklist.md":`2026-10-20T12:32:00-07:00`,"CSE 333/week 1-2/Intro.md":`2026-10-01T00:10:11-07:00`,"CSE 333/week 1-2/Memory, Data, Parameters.md":`2026-10-03T18:48:59-07:00`,"CSE 333/week 1-2/Modules, C Preprocessor.md":`2026-10-12T17:15:25-07:00`,"CSE 333/week 1-2/Pointers.md":`2026-10-05T20:08:57-07:00`,"CSE 333/week 1-2/Structs, Heap.md":`2026-10-07T15:09:32-07:00`,"CSE 333/week 3-4/Buffering, POSIX I／O, System Calls.md":`2026-10-17T01:29:38-07:00`,"CSE 333/week 3-4/C++ Classes, Constructors, and Copies.md":`2026-10-23T23:08:37-07:00`,"CSE 333/week 3-4/C++ References, Const, Classes.md":`2026-10-21T14:12:13-07:00`,"CSE 333/week 3-4/C++ intro.md":`2026-10-19T17:13:40-07:00`,"CSE 333/week 3-4/Linking, File I／O.md":`2026-10-12T17:15:25-07:00`,"CSE 333/week 3-4/Makefiles, C++ Preview.md":`2026-10-17T01:29:38-07:00`,"CSE 333/week 5-6/C++ Class Details, Heap.md":`2026-10-26T14:16:44-07:00`,"CSE 333/week 5-6/C++ STL, Smart Pointer.md":`2026-11-06T01:47:38-08:00`,"CSE 333/week 5-6/C++ Smart Pointers.md":`2026-11-07T17:01:55-08:00`,"CSE 333/week 5-6/C++ Standard Template Library.md":`2026-10-30T17:30:14-07:00`,"CSE 333/week 5-6/C++ Templates.md":`2026-10-28T16:59:34-07:00`,"CSE 333/week 7-8/C++ Casts, Networks Introduction.md":`2026-11-16T17:26:47-08:00`,"CSE 333/week 7-8/C++ Inheritance I.md":`2026-11-11T00:59:40-08:00`,"CSE 333/week 7-8/C++ Inheritance II, Casts.md":`2026-11-13T23:38:18-08:00`,"CSE 333/week 7-8/Client-side & Server-side Network Programming.md":`2026-11-22T02:04:45-08:00`,"CSE 333/week 7-8/Sockets, DNS.md":`2026-11-18T17:06:47-08:00`,"CSE 333/week 9-11/Concurrency with Processes.md":`2026-12-05T21:51:44-08:00`,"CSE 333/week 9-11/Concurrency with Threads.md":`2026-12-02T18:35:03-08:00`,"CSE 333/week 9-11/HTTP.md":`2026-11-24T01:22:03-08:00`,"CSE 333/week 9-11/Introduction to Concurrency.md":`2026-11-30T17:57:25-08:00`,"CSE 444/week 1-2/DBMS architecture.md":`2026-04-03T23:55:21-07:00`,"CSE 444/week 1-2/Indexing.md":`2026-04-10T03:11:09-07:00`,"CSE 444/week 1-2/Relational Model Review.md":`2026-04-01T13:30:22-07:00`,"CSE 444/week 1-2/Review.md":`2026-03-30T13:36:00-07:00`,"CSE 444/week 1-2/Storage.md":`2026-04-06T18:38:59-07:00`,"CSE 444/week 3-4/Query Optimization.md":`2026-04-25T21:11:47-07:00`,"CSE 444/week 3-4/Query execution and operator algorithms.md":`2026-04-18T03:03:03-07:00`,"CSE 444/week 3-4/Query plan costs.md":`2026-04-25T21:11:47-07:00`,"CSE 444/week 5-6/Concurrency Control.md":`2026-04-30T03:14:32-07:00`,"CSE 444/week 5-6/Optimistic Concurrency Control.md":`2026-05-04T16:21:19-07:00`,"CSE 444/week 7-8/Parallel DBMSs.md":`2026-05-18T13:21:26-07:00`,"CSE 444/week 7-8/Transactions Recovery.md":`2026-05-13T03:03:41-07:00`,"CSE 444/week 9-10/Column Stores.md":`2026-06-06T20:44:35-07:00`,"CSE 444/week 9-10/MapReduce.md":`2026-05-27T13:26:15-07:00`,"CSE 444/week 9-10/Replication.md":`2026-06-06T20:44:35-07:00`,"CSE 444/week 9-10/Spark.md":`2026-05-30T16:45:53-07:00`,"CSE 444/week 9-10/Two-Phase Commit.md":`2026-06-01T13:28:06-07:00`,"DSA/Algo review.md":`2026-08-29T03:09:35-05:00`,"DSA/Big-O Notation.md":`2026-03-21T22:23:56-07:00`,"DSA/DP.md":`2026-03-21T22:23:56-07:00`,"DSA/DSA Patterns - I.md":`2026-03-21T22:23:56-07:00`,"DSA/DSA Patterns - II.md":`2026-03-21T22:23:56-07:00`,"Database intro/01_basic sql/JOINs.md":`2026-03-21T22:23:56-07:00`,"Database intro/01_basic sql/Relations and datatypes.md":`2026-03-21T22:23:56-07:00`,"Database intro/02_relational model/Create table.md":`2026-03-21T22:23:56-07:00`,"Database intro/02_relational model/First normal form.md":`2026-03-21T22:23:56-07:00`,"Database intro/02_relational model/INSERT, UPDATE, DELETE.md":`2026-03-21T22:23:56-07:00`,"Database intro/02_relational model/Keys.md":`2026-03-21T22:23:56-07:00`,"Database intro/02_relational model/NULL.md":`2026-03-21T22:23:56-07:00`,"Database intro/02_relational model/Physical data dependence.md":`2026-03-21T22:23:56-07:00`,"Database intro/03_intermediate SQL/GROUP BY.md":`2026-03-21T22:23:56-07:00`,"Database intro/03_intermediate SQL/HAVING.md":`2026-03-21T22:23:56-07:00`,"Database intro/03_intermediate SQL/Simple Aggregation.md":`2026-03-21T22:23:56-07:00`,"Database intro/03_intermediate SQL/WITH.md":`2026-03-21T22:23:56-07:00`,"Database intro/03_intermediate SQL/Witnesses.md":`2026-03-21T22:23:56-07:00`,"Database intro/04_conceptual modeling/Conceptual Database Design.md":`2026-03-21T22:23:56-07:00`,"Database intro/04_conceptual modeling/Entity Relationship Diagram.md":`2026-03-21T22:23:56-07:00`,"Database intro/04_conceptual modeling/Relationship.md":`2026-03-21T22:23:56-07:00`,"Database intro/04_conceptual modeling/SELF JOIN Practice.md":`2026-03-21T22:23:56-07:00`,"Database intro/04_conceptual modeling/Weak Entity Sets.md":`2026-03-21T22:23:56-07:00`,"Database intro/05_relational schema/CHECK Constraint.md":`2026-03-21T22:23:56-07:00`,"Database intro/05_relational schema/FK Constraints.md":`2026-03-21T22:23:56-07:00`,"Database intro/05_relational schema/From ERD to relational schema.md":`2026-03-21T22:23:56-07:00`,"Database intro/06_logical db design review/Nested Queries.md":`2026-03-21T22:23:56-07:00`,"Database intro/07_window functions/Row Number, Rank, Dense Rank.md":`2026-03-21T22:23:56-07:00`,"Database intro/07_window functions/Window Functions.md":`2026-03-21T22:23:56-07:00`,"Database intro/08_functional dependencies, normalization, views/BCNF Decomposition.md":`2026-03-21T22:23:56-07:00`,"Database intro/08_functional dependencies, normalization, views/Functional dependencies.md":`2026-03-21T22:23:56-07:00`,"Database intro/08_functional dependencies, normalization, views/Normalization.md":`2026-03-21T22:23:56-07:00`,"Database intro/08_functional dependencies, normalization, views/Views & Temp Tables.md":`2026-03-21T22:23:56-07:00`,"Database intro/09_relational algebra/Relational Algebra.md":`2026-10-21T10:51:42-07:00`,"Database intro/10_transactions/Isolation Levels.md":`2026-11-16T02:51:21-08:00`,"Database intro/10_transactions/Locking.md":`2026-11-16T02:51:21-08:00`,"Database intro/10_transactions/Serializability.md":`2026-11-16T02:51:21-08:00`,"Database intro/10_transactions/Transactions & ACID.md":`2026-11-16T02:51:21-08:00`,"Database intro/11_cost estimation, indexes/Cardinality Estimation.md":`2026-11-16T18:21:19-08:00`,"Database intro/11_cost estimation, indexes/Index Cost & Tuning.md":`2026-11-16T03:32:49-08:00`,"Database intro/11_cost estimation, indexes/Indexes.md":`2026-11-16T03:32:49-08:00`,"Database intro/11_cost estimation, indexes/Logical Plans.md":`2026-11-16T18:21:19-08:00`,"Database intro/12_parallel databases, mapreduce, spark/MapReduce and Spark.md":`2026-12-05T19:32:27-08:00`,"Database intro/12_parallel databases, mapreduce, spark/Parallel DBMS.md":`2026-11-16T03:32:49-08:00`,"Database intro/12_parallel databases, mapreduce, spark/Parallel Query Execution.md":`2026-11-16T03:32:49-08:00`,"Database intro/13_semi-structured data/SQL++ Basics and Types.md":`2026-11-16T03:32:49-08:00`,"Database intro/13_semi-structured data/Semi-structured Data.md":`2026-11-16T03:32:49-08:00`,"Database intro/13_semi-structured data/Unnesting and Nesting.md":`2026-11-16T03:32:49-08:00`,"INFO 441/00_Imports.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/00_node project with express server.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/AJAX.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/Simple server template.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/audit img tags.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/checkTime.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 1-2/pluralize.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/JSON File Data Flow.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/MVC.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/Middleware.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/MongoDB connection.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/Pterosaurs.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/SQL Injection.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/User Data Demo (MongoDB).md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 3-4/XSS (Cross Site Scripting Attacks).md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 5-6/Session (authentication).md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 5-6/User Actions Part 2.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 5-6/User Actions.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 5-6/Websockets.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 7-8/Caching.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 7-8/Carts & Payments.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 7-8/Microservices and Proxies.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 7-8/Testing.md":`2026-03-21T22:23:56-07:00`,"INFO 441/week 9-10/Docker.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 1-2/Intro.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 1-2/Macros.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 1-2/Object-orientated Swift.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Dynamic Swft.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Key-Value Coding.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Object-orientated Swift Part 2.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Protocols.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Selectors.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Simple controls.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/UIKit.md":`2026-03-21T22:23:56-07:00`,"INFO 449/week 3-4/Unit Testing.md":`2026-03-21T22:23:56-07:00`,"dump/agents.md":`2026-10-18T21:31:48-07:00`,"sync.md":`2026-06-06T20:44:35-07:00`},va=[{id:`sql-notes`,name:`SQL notes`,subtitle:`About SQL and databases`,vaultFolder:`Introduction to Database Systems`},{id:`systems-programming`,name:`Systems Programming`,subtitle:`CSE 333`,vaultFolder:`CSE 333`},{id:`database-systems-internals`,name:`Database Systems Internals`,subtitle:`CSE 444; About databases, more advanced`,vaultFolder:`CSE 444`},{id:`server-side-development`,name:`Server-side Development`,subtitle:`Notes about server from INFO 441`,vaultFolder:`INFO 441`},{id:`ios-development`,name:`iOS Development`,subtitle:`Notes about iOS from INFO 449`,vaultFolder:`INFO 449`},{id:`dump`,name:`dump`,subtitle:`my brain dump`,vaultFolder:`dump`},{id:`dsa`,name:`DSA`,subtitle:``,vaultFolder:`DSA`}];function ya(e){return va.find(t=>t.id===e)}var ba=/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;function xa(e){let t=e.match(ba);if(!t)return;let n=/^order:\s*(\d+)\s*$/m.exec(t[1]);if(n)return Number.parseInt(n[1],10)}function Sa(e){return(e.split(/[/\\]/).pop()??e).replace(/\.md$/i,``)}function Ca(e){let t=e.match(ba);return t?e.slice(t[0].length):e}function wa(e){return e.replace(/\\/g,`/`).replace(/\/+/g,`/`)}var Ta=Object.assign({"../../../millynotes vault/CSE 333/Style checklist.md":Qn,"../../../millynotes vault/CSE 333/week 1-2/Intro.md":$n,"../../../millynotes vault/CSE 333/week 1-2/Memory, Data, Parameters.md":er,"../../../millynotes vault/CSE 333/week 1-2/Modules, C Preprocessor.md":tr,"../../../millynotes vault/CSE 333/week 1-2/Pointers.md":nr,"../../../millynotes vault/CSE 333/week 1-2/Structs, Heap.md":rr,"../../../millynotes vault/CSE 333/week 3-4/Buffering, POSIX I／O, System Calls.md":ir,"../../../millynotes vault/CSE 333/week 3-4/C++ Classes, Constructors, and Copies.md":ar,"../../../millynotes vault/CSE 333/week 3-4/C++ References, Const, Classes.md":or,"../../../millynotes vault/CSE 333/week 3-4/C++ intro.md":sr,"../../../millynotes vault/CSE 333/week 3-4/Linking, File I／O.md":cr,"../../../millynotes vault/CSE 333/week 3-4/Makefiles, C++ Preview.md":lr,"../../../millynotes vault/CSE 333/week 5-6/C++ Class Details, Heap.md":ur,"../../../millynotes vault/CSE 333/week 5-6/C++ STL, Smart Pointer.md":dr,"../../../millynotes vault/CSE 333/week 5-6/C++ Smart Pointers.md":fr,"../../../millynotes vault/CSE 333/week 5-6/C++ Standard Template Library.md":pr,"../../../millynotes vault/CSE 333/week 5-6/C++ Templates.md":mr,"../../../millynotes vault/CSE 333/week 7-8/C++ Casts, Networks Introduction.md":hr,"../../../millynotes vault/CSE 333/week 7-8/C++ Inheritance I.md":gr,"../../../millynotes vault/CSE 333/week 7-8/C++ Inheritance II, Casts.md":_r,"../../../millynotes vault/CSE 333/week 7-8/Client-side & Server-side Network Programming.md":vr,"../../../millynotes vault/CSE 333/week 7-8/Sockets, DNS.md":yr,"../../../millynotes vault/CSE 333/week 9-11/Concurrency with Processes.md":br,"../../../millynotes vault/CSE 333/week 9-11/Concurrency with Threads.md":xr,"../../../millynotes vault/CSE 333/week 9-11/HTTP.md":Sr,"../../../millynotes vault/CSE 333/week 9-11/Introduction to Concurrency.md":Cr,"../../../millynotes vault/CSE 444/week 1-2/DBMS architecture.md":wr,"../../../millynotes vault/CSE 444/week 1-2/Indexing.md":Tr,"../../../millynotes vault/CSE 444/week 1-2/Relational Model Review.md":Er,"../../../millynotes vault/CSE 444/week 1-2/Review.md":Dr,"../../../millynotes vault/CSE 444/week 1-2/Storage.md":Or,"../../../millynotes vault/CSE 444/week 3-4/Query Optimization.md":kr,"../../../millynotes vault/CSE 444/week 3-4/Query execution and operator algorithms.md":Ar,"../../../millynotes vault/CSE 444/week 3-4/Query plan costs.md":jr,"../../../millynotes vault/CSE 444/week 5-6/Concurrency Control.md":Mr,"../../../millynotes vault/CSE 444/week 5-6/Optimistic Concurrency Control.md":Nr,"../../../millynotes vault/CSE 444/week 7-8/Parallel DBMSs.md":Pr,"../../../millynotes vault/CSE 444/week 7-8/Transactions Recovery.md":Fr,"../../../millynotes vault/CSE 444/week 9-10/Column Stores.md":Ir,"../../../millynotes vault/CSE 444/week 9-10/MapReduce.md":Lr,"../../../millynotes vault/CSE 444/week 9-10/Replication.md":Rr,"../../../millynotes vault/CSE 444/week 9-10/Spark.md":zr,"../../../millynotes vault/CSE 444/week 9-10/Two-Phase Commit.md":Br,"../../../millynotes vault/DSA/Algo review.md":Vr,"../../../millynotes vault/DSA/Big-O Notation.md":Hr,"../../../millynotes vault/DSA/DP.md":Ur,"../../../millynotes vault/DSA/DSA Patterns - I.md":Wr,"../../../millynotes vault/DSA/DSA Patterns - II.md":Gr,"../../../millynotes vault/Database intro/01_basic sql/JOINs.md":Kr,"../../../millynotes vault/Database intro/01_basic sql/Relations and datatypes.md":qr,"../../../millynotes vault/Database intro/02_relational model/Create table.md":Jr,"../../../millynotes vault/Database intro/02_relational model/First normal form.md":Yr,"../../../millynotes vault/Database intro/02_relational model/INSERT, UPDATE, DELETE.md":Xr,"../../../millynotes vault/Database intro/02_relational model/Keys.md":Zr,"../../../millynotes vault/Database intro/02_relational model/NULL.md":Qr,"../../../millynotes vault/Database intro/02_relational model/Physical data dependence.md":$r,"../../../millynotes vault/Database intro/03_intermediate SQL/GROUP BY.md":ei,"../../../millynotes vault/Database intro/03_intermediate SQL/HAVING.md":ti,"../../../millynotes vault/Database intro/03_intermediate SQL/Simple Aggregation.md":ni,"../../../millynotes vault/Database intro/03_intermediate SQL/WITH.md":ri,"../../../millynotes vault/Database intro/03_intermediate SQL/Witnesses.md":ii,"../../../millynotes vault/Database intro/04_conceptual modeling/Conceptual Database Design.md":ai,"../../../millynotes vault/Database intro/04_conceptual modeling/Entity Relationship Diagram.md":oi,"../../../millynotes vault/Database intro/04_conceptual modeling/Relationship.md":si,"../../../millynotes vault/Database intro/04_conceptual modeling/SELF JOIN Practice.md":ci,"../../../millynotes vault/Database intro/04_conceptual modeling/Weak Entity Sets.md":li,"../../../millynotes vault/Database intro/05_relational schema/CHECK Constraint.md":ui,"../../../millynotes vault/Database intro/05_relational schema/FK Constraints.md":di,"../../../millynotes vault/Database intro/05_relational schema/From ERD to relational schema.md":fi,"../../../millynotes vault/Database intro/06_logical db design review/Nested Queries.md":pi,"../../../millynotes vault/Database intro/07_window functions/Row Number, Rank, Dense Rank.md":mi,"../../../millynotes vault/Database intro/07_window functions/Window Functions.md":hi,"../../../millynotes vault/Database intro/08_functional dependencies, normalization, views/BCNF Decomposition.md":gi,"../../../millynotes vault/Database intro/08_functional dependencies, normalization, views/Functional dependencies.md":_i,"../../../millynotes vault/Database intro/08_functional dependencies, normalization, views/Normalization.md":vi,"../../../millynotes vault/Database intro/08_functional dependencies, normalization, views/Views & Temp Tables.md":yi,"../../../millynotes vault/Database intro/09_relational algebra/Relational Algebra.md":bi,"../../../millynotes vault/Database intro/10_transactions/Isolation Levels.md":xi,"../../../millynotes vault/Database intro/10_transactions/Locking.md":Si,"../../../millynotes vault/Database intro/10_transactions/Serializability.md":Ci,"../../../millynotes vault/Database intro/10_transactions/Transactions & ACID.md":wi,"../../../millynotes vault/Database intro/11_cost estimation, indexes/Cardinality Estimation.md":Ti,"../../../millynotes vault/Database intro/11_cost estimation, indexes/Index Cost & Tuning.md":Ei,"../../../millynotes vault/Database intro/11_cost estimation, indexes/Indexes.md":Di,"../../../millynotes vault/Database intro/11_cost estimation, indexes/Logical Plans.md":Oi,"../../../millynotes vault/Database intro/12_parallel databases, mapreduce, spark/MapReduce and Spark.md":ki,"../../../millynotes vault/Database intro/12_parallel databases, mapreduce, spark/Parallel DBMS.md":Ai,"../../../millynotes vault/Database intro/12_parallel databases, mapreduce, spark/Parallel Query Execution.md":ji,"../../../millynotes vault/Database intro/13_semi-structured data/SQL++ Basics and Types.md":Mi,"../../../millynotes vault/Database intro/13_semi-structured data/Semi-structured Data.md":Ni,"../../../millynotes vault/Database intro/13_semi-structured data/Unnesting and Nesting.md":Pi,"../../../millynotes vault/INFO 441/00_Imports.md":Fi,"../../../millynotes vault/INFO 441/week 1-2/00_node project with express server.md":Ii,"../../../millynotes vault/INFO 441/week 1-2/AJAX.md":Li,"../../../millynotes vault/INFO 441/week 1-2/Simple server template.md":Ri,"../../../millynotes vault/INFO 441/week 1-2/audit img tags.md":zi,"../../../millynotes vault/INFO 441/week 1-2/checkTime.md":Bi,"../../../millynotes vault/INFO 441/week 1-2/pluralize.md":Vi,"../../../millynotes vault/INFO 441/week 3-4/JSON File Data Flow.md":Hi,"../../../millynotes vault/INFO 441/week 3-4/MVC.md":Ui,"../../../millynotes vault/INFO 441/week 3-4/Middleware.md":Wi,"../../../millynotes vault/INFO 441/week 3-4/MongoDB connection.md":Gi,"../../../millynotes vault/INFO 441/week 3-4/Pterosaurs.md":Ki,"../../../millynotes vault/INFO 441/week 3-4/SQL Injection.md":qi,"../../../millynotes vault/INFO 441/week 3-4/User Data Demo (MongoDB).md":Ji,"../../../millynotes vault/INFO 441/week 3-4/XSS (Cross Site Scripting Attacks).md":Yi,"../../../millynotes vault/INFO 441/week 5-6/Session (authentication).md":Xi,"../../../millynotes vault/INFO 441/week 5-6/User Actions Part 2.md":Zi,"../../../millynotes vault/INFO 441/week 5-6/User Actions.md":Qi,"../../../millynotes vault/INFO 441/week 5-6/Websockets.md":$i,"../../../millynotes vault/INFO 441/week 7-8/Caching.md":ea,"../../../millynotes vault/INFO 441/week 7-8/Carts & Payments.md":ta,"../../../millynotes vault/INFO 441/week 7-8/Microservices and Proxies.md":na,"../../../millynotes vault/INFO 441/week 7-8/Testing.md":ra,"../../../millynotes vault/INFO 441/week 9-10/Docker.md":ia,"../../../millynotes vault/INFO 449/week 1-2/Intro.md":aa,"../../../millynotes vault/INFO 449/week 1-2/Macros.md":oa,"../../../millynotes vault/INFO 449/week 1-2/Object-orientated Swift.md":sa,"../../../millynotes vault/INFO 449/week 3-4/Dynamic Swft.md":ca,"../../../millynotes vault/INFO 449/week 3-4/Key-Value Coding.md":la,"../../../millynotes vault/INFO 449/week 3-4/Object-orientated Swift Part 2.md":ua,"../../../millynotes vault/INFO 449/week 3-4/Protocols.md":da,"../../../millynotes vault/INFO 449/week 3-4/Selectors.md":fa,"../../../millynotes vault/INFO 449/week 3-4/Simple controls.md":pa,"../../../millynotes vault/INFO 449/week 3-4/UIKit.md":ma,"../../../millynotes vault/INFO 449/week 3-4/Unit Testing.md":ha,"../../../millynotes vault/dump/agents.md":ga,"../../../millynotes vault/sync.md":``}),Ea=va.map(e=>e.vaultFolder);function Da(e,t){let n=e.replace(/\\/g,`/`),r=`millynotes vault/${t}/`,i=n.lastIndexOf(r);return i===-1?null:n.slice(i+r.length)}var Oa=new Map;for(let[e,t]of Object.entries(Ta))for(let n of Ea){let r=Da(e,n);if(r){Oa.set(`${n}::${wa(r)}`,t);break}}function ka(e,t){let n=`${e}::${wa(t)}`;return Oa.get(n)??null}function Aa(e,t){return`/category/${encodeURIComponent(e)}/note/${encodeURIComponent(t)}`}function ja(e){let t=[];for(let[n,r]of Object.entries(Ta)){let i=Da(n,e);if(i===null)continue;let a=xa(r);a!==void 0&&t.push({title:Sa(i),order:a,relativePath:i})}return t.sort((e,t)=>e.order-t.order),t}var Ma=new Map(va.map(e=>[e.vaultFolder,e]));function Na(e,t=40){let n=e.trim().toLowerCase();if(n.length<2)return[];let r=n.split(/\s+/).filter(Boolean);if(r.length===0)return[];let i=[];outer:for(let[e,n]of Object.entries(Ta)){let a=null,o=null;for(let t of Ea){let n=Da(e,t);if(n!==null){a=t,o=n;break}}if(!a||o===null)continue;let s=Ma.get(a);if(!s||xa(n)===void 0)continue;let c=Sa(o),l=wa(o),u=`${c}\n${l}\n${Ca(n)}`.toLowerCase();if(r.every(e=>u.includes(e))&&(i.push({categoryId:s.id,categoryName:s.name,relativePath:l,title:c}),i.length>=t))break outer}return i.sort((e,t)=>e.title.localeCompare(t.title,void 0,{sensitivity:`base`})),i}function Pa(e=12){let t=[];for(let e of va)for(let n of ja(e.vaultFolder)){let r=_a[`${e.vaultFolder}/${wa(n.relativePath)}`];r&&t.push({categoryId:e.id,categoryName:e.name,relativePath:wa(n.relativePath),title:n.title,added:new Date(r)})}return t.sort((e,t)=>t.added.getTime()-e.added.getTime()),t.slice(0,e)}var Fa=o((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.fragment`);function r(e,n,r){var i=null;if(r!==void 0&&(i=``+r),n.key!==void 0&&(i=``+n.key),`key`in n)for(var a in r={},n)a!==`key`&&(r[a]=n[a]);else r=n;return n=r.ref,{$$typeof:t,type:e,key:i,ref:n===void 0?null:n,props:r}}e.Fragment=n,e.jsx=r,e.jsxs=r})),D=o(((e,t)=>{t.exports=Fa()}))(),Ia=new Map(va.map(e=>[e.id,ja(e.vaultFolder)]));function La(e){let t=/^\/category\/([^/]+)/.exec(e);return t?decodeURIComponent(t[1]):void 0}function Ra(){let{pathname:e}=lt(),t=La(e),[n,r]=(0,v.useState)({}),i=e=>n[e]??e===t,a=e=>r(t=>({...t,[e]:!i(e)}));return(0,D.jsxs)(`nav`,{className:`sidebar`,"aria-label":`Notes`,children:[(0,D.jsx)(`p`,{className:`sidebar__heading`,children:`Categories`}),(0,D.jsx)(`ul`,{className:`sidebar__list`,children:va.map(t=>{let n=Ia.get(t.id)??[],r=i(t.id);return(0,D.jsxs)(`li`,{className:`sidebar__group`,children:[(0,D.jsxs)(`div`,{className:`sidebar__group-row`,children:[(0,D.jsx)(Fn,{to:`/category/${t.id}`,end:!0,className:`sidebar__category`,children:t.name}),n.length>0?(0,D.jsx)(`button`,{type:`button`,className:`sidebar__toggle`,"aria-expanded":r,"aria-label":`${r?`Collapse`:`Expand`} ${t.name}`,onClick:()=>a(t.id),children:(0,D.jsx)(`svg`,{width:12,height:12,viewBox:`0 0 12 12`,"aria-hidden":!0,children:(0,D.jsx)(`path`,{d:`M4.5 2.5 8 6l-3.5 3.5`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.4`,strokeLinecap:`round`,strokeLinejoin:`round`})})}):null]}),r?(0,D.jsx)(`ul`,{className:`sidebar__notes`,children:n.map(n=>{let r=Aa(t.id,n.relativePath);return(0,D.jsx)(`li`,{children:(0,D.jsx)(Pn,{to:r,className:`sidebar__note`,"aria-current":e===r?`page`:void 0,children:n.title})},n.relativePath)})}):null]},t.id)})})]})}function za(){let{pathname:e}=lt(),[t,n]=(0,v.useState)(``),[r,i]=(0,v.useState)(!1),[a,o]=(0,v.useState)(!1),[s,c]=(0,v.useState)(!1),l=(0,v.useRef)(null),u=(0,v.useMemo)(()=>Na(t),[t]),d=t.trim().length>=2,f=r&&d;(0,v.useLayoutEffect)(()=>{window.scrollTo(0,0)},[e]),(0,v.useEffect)(()=>{o(!1),i(!1),c(!1)},[e]),(0,v.useEffect)(()=>{let e=e=>{l.current?.contains(e.target)||i(!1)};return document.addEventListener(`mousedown`,e),()=>document.removeEventListener(`mousedown`,e)},[]),(0,v.useEffect)(()=>{if(!a&&!s)return;let e=e=>{e.key===`Escape`&&(o(!1),c(!1))};return window.addEventListener(`keydown`,e),()=>window.removeEventListener(`keydown`,e)},[a,s]);let p=()=>{o(!0),i(!0)},m=(0,D.jsx)(`ul`,{className:`nav__search-results`,id:`nav-search-results`,role:`listbox`,"aria-label":`Search results`,hidden:!f,children:d&&u.length===0?(0,D.jsx)(`li`,{className:`nav__search-empty`,role:`option`,children:`No notes match.`}):u.map(e=>(0,D.jsx)(`li`,{role:`option`,children:(0,D.jsxs)(Pn,{className:`nav__search-hit`,to:Aa(e.categoryId,e.relativePath),onMouseDown:e=>e.preventDefault(),onClick:()=>{i(!1),o(!1)},children:[(0,D.jsx)(`span`,{className:`nav__search-hit-title`,children:e.title}),(0,D.jsx)(`span`,{className:`nav__search-hit-meta`,children:e.categoryName})]})},`${e.categoryId}::${e.relativePath}`))});return(0,D.jsxs)(`div`,{className:`layout`,children:[(0,D.jsx)(`header`,{className:`nav`,children:(0,D.jsxs)(`div`,{className:`nav__inner`,children:[(0,D.jsxs)(`div`,{className:`nav__title-group`,children:[(0,D.jsx)(`button`,{type:`button`,className:`nav__menu-btn`,"aria-label":s?`Close menu`:`Open menu`,"aria-expanded":s,"aria-controls":`site-sidebar`,onClick:()=>c(e=>!e),children:(0,D.jsx)(`svg`,{width:18,height:18,viewBox:`0 0 24 24`,"aria-hidden":!0,children:(0,D.jsx)(`path`,{d:`M4 7h16M4 12h16M4 17h16`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`,strokeLinecap:`round`})})}),(0,D.jsx)(`img`,{className:`nav__portrait`,src:`/portrait.svg`,width:40,height:40,alt:``}),(0,D.jsx)(`h1`,{className:`nav__brand`,children:(0,D.jsx)(Pn,{to:`/`,className:`nav__brand-link`,children:`Amelia's Notes & Brain Dump.`})})]}),(0,D.jsxs)(`div`,{className:`nav__search-wrap`,ref:l,children:[(0,D.jsxs)(`label`,{className:`nav__search nav__search--desktop`,"aria-label":`Search`,children:[(0,D.jsx)(`input`,{type:`search`,placeholder:`Search…`,autoComplete:`off`,value:t,onChange:e=>{n(e.target.value),i(!0)},onFocus:()=>i(!0),"aria-autocomplete":`list`,"aria-controls":`nav-search-results`,"aria-expanded":f}),m]}),(0,D.jsx)(`button`,{type:`button`,className:`nav__search-btn`,"aria-label":`Open search`,onClick:p,children:(0,D.jsxs)(`svg`,{className:`nav__search-btn-icon`,width:18,height:18,viewBox:`0 0 24 24`,"aria-hidden":!0,children:[(0,D.jsx)(`circle`,{cx:`11`,cy:`11`,r:`6.5`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`}),(0,D.jsx)(`path`,{d:`M16.2 16.2 20 20`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`,strokeLinecap:`round`})]})})]})]})}),a?(0,D.jsxs)(`div`,{className:`nav__search-mobile`,role:`dialog`,"aria-modal":`true`,"aria-label":`Search notes`,children:[(0,D.jsx)(`button`,{type:`button`,className:`nav__search-mobile-backdrop`,"aria-label":`Close search`,onClick:()=>o(!1)}),(0,D.jsxs)(`div`,{className:`nav__search-mobile-panel`,children:[(0,D.jsx)(`label`,{className:`nav__search nav__search--mobile-field`,"aria-label":`Search`,children:(0,D.jsx)(`input`,{type:`search`,placeholder:`Search…`,autoComplete:`off`,value:t,onChange:e=>{n(e.target.value),i(!0)},onFocus:()=>i(!0),"aria-autocomplete":`list`,"aria-controls":`nav-search-results-mobile`,"aria-expanded":f,autoFocus:!0})}),(0,D.jsx)(`ul`,{className:`nav__search-results nav__search-results--mobile`,id:`nav-search-results-mobile`,role:`listbox`,"aria-label":`Search results`,children:d&&u.length===0?(0,D.jsx)(`li`,{className:`nav__search-empty`,role:`option`,children:`No notes match.`}):u.map(e=>(0,D.jsx)(`li`,{role:`option`,children:(0,D.jsxs)(Pn,{className:`nav__search-hit`,to:Aa(e.categoryId,e.relativePath),onMouseDown:e=>e.preventDefault(),onClick:()=>{i(!1),o(!1)},children:[(0,D.jsx)(`span`,{className:`nav__search-hit-title`,children:e.title}),(0,D.jsx)(`span`,{className:`nav__search-hit-meta`,children:e.categoryName})]})},`m-${e.categoryId}::${e.relativePath}`))})]})]}):null,(0,D.jsxs)(`div`,{className:`shell`,children:[s?(0,D.jsx)(`button`,{type:`button`,className:`shell__backdrop`,"aria-label":`Close menu`,onClick:()=>c(!1)}):null,(0,D.jsx)(`aside`,{id:`site-sidebar`,className:`shell__sidebar${s?` shell__sidebar--open`:``}`,children:(0,D.jsx)(Ra,{})}),(0,D.jsx)(`main`,{className:`shell__main`,children:(0,D.jsx)(Vt,{})})]}),(0,D.jsx)(`footer`,{className:`footer`,children:(0,D.jsx)(`p`,{children:`© 2026 Amelia Li`})})]})}var Ba=12,Va=new Intl.DateTimeFormat(void 0,{month:`short`,day:`numeric`,year:`numeric`});function Ha(){let e=Pa(Ba);return(0,D.jsxs)(`section`,{className:`recent`,"aria-labelledby":`recent-heading`,children:[(0,D.jsx)(`h2`,{id:`recent-heading`,className:`recent__heading`,children:`Recently added`}),(0,D.jsx)(`ul`,{className:`recent__list`,children:e.map(e=>(0,D.jsx)(`li`,{className:`recent__row`,children:(0,D.jsxs)(Pn,{to:Aa(e.categoryId,e.relativePath),className:`recent__link`,children:[(0,D.jsx)(`span`,{className:`recent__title`,children:e.title}),(0,D.jsxs)(`span`,{className:`recent__meta`,children:[(0,D.jsx)(`span`,{children:e.categoryName}),(0,D.jsx)(`time`,{dateTime:e.added.toISOString(),children:Va.format(e.added)})]})]})},`${e.categoryId}::${e.relativePath}`))})]})}function Ua(){let{categoryId:e}=gt(),t=e?ya(e):void 0;if(!t)return(0,D.jsx)(Bt,{to:`/`,replace:!0});let n=ja(t.vaultFolder);return(0,D.jsxs)(`section`,{className:`category-detail`,"aria-labelledby":`category-title`,children:[(0,D.jsxs)(`h1`,{id:`category-title`,className:`category-detail__title`,children:[`Category: `,t.name]}),(0,D.jsx)(`ul`,{className:`category-detail__list`,children:n.map(e=>(0,D.jsx)(`li`,{className:`category-detail__row`,children:(0,D.jsx)(Pn,{to:Aa(t.id,e.relativePath),className:`category-detail__link`,children:e.title})},e.relativePath))})]})}function Wa(e){let t=[],n=String(e||``),r=n.indexOf(`,`),i=0,a=!1;for(;!a;){r===-1&&(r=n.length,a=!0);let e=n.slice(i,r).trim();(e||!a)&&t.push(e),i=r+1,r=n.indexOf(`,`,i)}return t}function Ga(e,t){let n=t||{};return(e[e.length-1]===``?[...e,``]:e).join((n.padRight?` `:``)+`,`+(n.padLeft===!1?``:` `)).trim()}var Ka=/^[$_\p{ID_Start}][$_\u{200C}\u{200D}\p{ID_Continue}]*$/u,qa=/^[$_\p{ID_Start}][-$_\u{200C}\u{200D}\p{ID_Continue}]*$/u,Ja={};function Ya(e,t){return((t||Ja).jsx?qa:Ka).test(e)}var Xa=/[ \t\n\f\r]/g;function Za(e){return typeof e==`object`?e.type===`text`?Qa(e.value):!1:Qa(e)}function Qa(e){return e.replace(Xa,``)===``}var $a=class{constructor(e,t,n){this.normal=t,this.property=e,n&&(this.space=n)}};$a.prototype.normal={},$a.prototype.property={},$a.prototype.space=void 0;function eo(e,t){let n={},r={};for(let t of e)Object.assign(n,t.property),Object.assign(r,t.normal);return new $a(n,r,t)}function to(e){return e.toLowerCase()}var no=class{constructor(e,t){this.attribute=t,this.property=e}};no.prototype.attribute=``,no.prototype.booleanish=!1,no.prototype.boolean=!1,no.prototype.commaOrSpaceSeparated=!1,no.prototype.commaSeparated=!1,no.prototype.defined=!1,no.prototype.mustUseProperty=!1,no.prototype.number=!1,no.prototype.overloadedBoolean=!1,no.prototype.property=``,no.prototype.spaceSeparated=!1,no.prototype.space=void 0;var ro=s({boolean:()=>ao,booleanish:()=>oo,commaOrSpaceSeparated:()=>uo,commaSeparated:()=>lo,number:()=>O,overloadedBoolean:()=>so,spaceSeparated:()=>co}),io=0,ao=fo(),oo=fo(),so=fo(),O=fo(),co=fo(),lo=fo(),uo=fo();function fo(){return 2**++io}var po=Object.keys(ro),mo=class extends no{constructor(e,t,n,r){let i=-1;if(super(e,t),ho(this,`space`,r),typeof n==`number`)for(;++i<po.length;){let e=po[i];ho(this,po[i],(n&ro[e])===ro[e])}}};mo.prototype.defined=!0;function ho(e,t,n){n&&(e[t]=n)}function go(e){let t={},n={};for(let[r,i]of Object.entries(e.properties)){let a=new mo(r,e.transform(e.attributes||{},r),i,e.space);e.mustUseProperty&&e.mustUseProperty.includes(r)&&(a.mustUseProperty=!0),t[r]=a,n[to(r)]=r,n[to(a.attribute)]=r}return new $a(t,n,e.space)}var _o=go({properties:{ariaActiveDescendant:null,ariaAtomic:oo,ariaAutoComplete:null,ariaBusy:oo,ariaChecked:oo,ariaColCount:O,ariaColIndex:O,ariaColSpan:O,ariaControls:co,ariaCurrent:null,ariaDescribedBy:co,ariaDetails:null,ariaDisabled:oo,ariaDropEffect:co,ariaErrorMessage:null,ariaExpanded:oo,ariaFlowTo:co,ariaGrabbed:oo,ariaHasPopup:null,ariaHidden:oo,ariaInvalid:null,ariaKeyShortcuts:null,ariaLabel:null,ariaLabelledBy:co,ariaLevel:O,ariaLive:null,ariaModal:oo,ariaMultiLine:oo,ariaMultiSelectable:oo,ariaOrientation:null,ariaOwns:co,ariaPlaceholder:null,ariaPosInSet:O,ariaPressed:oo,ariaReadOnly:oo,ariaRelevant:null,ariaRequired:oo,ariaRoleDescription:co,ariaRowCount:O,ariaRowIndex:O,ariaRowSpan:O,ariaSelected:oo,ariaSetSize:O,ariaSort:null,ariaValueMax:O,ariaValueMin:O,ariaValueNow:O,ariaValueText:null,role:null},transform(e,t){return t===`role`?t:`aria-`+t.slice(4).toLowerCase()}});function vo(e,t){return t in e?e[t]:t}function yo(e,t){return vo(e,t.toLowerCase())}var bo=go({attributes:{acceptcharset:`accept-charset`,classname:`class`,htmlfor:`for`,httpequiv:`http-equiv`},mustUseProperty:[`checked`,`multiple`,`muted`,`selected`],properties:{abbr:null,accept:lo,acceptCharset:co,accessKey:co,action:null,allow:null,allowFullScreen:ao,allowPaymentRequest:ao,allowUserMedia:ao,alt:null,as:null,async:ao,autoCapitalize:null,autoComplete:co,autoFocus:ao,autoPlay:ao,blocking:co,capture:null,charSet:null,checked:ao,cite:null,className:co,cols:O,colSpan:null,content:null,contentEditable:oo,controls:ao,controlsList:co,coords:O|lo,crossOrigin:null,data:null,dateTime:null,decoding:null,default:ao,defer:ao,dir:null,dirName:null,disabled:ao,download:so,draggable:oo,encType:null,enterKeyHint:null,fetchPriority:null,form:null,formAction:null,formEncType:null,formMethod:null,formNoValidate:ao,formTarget:null,headers:co,height:O,hidden:so,high:O,href:null,hrefLang:null,htmlFor:co,httpEquiv:co,id:null,imageSizes:null,imageSrcSet:null,inert:ao,inputMode:null,integrity:null,is:null,isMap:ao,itemId:null,itemProp:co,itemRef:co,itemScope:ao,itemType:co,kind:null,label:null,lang:null,language:null,list:null,loading:null,loop:ao,low:O,manifest:null,max:null,maxLength:O,media:null,method:null,min:null,minLength:O,multiple:ao,muted:ao,name:null,nonce:null,noModule:ao,noValidate:ao,onAbort:null,onAfterPrint:null,onAuxClick:null,onBeforeMatch:null,onBeforePrint:null,onBeforeToggle:null,onBeforeUnload:null,onBlur:null,onCancel:null,onCanPlay:null,onCanPlayThrough:null,onChange:null,onClick:null,onClose:null,onContextLost:null,onContextMenu:null,onContextRestored:null,onCopy:null,onCueChange:null,onCut:null,onDblClick:null,onDrag:null,onDragEnd:null,onDragEnter:null,onDragExit:null,onDragLeave:null,onDragOver:null,onDragStart:null,onDrop:null,onDurationChange:null,onEmptied:null,onEnded:null,onError:null,onFocus:null,onFormData:null,onHashChange:null,onInput:null,onInvalid:null,onKeyDown:null,onKeyPress:null,onKeyUp:null,onLanguageChange:null,onLoad:null,onLoadedData:null,onLoadedMetadata:null,onLoadEnd:null,onLoadStart:null,onMessage:null,onMessageError:null,onMouseDown:null,onMouseEnter:null,onMouseLeave:null,onMouseMove:null,onMouseOut:null,onMouseOver:null,onMouseUp:null,onOffline:null,onOnline:null,onPageHide:null,onPageShow:null,onPaste:null,onPause:null,onPlay:null,onPlaying:null,onPopState:null,onProgress:null,onRateChange:null,onRejectionHandled:null,onReset:null,onResize:null,onScroll:null,onScrollEnd:null,onSecurityPolicyViolation:null,onSeeked:null,onSeeking:null,onSelect:null,onSlotChange:null,onStalled:null,onStorage:null,onSubmit:null,onSuspend:null,onTimeUpdate:null,onToggle:null,onUnhandledRejection:null,onUnload:null,onVolumeChange:null,onWaiting:null,onWheel:null,open:ao,optimum:O,pattern:null,ping:co,placeholder:null,playsInline:ao,popover:null,popoverTarget:null,popoverTargetAction:null,poster:null,preload:null,readOnly:ao,referrerPolicy:null,rel:co,required:ao,reversed:ao,rows:O,rowSpan:O,sandbox:co,scope:null,scoped:ao,seamless:ao,selected:ao,shadowRootClonable:ao,shadowRootDelegatesFocus:ao,shadowRootMode:null,shape:null,size:O,sizes:null,slot:null,span:O,spellCheck:oo,src:null,srcDoc:null,srcLang:null,srcSet:null,start:O,step:null,style:null,tabIndex:O,target:null,title:null,translate:null,type:null,typeMustMatch:ao,useMap:null,value:oo,width:O,wrap:null,writingSuggestions:null,align:null,aLink:null,archive:co,axis:null,background:null,bgColor:null,border:O,borderColor:null,bottomMargin:O,cellPadding:null,cellSpacing:null,char:null,charOff:null,classId:null,clear:null,code:null,codeBase:null,codeType:null,color:null,compact:ao,declare:ao,event:null,face:null,frame:null,frameBorder:null,hSpace:O,leftMargin:O,link:null,longDesc:null,lowSrc:null,marginHeight:O,marginWidth:O,noResize:ao,noHref:ao,noShade:ao,noWrap:ao,object:null,profile:null,prompt:null,rev:null,rightMargin:O,rules:null,scheme:null,scrolling:oo,standby:null,summary:null,text:null,topMargin:O,valueType:null,version:null,vAlign:null,vLink:null,vSpace:O,allowTransparency:null,autoCorrect:null,autoSave:null,disablePictureInPicture:ao,disableRemotePlayback:ao,prefix:null,property:null,results:O,security:null,unselectable:null},space:`html`,transform:yo}),xo=go({attributes:{accentHeight:`accent-height`,alignmentBaseline:`alignment-baseline`,arabicForm:`arabic-form`,baselineShift:`baseline-shift`,capHeight:`cap-height`,className:`class`,clipPath:`clip-path`,clipRule:`clip-rule`,colorInterpolation:`color-interpolation`,colorInterpolationFilters:`color-interpolation-filters`,colorProfile:`color-profile`,colorRendering:`color-rendering`,crossOrigin:`crossorigin`,dataType:`datatype`,dominantBaseline:`dominant-baseline`,enableBackground:`enable-background`,fillOpacity:`fill-opacity`,fillRule:`fill-rule`,floodColor:`flood-color`,floodOpacity:`flood-opacity`,fontFamily:`font-family`,fontSize:`font-size`,fontSizeAdjust:`font-size-adjust`,fontStretch:`font-stretch`,fontStyle:`font-style`,fontVariant:`font-variant`,fontWeight:`font-weight`,glyphName:`glyph-name`,glyphOrientationHorizontal:`glyph-orientation-horizontal`,glyphOrientationVertical:`glyph-orientation-vertical`,hrefLang:`hreflang`,horizAdvX:`horiz-adv-x`,horizOriginX:`horiz-origin-x`,horizOriginY:`horiz-origin-y`,imageRendering:`image-rendering`,letterSpacing:`letter-spacing`,lightingColor:`lighting-color`,markerEnd:`marker-end`,markerMid:`marker-mid`,markerStart:`marker-start`,navDown:`nav-down`,navDownLeft:`nav-down-left`,navDownRight:`nav-down-right`,navLeft:`nav-left`,navNext:`nav-next`,navPrev:`nav-prev`,navRight:`nav-right`,navUp:`nav-up`,navUpLeft:`nav-up-left`,navUpRight:`nav-up-right`,onAbort:`onabort`,onActivate:`onactivate`,onAfterPrint:`onafterprint`,onBeforePrint:`onbeforeprint`,onBegin:`onbegin`,onCancel:`oncancel`,onCanPlay:`oncanplay`,onCanPlayThrough:`oncanplaythrough`,onChange:`onchange`,onClick:`onclick`,onClose:`onclose`,onCopy:`oncopy`,onCueChange:`oncuechange`,onCut:`oncut`,onDblClick:`ondblclick`,onDrag:`ondrag`,onDragEnd:`ondragend`,onDragEnter:`ondragenter`,onDragExit:`ondragexit`,onDragLeave:`ondragleave`,onDragOver:`ondragover`,onDragStart:`ondragstart`,onDrop:`ondrop`,onDurationChange:`ondurationchange`,onEmptied:`onemptied`,onEnd:`onend`,onEnded:`onended`,onError:`onerror`,onFocus:`onfocus`,onFocusIn:`onfocusin`,onFocusOut:`onfocusout`,onHashChange:`onhashchange`,onInput:`oninput`,onInvalid:`oninvalid`,onKeyDown:`onkeydown`,onKeyPress:`onkeypress`,onKeyUp:`onkeyup`,onLoad:`onload`,onLoadedData:`onloadeddata`,onLoadedMetadata:`onloadedmetadata`,onLoadStart:`onloadstart`,onMessage:`onmessage`,onMouseDown:`onmousedown`,onMouseEnter:`onmouseenter`,onMouseLeave:`onmouseleave`,onMouseMove:`onmousemove`,onMouseOut:`onmouseout`,onMouseOver:`onmouseover`,onMouseUp:`onmouseup`,onMouseWheel:`onmousewheel`,onOffline:`onoffline`,onOnline:`ononline`,onPageHide:`onpagehide`,onPageShow:`onpageshow`,onPaste:`onpaste`,onPause:`onpause`,onPlay:`onplay`,onPlaying:`onplaying`,onPopState:`onpopstate`,onProgress:`onprogress`,onRateChange:`onratechange`,onRepeat:`onrepeat`,onReset:`onreset`,onResize:`onresize`,onScroll:`onscroll`,onSeeked:`onseeked`,onSeeking:`onseeking`,onSelect:`onselect`,onShow:`onshow`,onStalled:`onstalled`,onStorage:`onstorage`,onSubmit:`onsubmit`,onSuspend:`onsuspend`,onTimeUpdate:`ontimeupdate`,onToggle:`ontoggle`,onUnload:`onunload`,onVolumeChange:`onvolumechange`,onWaiting:`onwaiting`,onZoom:`onzoom`,overlinePosition:`overline-position`,overlineThickness:`overline-thickness`,paintOrder:`paint-order`,panose1:`panose-1`,pointerEvents:`pointer-events`,referrerPolicy:`referrerpolicy`,renderingIntent:`rendering-intent`,shapeRendering:`shape-rendering`,stopColor:`stop-color`,stopOpacity:`stop-opacity`,strikethroughPosition:`strikethrough-position`,strikethroughThickness:`strikethrough-thickness`,strokeDashArray:`stroke-dasharray`,strokeDashOffset:`stroke-dashoffset`,strokeLineCap:`stroke-linecap`,strokeLineJoin:`stroke-linejoin`,strokeMiterLimit:`stroke-miterlimit`,strokeOpacity:`stroke-opacity`,strokeWidth:`stroke-width`,tabIndex:`tabindex`,textAnchor:`text-anchor`,textDecoration:`text-decoration`,textRendering:`text-rendering`,transformOrigin:`transform-origin`,typeOf:`typeof`,underlinePosition:`underline-position`,underlineThickness:`underline-thickness`,unicodeBidi:`unicode-bidi`,unicodeRange:`unicode-range`,unitsPerEm:`units-per-em`,vAlphabetic:`v-alphabetic`,vHanging:`v-hanging`,vIdeographic:`v-ideographic`,vMathematical:`v-mathematical`,vectorEffect:`vector-effect`,vertAdvY:`vert-adv-y`,vertOriginX:`vert-origin-x`,vertOriginY:`vert-origin-y`,wordSpacing:`word-spacing`,writingMode:`writing-mode`,xHeight:`x-height`,playbackOrder:`playbackorder`,timelineBegin:`timelinebegin`},properties:{about:uo,accentHeight:O,accumulate:null,additive:null,alignmentBaseline:null,alphabetic:O,amplitude:O,arabicForm:null,ascent:O,attributeName:null,attributeType:null,azimuth:O,bandwidth:null,baselineShift:null,baseFrequency:null,baseProfile:null,bbox:null,begin:null,bias:O,by:null,calcMode:null,capHeight:O,className:co,clip:null,clipPath:null,clipPathUnits:null,clipRule:null,color:null,colorInterpolation:null,colorInterpolationFilters:null,colorProfile:null,colorRendering:null,content:null,contentScriptType:null,contentStyleType:null,crossOrigin:null,cursor:null,cx:null,cy:null,d:null,dataType:null,defaultAction:null,descent:O,diffuseConstant:O,direction:null,display:null,dur:null,divisor:O,dominantBaseline:null,download:ao,dx:null,dy:null,edgeMode:null,editable:null,elevation:O,enableBackground:null,end:null,event:null,exponent:O,externalResourcesRequired:null,fill:null,fillOpacity:O,fillRule:null,filter:null,filterRes:null,filterUnits:null,floodColor:null,floodOpacity:null,focusable:null,focusHighlight:null,fontFamily:null,fontSize:null,fontSizeAdjust:null,fontStretch:null,fontStyle:null,fontVariant:null,fontWeight:null,format:null,fr:null,from:null,fx:null,fy:null,g1:lo,g2:lo,glyphName:lo,glyphOrientationHorizontal:null,glyphOrientationVertical:null,glyphRef:null,gradientTransform:null,gradientUnits:null,handler:null,hanging:O,hatchContentUnits:null,hatchUnits:null,height:null,href:null,hrefLang:null,horizAdvX:O,horizOriginX:O,horizOriginY:O,id:null,ideographic:O,imageRendering:null,initialVisibility:null,in:null,in2:null,intercept:O,k:O,k1:O,k2:O,k3:O,k4:O,kernelMatrix:uo,kernelUnitLength:null,keyPoints:null,keySplines:null,keyTimes:null,kerning:null,lang:null,lengthAdjust:null,letterSpacing:null,lightingColor:null,limitingConeAngle:O,local:null,markerEnd:null,markerMid:null,markerStart:null,markerHeight:null,markerUnits:null,markerWidth:null,mask:null,maskContentUnits:null,maskUnits:null,mathematical:null,max:null,media:null,mediaCharacterEncoding:null,mediaContentEncodings:null,mediaSize:O,mediaTime:null,method:null,min:null,mode:null,name:null,navDown:null,navDownLeft:null,navDownRight:null,navLeft:null,navNext:null,navPrev:null,navRight:null,navUp:null,navUpLeft:null,navUpRight:null,numOctaves:null,observer:null,offset:null,onAbort:null,onActivate:null,onAfterPrint:null,onBeforePrint:null,onBegin:null,onCancel:null,onCanPlay:null,onCanPlayThrough:null,onChange:null,onClick:null,onClose:null,onCopy:null,onCueChange:null,onCut:null,onDblClick:null,onDrag:null,onDragEnd:null,onDragEnter:null,onDragExit:null,onDragLeave:null,onDragOver:null,onDragStart:null,onDrop:null,onDurationChange:null,onEmptied:null,onEnd:null,onEnded:null,onError:null,onFocus:null,onFocusIn:null,onFocusOut:null,onHashChange:null,onInput:null,onInvalid:null,onKeyDown:null,onKeyPress:null,onKeyUp:null,onLoad:null,onLoadedData:null,onLoadedMetadata:null,onLoadStart:null,onMessage:null,onMouseDown:null,onMouseEnter:null,onMouseLeave:null,onMouseMove:null,onMouseOut:null,onMouseOver:null,onMouseUp:null,onMouseWheel:null,onOffline:null,onOnline:null,onPageHide:null,onPageShow:null,onPaste:null,onPause:null,onPlay:null,onPlaying:null,onPopState:null,onProgress:null,onRateChange:null,onRepeat:null,onReset:null,onResize:null,onScroll:null,onSeeked:null,onSeeking:null,onSelect:null,onShow:null,onStalled:null,onStorage:null,onSubmit:null,onSuspend:null,onTimeUpdate:null,onToggle:null,onUnload:null,onVolumeChange:null,onWaiting:null,onZoom:null,opacity:null,operator:null,order:null,orient:null,orientation:null,origin:null,overflow:null,overlay:null,overlinePosition:O,overlineThickness:O,paintOrder:null,panose1:null,path:null,pathLength:O,patternContentUnits:null,patternTransform:null,patternUnits:null,phase:null,ping:co,pitch:null,playbackOrder:null,pointerEvents:null,points:null,pointsAtX:O,pointsAtY:O,pointsAtZ:O,preserveAlpha:null,preserveAspectRatio:null,primitiveUnits:null,propagate:null,property:uo,r:null,radius:null,referrerPolicy:null,refX:null,refY:null,rel:uo,rev:uo,renderingIntent:null,repeatCount:null,repeatDur:null,requiredExtensions:uo,requiredFeatures:uo,requiredFonts:uo,requiredFormats:uo,resource:null,restart:null,result:null,rotate:null,rx:null,ry:null,scale:null,seed:null,shapeRendering:null,side:null,slope:null,snapshotTime:null,specularConstant:O,specularExponent:O,spreadMethod:null,spacing:null,startOffset:null,stdDeviation:null,stemh:null,stemv:null,stitchTiles:null,stopColor:null,stopOpacity:null,strikethroughPosition:O,strikethroughThickness:O,string:null,stroke:null,strokeDashArray:uo,strokeDashOffset:null,strokeLineCap:null,strokeLineJoin:null,strokeMiterLimit:O,strokeOpacity:O,strokeWidth:null,style:null,surfaceScale:O,syncBehavior:null,syncBehaviorDefault:null,syncMaster:null,syncTolerance:null,syncToleranceDefault:null,systemLanguage:uo,tabIndex:O,tableValues:null,target:null,targetX:O,targetY:O,textAnchor:null,textDecoration:null,textRendering:null,textLength:null,timelineBegin:null,title:null,transformBehavior:null,type:null,typeOf:uo,to:null,transform:null,transformOrigin:null,u1:null,u2:null,underlinePosition:O,underlineThickness:O,unicode:null,unicodeBidi:null,unicodeRange:null,unitsPerEm:O,values:null,vAlphabetic:O,vMathematical:O,vectorEffect:null,vHanging:O,vIdeographic:O,version:null,vertAdvY:O,vertOriginX:O,vertOriginY:O,viewBox:null,viewTarget:null,visibility:null,width:null,widths:null,wordSpacing:null,writingMode:null,x:null,x1:null,x2:null,xChannelSelector:null,xHeight:O,y:null,y1:null,y2:null,yChannelSelector:null,z:null,zoomAndPan:null},space:`svg`,transform:vo}),So=go({properties:{xLinkActuate:null,xLinkArcRole:null,xLinkHref:null,xLinkRole:null,xLinkShow:null,xLinkTitle:null,xLinkType:null},space:`xlink`,transform(e,t){return`xlink:`+t.slice(5).toLowerCase()}}),Co=go({attributes:{xmlnsxlink:`xmlns:xlink`},properties:{xmlnsXLink:null,xmlns:null},space:`xmlns`,transform:yo}),wo=go({properties:{xmlBase:null,xmlLang:null,xmlSpace:null},space:`xml`,transform(e,t){return`xml:`+t.slice(3).toLowerCase()}}),To={classId:`classID`,dataType:`datatype`,itemId:`itemID`,strokeDashArray:`strokeDasharray`,strokeDashOffset:`strokeDashoffset`,strokeLineCap:`strokeLinecap`,strokeLineJoin:`strokeLinejoin`,strokeMiterLimit:`strokeMiterlimit`,typeOf:`typeof`,xLinkActuate:`xlinkActuate`,xLinkArcRole:`xlinkArcrole`,xLinkHref:`xlinkHref`,xLinkRole:`xlinkRole`,xLinkShow:`xlinkShow`,xLinkTitle:`xlinkTitle`,xLinkType:`xlinkType`,xmlnsXLink:`xmlnsXlink`},Eo=/[A-Z]/g,Do=/-[a-z]/g,Oo=/^data[-\w.:]+$/i;function ko(e,t){let n=to(t),r=t,i=no;if(n in e.normal)return e.property[e.normal[n]];if(n.length>4&&n.slice(0,4)===`data`&&Oo.test(t)){if(t.charAt(4)===`-`){let e=t.slice(5).replace(Do,jo);r=`data`+e.charAt(0).toUpperCase()+e.slice(1)}else{let e=t.slice(4);if(!Do.test(e)){let n=e.replace(Eo,Ao);n.charAt(0)!==`-`&&(n=`-`+n),t=`data`+n}}i=mo}return new i(r,t)}function Ao(e){return`-`+e.toLowerCase()}function jo(e){return e.charAt(1).toUpperCase()}var Mo=eo([_o,bo,So,Co,wo],`html`),No=eo([_o,xo,So,Co,wo],`svg`);function Po(e){let t=String(e||``).trim();return t?t.split(/[ \t\n\r\f]+/g):[]}function Fo(e){return e.join(` `).trim()}var Io=o(((e,t)=>{var n=/\/\*[^*]*\*+([^/*][^*]*\*+)*\//g,r=/\n/g,i=/^\s*/,a=/^(\*?[-#/*\\\w]+(\[[0-9a-z_-]+\])?)\s*/,o=/^:\s*/,s=/^((?:'(?:\\'|.)*?'|"(?:\\"|.)*?"|\([^)]*?\)|[^};])+)/,c=/^[;\s]*/,l=/^\s+|\s+$/g,u=`
 `,d=`/`,f=`*`,p=``,m=`comment`,h=`declaration`;function g(e,t){if(typeof e!=`string`)throw TypeError(`First argument must be a string`);if(!e)return[];t||={};var l=1,g=1;function v(e){var t=e.match(r);t&&(l+=t.length);var n=e.lastIndexOf(u);g=~n?e.length-n:g+e.length}function y(){var e={line:l,column:g};return function(t){return t.position=new b(e),C(),t}}function b(e){this.start=e,this.end={line:l,column:g},this.source=t.source}b.prototype.content=e;function x(n){var r=Error(t.source+`:`+l+`:`+g+`: `+n);if(r.reason=n,r.filename=t.source,r.line=l,r.column=g,r.source=e,!t.silent)throw r}function S(t){var n=t.exec(e);if(n){var r=n[0];return v(r),e=e.slice(r.length),n}}function C(){S(i)}function w(e){var t;for(e||=[];t=ee();)t!==!1&&e.push(t);return e}function ee(){var t=y();if(!(d!=e.charAt(0)||f!=e.charAt(1))){for(var n=2;p!=e.charAt(n)&&(f!=e.charAt(n)||d!=e.charAt(n+1));)++n;if(n+=2,p===e.charAt(n-1))return x(`End of comment missing`);var r=e.slice(2,n-2);return g+=2,v(r),e=e.slice(n),g+=2,t({type:m,comment:r})}}function T(){var e=y(),t=S(a);if(t){if(ee(),!S(o))return x(`property missing ':'`);var r=S(s),i=e({type:h,property:_(t[0].replace(n,p)),value:r?_(r[0].replace(n,p)):p});return S(c),i}}function te(){var e=[];w(e);for(var t;t=T();)t!==!1&&(e.push(t),w(e));return e}return C(),te()}function _(e){return e?e.replace(l,p):p}t.exports=g})),Lo=o((e=>{var t=e&&e.__importDefault||function(e){return e&&e.__esModule?e:{default:e}};Object.defineProperty(e,`__esModule`,{value:!0}),e.default=r;var n=t(Io());function r(e,t){let r=null;if(!e||typeof e!=`string`)return r;let i=(0,n.default)(e),a=typeof t==`function`;return i.forEach(e=>{if(e.type!==`declaration`)return;let{property:n,value:i}=e;a?t(n,i,e):i&&(r||={},r[n]=i)}),r}})),Ro=o((e=>{Object.defineProperty(e,`__esModule`,{value:!0}),e.camelCase=void 0;var t=/^--[a-zA-Z0-9_-]+$/,n=/-([a-z])/g,r=/^[^-]+$/,i=/^-(webkit|moz|ms|o|khtml)-/,a=/^-(ms)-/,o=function(e){return!e||r.test(e)||t.test(e)},s=function(e,t){return t.toUpperCase()},c=function(e,t){return`${t}-`};e.camelCase=function(e,t){return t===void 0&&(t={}),o(e)?e:(e=e.toLowerCase(),e=t.reactCompat?e.replace(a,c):e.replace(i,c),e.replace(n,s))}})),zo=o(((e,t)=>{var n=(e&&e.__importDefault||function(e){return e&&e.__esModule?e:{default:e}})(Lo()),r=Ro();function i(e,t){var i={};return!e||typeof e!=`string`||(0,n.default)(e,function(e,n){e&&n&&(i[(0,r.camelCase)(e,t)]=n)}),i}i.default=i,t.exports=i})),Bo=Ho(`end`),Vo=Ho(`start`);function Ho(e){return t;function t(t){let n=t&&t.position&&t.position[e]||{};if(typeof n.line==`number`&&n.line>0&&typeof n.column==`number`&&n.column>0)return{line:n.line,column:n.column,offset:typeof n.offset==`number`&&n.offset>-1?n.offset:void 0}}}function Uo(e){let t=Vo(e),n=Bo(e);if(t&&n)return{start:t,end:n}}function Wo(e){return!e||typeof e!=`object`?``:`position`in e||`type`in e?Ko(e.position):`start`in e||`end`in e?Ko(e):`line`in e||`column`in e?Go(e):``}function Go(e){return qo(e&&e.line)+`:`+qo(e&&e.column)}function Ko(e){return Go(e&&e.start)+`-`+Go(e&&e.end)}function qo(e){return e&&typeof e==`number`?e:1}var Jo=class extends Error{constructor(e,t,n){super(),typeof t==`string`&&(n=t,t=void 0);let r=``,i={},a=!1;if(t&&(i=`line`in t&&`column`in t||`start`in t&&`end`in t?{place:t}:`type`in t?{ancestors:[t],place:t.position}:{...t}),typeof e==`string`?r=e:!i.cause&&e&&(a=!0,r=e.message,i.cause=e),!i.ruleId&&!i.source&&typeof n==`string`){let e=n.indexOf(`:`);e===-1?i.ruleId=n:(i.source=n.slice(0,e),i.ruleId=n.slice(e+1))}if(!i.place&&i.ancestors&&i.ancestors){let e=i.ancestors[i.ancestors.length-1];e&&(i.place=e.position)}let o=i.place&&`start`in i.place?i.place.start:i.place;this.ancestors=i.ancestors||void 0,this.cause=i.cause||void 0,this.column=o?o.column:void 0,this.fatal=void 0,this.file=``,this.message=r,this.line=o?o.line:void 0,this.name=Wo(i.place)||`1:1`,this.place=i.place||void 0,this.reason=this.message,this.ruleId=i.ruleId||void 0,this.source=i.source||void 0,this.stack=a&&i.cause&&typeof i.cause.stack==`string`?i.cause.stack:``,this.actual=void 0,this.expected=void 0,this.note=void 0,this.url=void 0}};Jo.prototype.file=``,Jo.prototype.name=``,Jo.prototype.reason=``,Jo.prototype.message=``,Jo.prototype.stack=``,Jo.prototype.column=void 0,Jo.prototype.line=void 0,Jo.prototype.ancestors=void 0,Jo.prototype.cause=void 0,Jo.prototype.fatal=void 0,Jo.prototype.place=void 0,Jo.prototype.ruleId=void 0,Jo.prototype.source=void 0;var Yo=l(zo(),1),Xo={}.hasOwnProperty,Zo=new Map,Qo=/[A-Z]/g,$o=new Set([`table`,`tbody`,`thead`,`tfoot`,`tr`]),es=new Set([`td`,`th`]),ts=`https://github.com/syntax-tree/hast-util-to-jsx-runtime`;function ns(e,t){if(!t||t.Fragment===void 0)throw TypeError("Expected `Fragment` in options");let n=t.filePath||void 0,r;if(t.development){if(typeof t.jsxDEV!=`function`)throw TypeError("Expected `jsxDEV` in options when `development: true`");r=ps(n,t.jsxDEV)}else{if(typeof t.jsx!=`function`)throw TypeError("Expected `jsx` in production options");if(typeof t.jsxs!=`function`)throw TypeError("Expected `jsxs` in production options");r=fs(n,t.jsx,t.jsxs)}let i={Fragment:t.Fragment,ancestors:[],components:t.components||{},create:r,elementAttributeNameCase:t.elementAttributeNameCase||`react`,evaluater:t.createEvaluater?t.createEvaluater():void 0,filePath:n,ignoreInvalidStyle:t.ignoreInvalidStyle||!1,passKeys:t.passKeys!==!1,passNode:t.passNode||!1,schema:t.space===`svg`?No:Mo,stylePropertyNameCase:t.stylePropertyNameCase||`dom`,tableCellAlignToStyle:t.tableCellAlignToStyle!==!1},a=rs(i,e,void 0);return a&&typeof a!=`string`?a:i.create(e,i.Fragment,{children:a||void 0},void 0)}function rs(e,t,n){if(t.type===`element`)return is(e,t,n);if(t.type===`mdxFlowExpression`||t.type===`mdxTextExpression`)return as(e,t);if(t.type===`mdxJsxFlowElement`||t.type===`mdxJsxTextElement`)return ss(e,t,n);if(t.type===`mdxjsEsm`)return os(e,t);if(t.type===`root`)return cs(e,t,n);if(t.type===`text`)return ls(e,t)}function is(e,t,n){let r=e.schema,i=r;t.tagName.toLowerCase()===`svg`&&r.space===`html`&&(i=No,e.schema=i),e.ancestors.push(t);let a=ys(e,t.tagName,!1),o=ms(e,t),s=gs(e,t);return $o.has(t.tagName)&&(s=s.filter(function(e){return typeof e==`string`?!Za(e):!0})),us(e,o,a,t),ds(o,s),e.ancestors.pop(),e.schema=r,e.create(t,a,o,n)}function as(e,t){if(t.data&&t.data.estree&&e.evaluater){let n=t.data.estree.body[0];return n.type,e.evaluater.evaluateExpression(n.expression)}bs(e,t.position)}function os(e,t){if(t.data&&t.data.estree&&e.evaluater)return e.evaluater.evaluateProgram(t.data.estree);bs(e,t.position)}function ss(e,t,n){let r=e.schema,i=r;t.name===`svg`&&r.space===`html`&&(i=No,e.schema=i),e.ancestors.push(t);let a=t.name===null?e.Fragment:ys(e,t.name,!0),o=hs(e,t),s=gs(e,t);return us(e,o,a,t),ds(o,s),e.ancestors.pop(),e.schema=r,e.create(t,a,o,n)}function cs(e,t,n){let r={};return ds(r,gs(e,t)),e.create(t,e.Fragment,r,n)}function ls(e,t){return t.value}function us(e,t,n,r){typeof n!=`string`&&n!==e.Fragment&&e.passNode&&(t.node=r)}function ds(e,t){if(t.length>0){let n=t.length>1?t:t[0];n&&(e.children=n)}}function fs(e,t,n){return r;function r(e,r,i,a){let o=Array.isArray(i.children)?n:t;return a?o(r,i,a):o(r,i)}}function ps(e,t){return n;function n(n,r,i,a){let o=Array.isArray(i.children),s=Vo(n);return t(r,i,a,o,{columnNumber:s?s.column-1:void 0,fileName:e,lineNumber:s?s.line:void 0},void 0)}}function ms(e,t){let n={},r,i;for(i in t.properties)if(i!==`children`&&Xo.call(t.properties,i)){let a=_s(e,i,t.properties[i]);if(a){let[i,o]=a;e.tableCellAlignToStyle&&i===`align`&&typeof o==`string`&&es.has(t.tagName)?r=o:n[i]=o}}if(r){let t=n.style||={};t[e.stylePropertyNameCase===`css`?`text-align`:`textAlign`]=r}return n}function hs(e,t){let n={};for(let r of t.attributes)if(r.type===`mdxJsxExpressionAttribute`)if(r.data&&r.data.estree&&e.evaluater){let t=r.data.estree.body[0];t.type;let i=t.expression;i.type;let a=i.properties[0];a.type,Object.assign(n,e.evaluater.evaluateExpression(a.argument))}else bs(e,t.position);else{let i=r.name,a;if(r.value&&typeof r.value==`object`)if(r.value.data&&r.value.data.estree&&e.evaluater){let t=r.value.data.estree.body[0];t.type,a=e.evaluater.evaluateExpression(t.expression)}else bs(e,t.position);else a=r.value===null?!0:r.value;n[i]=a}return n}function gs(e,t){let n=[],r=-1,i=e.passKeys?new Map:Zo;for(;++r<t.children.length;){let a=t.children[r],o;if(e.passKeys){let e=a.type===`element`?a.tagName:a.type===`mdxJsxFlowElement`||a.type===`mdxJsxTextElement`?a.name:void 0;if(e){let t=i.get(e)||0;o=e+`-`+t,i.set(e,t+1)}}let s=rs(e,a,o);s!==void 0&&n.push(s)}return n}function _s(e,t,n){let r=ko(e.schema,t);if(!(n==null||typeof n==`number`&&Number.isNaN(n))){if(Array.isArray(n)&&(n=r.commaSeparated?Ga(n):Fo(n)),r.property===`style`){let t=typeof n==`object`?n:vs(e,String(n));return e.stylePropertyNameCase===`css`&&(t=xs(t)),[`style`,t]}return[e.elementAttributeNameCase===`react`&&r.space?To[r.property]||r.property:r.attribute,n]}}function vs(e,t){try{return(0,Yo.default)(t,{reactCompat:!0})}catch(t){if(e.ignoreInvalidStyle)return{};let n=t,r=new Jo("Cannot parse `style` attribute",{ancestors:e.ancestors,cause:n,ruleId:`style`,source:`hast-util-to-jsx-runtime`});throw r.file=e.filePath||void 0,r.url=ts+`#cannot-parse-style-attribute`,r}}function ys(e,t,n){let r;if(!n)r={type:`Literal`,value:t};else if(t.includes(`.`)){let e=t.split(`.`),n=-1,i;for(;++n<e.length;){let t=Ya(e[n])?{type:`Identifier`,name:e[n]}:{type:`Literal`,value:e[n]};i=i?{type:`MemberExpression`,object:i,property:t,computed:!!(n&&t.type===`Literal`),optional:!1}:t}r=i}else r=Ya(t)&&!/^[a-z]/.test(t)?{type:`Identifier`,name:t}:{type:`Literal`,value:t};if(r.type===`Literal`){let t=r.value;return Xo.call(e.components,t)?e.components[t]:t}if(e.evaluater)return e.evaluater.evaluateExpression(r);bs(e)}function bs(e,t){let n=new Jo("Cannot handle MDX estrees without `createEvaluater`",{ancestors:e.ancestors,place:t,ruleId:`mdx-estree`,source:`hast-util-to-jsx-runtime`});throw n.file=e.filePath||void 0,n.url=ts+`#cannot-handle-mdx-estrees-without-createevaluater`,n}function xs(e){let t={},n;for(n in e)Xo.call(e,n)&&(t[Ss(n)]=e[n]);return t}function Ss(e){let t=e.replace(Qo,Cs);return t.slice(0,3)===`ms-`&&(t=`-`+t),t}function Cs(e){return`-`+e.toLowerCase()}var ws={action:[`form`],cite:[`blockquote`,`del`,`ins`,`q`],data:[`object`],formAction:[`button`,`input`],href:[`a`,`area`,`base`,`link`],icon:[`menuitem`],itemId:null,manifest:[`html`],ping:[`a`,`area`],poster:[`video`],src:[`audio`,`embed`,`iframe`,`img`,`input`,`script`,`source`,`track`,`video`]},Ts={};function Es(e,t){let n=t||Ts;return Ds(e,typeof n.includeImageAlt==`boolean`?n.includeImageAlt:!0,typeof n.includeHtml==`boolean`?n.includeHtml:!0)}function Ds(e,t,n){if(ks(e)){if(`value`in e)return e.type===`html`&&!n?``:e.value;if(t&&`alt`in e&&e.alt)return e.alt;if(`children`in e)return Os(e.children,t,n)}return Array.isArray(e)?Os(e,t,n):``}function Os(e,t,n){let r=[],i=-1;for(;++i<e.length;)r[i]=Ds(e[i],t,n);return r.join(``)}function ks(e){return!!(e&&typeof e==`object`)}var As=document.createElement(`i`);function js(e){let t=`&`+e+`;`;As.innerHTML=t;let n=As.textContent;return n.charCodeAt(n.length-1)===59&&e!==`semi`||n===t?!1:n}function Ms(e,t,n,r){let i=e.length,a=0,o;if(t=t<0?-t>i?0:i+t:t>i?i:t,n=n>0?n:0,r.length<1e4)o=Array.from(r),o.unshift(t,n),e.splice(...o);else for(n&&e.splice(t,n);a<r.length;)o=r.slice(a,a+1e4),o.unshift(t,0),e.splice(...o),a+=1e4,t+=1e4}function Ns(e,t){return e.length>0?(Ms(e,e.length,0,t),e):t}var Ps={}.hasOwnProperty;function Fs(e){let t={},n=-1;for(;++n<e.length;)Is(t,e[n]);return t}function Is(e,t){let n;for(n in t){let r=(Ps.call(e,n)?e[n]:void 0)||(e[n]={}),i=t[n],a;if(i)for(a in i){Ps.call(r,a)||(r[a]=[]);let e=i[a];Ls(r[a],Array.isArray(e)?e:e?[e]:[])}}}function Ls(e,t){let n=-1,r=[];for(;++n<t.length;)(t[n].add===`after`?e:r).push(t[n]);Ms(e,0,0,r)}function Rs(e,t){let n=Number.parseInt(e,t);return n<9||n===11||n>13&&n<32||n>126&&n<160||n>55295&&n<57344||n>64975&&n<65008||(n&65535)==65535||(n&65535)==65534||n>1114111?`�`:String.fromCodePoint(n)}function zs(e){return e.replace(/[\t\n\r ]+/g,` `).replace(/^ | $/g,``).toLowerCase().toUpperCase()}var Bs=Zs(/[A-Za-z]/),Vs=Zs(/[\dA-Za-z]/),Hs=Zs(/[#-'*+\--9=?A-Z^-~]/);function Us(e){return e!==null&&(e<32||e===127)}var Ws=Zs(/\d/),Gs=Zs(/[\dA-Fa-f]/),Ks=Zs(/[!-/:-@[-`{-~]/);function k(e){return e!==null&&e<-2}function qs(e){return e!==null&&(e<0||e===32)}function Js(e){return e===-2||e===-1||e===32}var Ys=Zs(/\p{P}|\p{S}/u),Xs=Zs(/\s/);function Zs(e){return t;function t(t){return t!==null&&t>-1&&e.test(String.fromCharCode(t))}}function Qs(e){let t=[],n=-1,r=0,i=0;for(;++n<e.length;){let a=e.charCodeAt(n),o=``;if(a===37&&Vs(e.charCodeAt(n+1))&&Vs(e.charCodeAt(n+2)))i=2;else if(a<128)/[!#$&-;=?-Z_a-z~]/.test(String.fromCharCode(a))||(o=String.fromCharCode(a));else if(a>55295&&a<57344){let t=e.charCodeAt(n+1);a<56320&&t>56319&&t<57344?(o=String.fromCharCode(a,t),i=1):o=`�`}else o=String.fromCharCode(a);o&&=(t.push(e.slice(r,n),encodeURIComponent(o)),r=n+i+1,``),i&&=(n+=i,0)}return t.join(``)+e.slice(r)}function $s(e,t,n,r){let i=r?r-1:1/0,a=0;return o;function o(r){return Js(r)?(e.enter(n),s(r)):t(r)}function s(r){return Js(r)&&a++<i?(e.consume(r),s):(e.exit(n),t(r))}}var ec={tokenize:tc};function tc(e){let t=e.attempt(this.parser.constructs.contentInitial,r,i),n;return t;function r(n){if(n===null){e.consume(n);return}return e.enter(`lineEnding`),e.consume(n),e.exit(`lineEnding`),$s(e,t,`linePrefix`)}function i(t){return e.enter(`paragraph`),a(t)}function a(t){let r=e.enter(`chunkText`,{contentType:`text`,previous:n});return n&&(n.next=r),n=r,o(t)}function o(t){if(t===null){e.exit(`chunkText`),e.exit(`paragraph`),e.consume(t);return}return k(t)?(e.consume(t),e.exit(`chunkText`),a):(e.consume(t),o)}}var nc={tokenize:ic},rc={tokenize:ac};function ic(e){let t=this,n=[],r=0,i,a,o;return s;function s(i){if(r<n.length){let a=n[r];return t.containerState=a[1],e.attempt(a[0].continuation,c,l)(i)}return l(i)}function c(e){if(r++,t.containerState._closeFlow){t.containerState._closeFlow=void 0,i&&v();let n=t.events.length,a=n,o;for(;a--;)if(t.events[a][0]===`exit`&&t.events[a][1].type===`chunkFlow`){o=t.events[a][1].end;break}_(r);let s=n;for(;s<t.events.length;)t.events[s][1].end={...o},s++;return Ms(t.events,a+1,0,t.events.slice(n)),t.events.length=s,l(e)}return s(e)}function l(a){if(r===n.length){if(!i)return f(a);if(i.currentConstruct&&i.currentConstruct.concrete)return m(a);t.interrupt=!!(i.currentConstruct&&!i._gfmTableDynamicInterruptHack)}return t.containerState={},e.check(rc,u,d)(a)}function u(e){return i&&v(),_(r),f(e)}function d(e){return t.parser.lazy[t.now().line]=r!==n.length,o=t.now().offset,m(e)}function f(n){return t.containerState={},e.attempt(rc,p,m)(n)}function p(e){return r++,n.push([t.currentConstruct,t.containerState]),f(e)}function m(n){if(n===null){i&&v(),_(0),e.consume(n);return}return i||=t.parser.flow(t.now()),e.enter(`chunkFlow`,{_tokenizer:i,contentType:`flow`,previous:a}),h(n)}function h(n){if(n===null){g(e.exit(`chunkFlow`),!0),_(0),e.consume(n);return}return k(n)?(e.consume(n),g(e.exit(`chunkFlow`)),r=0,t.interrupt=void 0,s):(e.consume(n),h)}function g(e,n){let s=t.sliceStream(e);if(n&&s.push(null),e.previous=a,a&&(a.next=e),a=e,i.defineSkip(e.start),i.write(s),t.parser.lazy[e.start.line]){let e=i.events.length;for(;e--;)if(i.events[e][1].start.offset<o&&(!i.events[e][1].end||i.events[e][1].end.offset>o))return;let n=t.events.length,a=n,s,c;for(;a--;)if(t.events[a][0]===`exit`&&t.events[a][1].type===`chunkFlow`){if(s){c=t.events[a][1].end;break}s=!0}for(_(r),e=n;e<t.events.length;)t.events[e][1].end={...c},e++;Ms(t.events,a+1,0,t.events.slice(n)),t.events.length=e}}function _(r){let i=n.length;for(;i-- >r;){let r=n[i];t.containerState=r[1],r[0].exit.call(t,e)}n.length=r}function v(){i.write([null]),a=void 0,i=void 0,t.containerState._closeFlow=void 0}}function ac(e,t,n){return $s(e,e.attempt(this.parser.constructs.document,t,n),`linePrefix`,this.parser.constructs.disable.null.includes(`codeIndented`)?void 0:4)}function oc(e){if(e===null||qs(e)||Xs(e))return 1;if(Ys(e))return 2}function sc(e,t,n){let r=[],i=-1;for(;++i<e.length;){let a=e[i].resolveAll;a&&!r.includes(a)&&(t=a(t,n),r.push(a))}return t}var cc={name:`attention`,resolveAll:lc,tokenize:uc};function lc(e,t){let n=-1,r,i,a,o,s,c,l,u;for(;++n<e.length;)if(e[n][0]===`enter`&&e[n][1].type===`attentionSequence`&&e[n][1]._close){for(r=n;r--;)if(e[r][0]===`exit`&&e[r][1].type===`attentionSequence`&&e[r][1]._open&&t.sliceSerialize(e[r][1]).charCodeAt(0)===t.sliceSerialize(e[n][1]).charCodeAt(0)){if((e[r][1]._close||e[n][1]._open)&&(e[n][1].end.offset-e[n][1].start.offset)%3&&!((e[r][1].end.offset-e[r][1].start.offset+e[n][1].end.offset-e[n][1].start.offset)%3))continue;c=e[r][1].end.offset-e[r][1].start.offset>1&&e[n][1].end.offset-e[n][1].start.offset>1?2:1;let d={...e[r][1].end},f={...e[n][1].start};dc(d,-c),dc(f,c),o={type:c>1?`strongSequence`:`emphasisSequence`,start:d,end:{...e[r][1].end}},s={type:c>1?`strongSequence`:`emphasisSequence`,start:{...e[n][1].start},end:f},a={type:c>1?`strongText`:`emphasisText`,start:{...e[r][1].end},end:{...e[n][1].start}},i={type:c>1?`strong`:`emphasis`,start:{...o.start},end:{...s.end}},e[r][1].end={...o.start},e[n][1].start={...s.end},l=[],e[r][1].end.offset-e[r][1].start.offset&&(l=Ns(l,[[`enter`,e[r][1],t],[`exit`,e[r][1],t]])),l=Ns(l,[[`enter`,i,t],[`enter`,o,t],[`exit`,o,t],[`enter`,a,t]]),l=Ns(l,sc(t.parser.constructs.insideSpan.null,e.slice(r+1,n),t)),l=Ns(l,[[`exit`,a,t],[`enter`,s,t],[`exit`,s,t],[`exit`,i,t]]),e[n][1].end.offset-e[n][1].start.offset?(u=2,l=Ns(l,[[`enter`,e[n][1],t],[`exit`,e[n][1],t]])):u=0,Ms(e,r-1,n-r+3,l),n=r+l.length-u-2;break}}for(n=-1;++n<e.length;)e[n][1].type===`attentionSequence`&&(e[n][1].type=`data`);return e}function uc(e,t){let n=this.parser.constructs.attentionMarkers.null,r=this.previous,i=oc(r),a;return o;function o(t){return a=t,e.enter(`attentionSequence`),s(t)}function s(o){if(o===a)return e.consume(o),s;let c=e.exit(`attentionSequence`),l=oc(o),u=!l||l===2&&i||n.includes(o),d=!i||i===2&&l||n.includes(r);return c._open=!!(a===42?u:u&&(i||!d)),c._close=!!(a===42?d:d&&(l||!u)),t(o)}}function dc(e,t){e.column+=t,e.offset+=t,e._bufferIndex+=t}var fc={name:`autolink`,tokenize:pc};function pc(e,t,n){let r=0;return i;function i(t){return e.enter(`autolink`),e.enter(`autolinkMarker`),e.consume(t),e.exit(`autolinkMarker`),e.enter(`autolinkProtocol`),a}function a(t){return Bs(t)?(e.consume(t),o):t===64?n(t):l(t)}function o(e){return e===43||e===45||e===46||Vs(e)?(r=1,s(e)):l(e)}function s(t){return t===58?(e.consume(t),r=0,c):(t===43||t===45||t===46||Vs(t))&&r++<32?(e.consume(t),s):(r=0,l(t))}function c(r){return r===62?(e.exit(`autolinkProtocol`),e.enter(`autolinkMarker`),e.consume(r),e.exit(`autolinkMarker`),e.exit(`autolink`),t):r===null||r===32||r===60||Us(r)?n(r):(e.consume(r),c)}function l(t){return t===64?(e.consume(t),u):Hs(t)?(e.consume(t),l):n(t)}function u(e){return Vs(e)?d(e):n(e)}function d(n){return n===46?(e.consume(n),r=0,u):n===62?(e.exit(`autolinkProtocol`).type=`autolinkEmail`,e.enter(`autolinkMarker`),e.consume(n),e.exit(`autolinkMarker`),e.exit(`autolink`),t):f(n)}function f(t){if((t===45||Vs(t))&&r++<63){let n=t===45?f:d;return e.consume(t),n}return n(t)}}var mc={partial:!0,tokenize:hc};function hc(e,t,n){return r;function r(t){return Js(t)?$s(e,i,`linePrefix`)(t):i(t)}function i(e){return e===null||k(e)?t(e):n(e)}}var gc={continuation:{tokenize:vc},exit:yc,name:`blockQuote`,tokenize:_c};function _c(e,t,n){let r=this;return i;function i(t){if(t===62){let n=r.containerState;return n.open||=(e.enter(`blockQuote`,{_container:!0}),!0),e.enter(`blockQuotePrefix`),e.enter(`blockQuoteMarker`),e.consume(t),e.exit(`blockQuoteMarker`),a}return n(t)}function a(n){return Js(n)?(e.enter(`blockQuotePrefixWhitespace`),e.consume(n),e.exit(`blockQuotePrefixWhitespace`),e.exit(`blockQuotePrefix`),t):(e.exit(`blockQuotePrefix`),t(n))}}function vc(e,t,n){let r=this;return i;function i(t){return Js(t)?$s(e,a,`linePrefix`,r.parser.constructs.disable.null.includes(`codeIndented`)?void 0:4)(t):a(t)}function a(r){return e.attempt(gc,t,n)(r)}}function yc(e){e.exit(`blockQuote`)}var bc={name:`characterEscape`,tokenize:xc};function xc(e,t,n){return r;function r(t){return e.enter(`characterEscape`),e.enter(`escapeMarker`),e.consume(t),e.exit(`escapeMarker`),i}function i(r){return Ks(r)?(e.enter(`characterEscapeValue`),e.consume(r),e.exit(`characterEscapeValue`),e.exit(`characterEscape`),t):n(r)}}var Sc={name:`characterReference`,tokenize:Cc};function Cc(e,t,n){let r=this,i=0,a,o;return s;function s(t){return e.enter(`characterReference`),e.enter(`characterReferenceMarker`),e.consume(t),e.exit(`characterReferenceMarker`),c}function c(t){return t===35?(e.enter(`characterReferenceMarkerNumeric`),e.consume(t),e.exit(`characterReferenceMarkerNumeric`),l):(e.enter(`characterReferenceValue`),a=31,o=Vs,u(t))}function l(t){return t===88||t===120?(e.enter(`characterReferenceMarkerHexadecimal`),e.consume(t),e.exit(`characterReferenceMarkerHexadecimal`),e.enter(`characterReferenceValue`),a=6,o=Gs,u):(e.enter(`characterReferenceValue`),a=7,o=Ws,u(t))}function u(s){if(s===59&&i){let i=e.exit(`characterReferenceValue`);return o===Vs&&!js(r.sliceSerialize(i))?n(s):(e.enter(`characterReferenceMarker`),e.consume(s),e.exit(`characterReferenceMarker`),e.exit(`characterReference`),t)}return o(s)&&i++<a?(e.consume(s),u):n(s)}}var wc={partial:!0,tokenize:Dc},Tc={concrete:!0,name:`codeFenced`,tokenize:Ec};function Ec(e,t,n){let r=this,i={partial:!0,tokenize:x},a=0,o=0,s;return c;function c(e){return l(e)}function l(t){let n=r.events[r.events.length-1];return a=n&&n[1].type===`linePrefix`?n[2].sliceSerialize(n[1],!0).length:0,s=t,e.enter(`codeFenced`),e.enter(`codeFencedFence`),e.enter(`codeFencedFenceSequence`),u(t)}function u(t){return t===s?(o++,e.consume(t),u):o<3?n(t):(e.exit(`codeFencedFenceSequence`),Js(t)?$s(e,d,`whitespace`)(t):d(t))}function d(n){return n===null||k(n)?(e.exit(`codeFencedFence`),r.interrupt?t(n):e.check(wc,h,b)(n)):(e.enter(`codeFencedFenceInfo`),e.enter(`chunkString`,{contentType:`string`}),f(n))}function f(t){return t===null||k(t)?(e.exit(`chunkString`),e.exit(`codeFencedFenceInfo`),d(t)):Js(t)?(e.exit(`chunkString`),e.exit(`codeFencedFenceInfo`),$s(e,p,`whitespace`)(t)):t===96&&t===s?n(t):(e.consume(t),f)}function p(t){return t===null||k(t)?d(t):(e.enter(`codeFencedFenceMeta`),e.enter(`chunkString`,{contentType:`string`}),m(t))}function m(t){return t===null||k(t)?(e.exit(`chunkString`),e.exit(`codeFencedFenceMeta`),d(t)):t===96&&t===s?n(t):(e.consume(t),m)}function h(t){return e.attempt(i,b,g)(t)}function g(t){return e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),_}function _(t){return a>0&&Js(t)?$s(e,v,`linePrefix`,a+1)(t):v(t)}function v(t){return t===null||k(t)?e.check(wc,h,b)(t):(e.enter(`codeFlowValue`),y(t))}function y(t){return t===null||k(t)?(e.exit(`codeFlowValue`),v(t)):(e.consume(t),y)}function b(n){return e.exit(`codeFenced`),t(n)}function x(e,t,n){let i=0;return a;function a(t){return e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),c}function c(t){return e.enter(`codeFencedFence`),Js(t)?$s(e,l,`linePrefix`,r.parser.constructs.disable.null.includes(`codeIndented`)?void 0:4)(t):l(t)}function l(t){return t===s?(e.enter(`codeFencedFenceSequence`),u(t)):n(t)}function u(t){return t===s?(i++,e.consume(t),u):i>=o?(e.exit(`codeFencedFenceSequence`),Js(t)?$s(e,d,`whitespace`)(t):d(t)):n(t)}function d(r){return r===null||k(r)?(e.exit(`codeFencedFence`),t(r)):n(r)}}}function Dc(e,t,n){let r=this;return i;function i(t){return t===null?n(t):(e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),a)}function a(e){return r.parser.lazy[r.now().line]?n(e):t(e)}}var Oc={name:`codeIndented`,tokenize:Ac},kc={partial:!0,tokenize:jc};function Ac(e,t,n){let r=this;return i;function i(t){return e.enter(`codeIndented`),$s(e,a,`linePrefix`,5)(t)}function a(e){let t=r.events[r.events.length-1];return t&&t[1].type===`linePrefix`&&t[2].sliceSerialize(t[1],!0).length>=4?o(e):n(e)}function o(t){return t===null?c(t):k(t)?e.attempt(kc,o,c)(t):(e.enter(`codeFlowValue`),s(t))}function s(t){return t===null||k(t)?(e.exit(`codeFlowValue`),o(t)):(e.consume(t),s)}function c(n){return e.exit(`codeIndented`),t(n)}}function jc(e,t,n){let r=this;return i;function i(t){return r.parser.lazy[r.now().line]?n(t):k(t)?(e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),i):$s(e,a,`linePrefix`,5)(t)}function a(e){let a=r.events[r.events.length-1];return a&&a[1].type===`linePrefix`&&a[2].sliceSerialize(a[1],!0).length>=4?t(e):k(e)?i(e):n(e)}}var Mc={name:`codeText`,previous:Pc,resolve:Nc,tokenize:Fc};function Nc(e){let t=e.length-4,n=3,r,i;if((e[n][1].type===`lineEnding`||e[n][1].type===`space`)&&(e[t][1].type===`lineEnding`||e[t][1].type===`space`)){for(r=n;++r<t;)if(e[r][1].type===`codeTextData`){e[n][1].type=`codeTextPadding`,e[t][1].type=`codeTextPadding`,n+=2,t-=2;break}}for(r=n-1,t++;++r<=t;)i===void 0?r!==t&&e[r][1].type!==`lineEnding`&&(i=r):(r===t||e[r][1].type===`lineEnding`)&&(e[i][1].type=`codeTextData`,r!==i+2&&(e[i][1].end=e[r-1][1].end,e.splice(i+2,r-i-2),t-=r-i-2,r=i+2),i=void 0);return e}function Pc(e){return e!==96||this.events[this.events.length-1][1].type===`characterEscape`}function Fc(e,t,n){let r=0,i,a;return o;function o(t){return e.enter(`codeText`),e.enter(`codeTextSequence`),s(t)}function s(t){return t===96?(e.consume(t),r++,s):(e.exit(`codeTextSequence`),c(t))}function c(t){return t===null?n(t):t===32?(e.enter(`space`),e.consume(t),e.exit(`space`),c):t===96?(a=e.enter(`codeTextSequence`),i=0,u(t)):k(t)?(e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),c):(e.enter(`codeTextData`),l(t))}function l(t){return t===null||t===32||t===96||k(t)?(e.exit(`codeTextData`),c(t)):(e.consume(t),l)}function u(n){return n===96?(e.consume(n),i++,u):i===r?(e.exit(`codeTextSequence`),e.exit(`codeText`),t(n)):(a.type=`codeTextData`,l(n))}}var Ic=class{constructor(e){this.left=e?[...e]:[],this.right=[]}get(e){if(e<0||e>=this.left.length+this.right.length)throw RangeError("Cannot access index `"+e+"` in a splice buffer of size `"+(this.left.length+this.right.length)+"`");return e<this.left.length?this.left[e]:this.right[this.right.length-e+this.left.length-1]}get length(){return this.left.length+this.right.length}shift(){return this.setCursor(0),this.right.pop()}slice(e,t){let n=t??1/0;return n<this.left.length?this.left.slice(e,n):e>this.left.length?this.right.slice(this.right.length-n+this.left.length,this.right.length-e+this.left.length).reverse():this.left.slice(e).concat(this.right.slice(this.right.length-n+this.left.length).reverse())}splice(e,t,n){let r=t||0;this.setCursor(Math.trunc(e));let i=this.right.splice(this.right.length-r,1/0);return n&&Lc(this.left,n),i.reverse()}pop(){return this.setCursor(1/0),this.left.pop()}push(e){this.setCursor(1/0),this.left.push(e)}pushMany(e){this.setCursor(1/0),Lc(this.left,e)}unshift(e){this.setCursor(0),this.right.push(e)}unshiftMany(e){this.setCursor(0),Lc(this.right,e.reverse())}setCursor(e){if(!(e===this.left.length||e>this.left.length&&this.right.length===0||e<0&&this.left.length===0))if(e<this.left.length){let t=this.left.splice(e,1/0);Lc(this.right,t.reverse())}else{let t=this.right.splice(this.left.length+this.right.length-e,1/0);Lc(this.left,t.reverse())}}};function Lc(e,t){let n=0;if(t.length<1e4)e.push(...t);else for(;n<t.length;)e.push(...t.slice(n,n+1e4)),n+=1e4}function Rc(e){let t={},n=-1,r,i,a,o,s,c,l,u=new Ic(e);for(;++n<u.length;){for(;n in t;)n=t[n];if(r=u.get(n),n&&r[1].type===`chunkFlow`&&u.get(n-1)[1].type===`listItemPrefix`&&(c=r[1]._tokenizer.events,a=0,a<c.length&&c[a][1].type===`lineEndingBlank`&&(a+=2),a<c.length&&c[a][1].type===`content`))for(;++a<c.length&&c[a][1].type!==`content`;)c[a][1].type===`chunkText`&&(c[a][1]._isInFirstContentOfListItem=!0,a++);if(r[0]===`enter`)r[1].contentType&&(Object.assign(t,zc(u,n)),n=t[n],l=!0);else if(r[1]._container){for(a=n,i=void 0;a--;)if(o=u.get(a),o[1].type===`lineEnding`||o[1].type===`lineEndingBlank`)o[0]===`enter`&&(i&&(u.get(i)[1].type=`lineEndingBlank`),o[1].type=`lineEnding`,i=a);else if(!(o[1].type===`linePrefix`||o[1].type===`listItemIndent`))break;i&&(r[1].end={...u.get(i)[1].start},s=u.slice(i,n),s.unshift(r),u.splice(i,n-i+1,s))}}return Ms(e,0,1/0,u.slice(0)),!l}function zc(e,t){let n=e.get(t)[1],r=e.get(t)[2],i=t-1,a=[],o=n._tokenizer;o||(o=r.parser[n.contentType](n.start),n._contentTypeTextTrailing&&(o._contentTypeTextTrailing=!0));let s=o.events,c=[],l={},u,d,f=-1,p=n,m=0,h=0,g=[h];for(;p;){for(;e.get(++i)[1]!==p;);a.push(i),p._tokenizer||(u=r.sliceStream(p),p.next||u.push(null),d&&o.defineSkip(p.start),p._isInFirstContentOfListItem&&(o._gfmTasklistFirstContentOfListItem=!0),o.write(u),p._isInFirstContentOfListItem&&(o._gfmTasklistFirstContentOfListItem=void 0)),d=p,p=p.next}for(p=n;++f<s.length;)s[f][0]===`exit`&&s[f-1][0]===`enter`&&s[f][1].type===s[f-1][1].type&&s[f][1].start.line!==s[f][1].end.line&&(h=f+1,g.push(h),p._tokenizer=void 0,p.previous=void 0,p=p.next);for(o.events=[],p?(p._tokenizer=void 0,p.previous=void 0):g.pop(),f=g.length;f--;){let t=s.slice(g[f],g[f+1]),n=a.pop();c.push([n,n+t.length-1]),e.splice(n,2,t)}for(c.reverse(),f=-1;++f<c.length;)l[m+c[f][0]]=m+c[f][1],m+=c[f][1]-c[f][0]-1;return l}var Bc={resolve:Hc,tokenize:Uc},Vc={partial:!0,tokenize:Wc};function Hc(e){return Rc(e),e}function Uc(e,t){let n;return r;function r(t){return e.enter(`content`),n=e.enter(`chunkContent`,{contentType:`content`}),i(t)}function i(t){return t===null?a(t):k(t)?e.check(Vc,o,a)(t):(e.consume(t),i)}function a(n){return e.exit(`chunkContent`),e.exit(`content`),t(n)}function o(t){return e.consume(t),e.exit(`chunkContent`),n.next=e.enter(`chunkContent`,{contentType:`content`,previous:n}),n=n.next,i}}function Wc(e,t,n){let r=this;return i;function i(t){return e.exit(`chunkContent`),e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),$s(e,a,`linePrefix`)}function a(i){if(i===null||k(i))return n(i);let a=r.events[r.events.length-1];return!r.parser.constructs.disable.null.includes(`codeIndented`)&&a&&a[1].type===`linePrefix`&&a[2].sliceSerialize(a[1],!0).length>=4?t(i):e.interrupt(r.parser.constructs.flow,n,t)(i)}}function Gc(e,t,n,r,i,a,o,s,c){let l=c||1/0,u=0;return d;function d(t){return t===60?(e.enter(r),e.enter(i),e.enter(a),e.consume(t),e.exit(a),f):t===null||t===32||t===41||Us(t)?n(t):(e.enter(r),e.enter(o),e.enter(s),e.enter(`chunkString`,{contentType:`string`}),h(t))}function f(n){return n===62?(e.enter(a),e.consume(n),e.exit(a),e.exit(i),e.exit(r),t):(e.enter(s),e.enter(`chunkString`,{contentType:`string`}),p(n))}function p(t){return t===62?(e.exit(`chunkString`),e.exit(s),f(t)):t===null||t===60||k(t)?n(t):(e.consume(t),t===92?m:p)}function m(t){return t===60||t===62||t===92?(e.consume(t),p):p(t)}function h(i){return!u&&(i===null||i===41||qs(i))?(e.exit(`chunkString`),e.exit(s),e.exit(o),e.exit(r),t(i)):u<l&&i===40?(e.consume(i),u++,h):i===41?(e.consume(i),u--,h):i===null||i===32||i===40||Us(i)?n(i):(e.consume(i),i===92?g:h)}function g(t){return t===40||t===41||t===92?(e.consume(t),h):h(t)}}function Kc(e,t,n,r,i,a){let o=this,s=0,c;return l;function l(t){return e.enter(r),e.enter(i),e.consume(t),e.exit(i),e.enter(a),u}function u(l){return s>999||l===null||l===91||l===93&&!c||l===94&&!s&&`_hiddenFootnoteSupport`in o.parser.constructs?n(l):l===93?(e.exit(a),e.enter(i),e.consume(l),e.exit(i),e.exit(r),t):k(l)?(e.enter(`lineEnding`),e.consume(l),e.exit(`lineEnding`),u):(e.enter(`chunkString`,{contentType:`string`}),d(l))}function d(t){return t===null||t===91||t===93||k(t)||s++>999?(e.exit(`chunkString`),u(t)):(e.consume(t),c||=!Js(t),t===92?f:d)}function f(t){return t===91||t===92||t===93?(e.consume(t),s++,d):d(t)}}function qc(e,t,n,r,i,a){let o;return s;function s(t){return t===34||t===39||t===40?(e.enter(r),e.enter(i),e.consume(t),e.exit(i),o=t===40?41:t,c):n(t)}function c(n){return n===o?(e.enter(i),e.consume(n),e.exit(i),e.exit(r),t):(e.enter(a),l(n))}function l(t){return t===o?(e.exit(a),c(o)):t===null?n(t):k(t)?(e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),$s(e,l,`linePrefix`)):(e.enter(`chunkString`,{contentType:`string`}),u(t))}function u(t){return t===o||t===null||k(t)?(e.exit(`chunkString`),l(t)):(e.consume(t),t===92?d:u)}function d(t){return t===o||t===92?(e.consume(t),u):u(t)}}function Jc(e,t){let n;return r;function r(i){return k(i)?(e.enter(`lineEnding`),e.consume(i),e.exit(`lineEnding`),n=!0,r):Js(i)?$s(e,r,n?`linePrefix`:`lineSuffix`)(i):t(i)}}var Yc={name:`definition`,tokenize:Zc},Xc={partial:!0,tokenize:Qc};function Zc(e,t,n){let r=this,i;return a;function a(t){return e.enter(`definition`),o(t)}function o(t){return Kc.call(r,e,s,n,`definitionLabel`,`definitionLabelMarker`,`definitionLabelString`)(t)}function s(t){return i=zs(r.sliceSerialize(r.events[r.events.length-1][1]).slice(1,-1)),t===58?(e.enter(`definitionMarker`),e.consume(t),e.exit(`definitionMarker`),c):n(t)}function c(t){return qs(t)?Jc(e,l)(t):l(t)}function l(t){return Gc(e,u,n,`definitionDestination`,`definitionDestinationLiteral`,`definitionDestinationLiteralMarker`,`definitionDestinationRaw`,`definitionDestinationString`)(t)}function u(t){return e.attempt(Xc,d,d)(t)}function d(t){return Js(t)?$s(e,f,`whitespace`)(t):f(t)}function f(a){return a===null||k(a)?(e.exit(`definition`),r.parser.defined.push(i),t(a)):n(a)}}function Qc(e,t,n){return r;function r(t){return qs(t)?Jc(e,i)(t):n(t)}function i(t){return qc(e,a,n,`definitionTitle`,`definitionTitleMarker`,`definitionTitleString`)(t)}function a(t){return Js(t)?$s(e,o,`whitespace`)(t):o(t)}function o(e){return e===null||k(e)?t(e):n(e)}}var $c={name:`hardBreakEscape`,tokenize:el};function el(e,t,n){return r;function r(t){return e.enter(`hardBreakEscape`),e.consume(t),i}function i(r){return k(r)?(e.exit(`hardBreakEscape`),t(r)):n(r)}}var tl={name:`headingAtx`,resolve:nl,tokenize:rl};function nl(e,t){let n=e.length-2,r=3,i,a;return e[r][1].type===`whitespace`&&(r+=2),n-2>r&&e[n][1].type===`whitespace`&&(n-=2),e[n][1].type===`atxHeadingSequence`&&(r===n-1||n-4>r&&e[n-2][1].type===`whitespace`)&&(n-=r+1===n?2:4),n>r&&(i={type:`atxHeadingText`,start:e[r][1].start,end:e[n][1].end},a={type:`chunkText`,start:e[r][1].start,end:e[n][1].end,contentType:`text`},Ms(e,r,n-r+1,[[`enter`,i,t],[`enter`,a,t],[`exit`,a,t],[`exit`,i,t]])),e}function rl(e,t,n){let r=0;return i;function i(t){return e.enter(`atxHeading`),a(t)}function a(t){return e.enter(`atxHeadingSequence`),o(t)}function o(t){return t===35&&r++<6?(e.consume(t),o):t===null||qs(t)?(e.exit(`atxHeadingSequence`),s(t)):n(t)}function s(n){return n===35?(e.enter(`atxHeadingSequence`),c(n)):n===null||k(n)?(e.exit(`atxHeading`),t(n)):Js(n)?$s(e,s,`whitespace`)(n):(e.enter(`atxHeadingText`),l(n))}function c(t){return t===35?(e.consume(t),c):(e.exit(`atxHeadingSequence`),s(t))}function l(t){return t===null||t===35||qs(t)?(e.exit(`atxHeadingText`),s(t)):(e.consume(t),l)}}var il=`address.article.aside.base.basefont.blockquote.body.caption.center.col.colgroup.dd.details.dialog.dir.div.dl.dt.fieldset.figcaption.figure.footer.form.frame.frameset.h1.h2.h3.h4.h5.h6.head.header.hr.html.iframe.legend.li.link.main.menu.menuitem.nav.noframes.ol.optgroup.option.p.param.search.section.summary.table.tbody.td.tfoot.th.thead.title.tr.track.ul`.split(`.`),al=[`pre`,`script`,`style`,`textarea`],ol={concrete:!0,name:`htmlFlow`,resolveTo:ll,tokenize:ul},sl={partial:!0,tokenize:fl},cl={partial:!0,tokenize:dl};function ll(e){let t=e.length;for(;t--&&!(e[t][0]===`enter`&&e[t][1].type===`htmlFlow`););return t>1&&e[t-2][1].type===`linePrefix`&&(e[t][1].start=e[t-2][1].start,e[t+1][1].start=e[t-2][1].start,e.splice(t-2,2)),e}function ul(e,t,n){let r=this,i,a,o,s,c;return l;function l(e){return u(e)}function u(t){return e.enter(`htmlFlow`),e.enter(`htmlFlowData`),e.consume(t),d}function d(s){return s===33?(e.consume(s),f):s===47?(e.consume(s),a=!0,h):s===63?(e.consume(s),i=3,r.interrupt?t:E):Bs(s)?(e.consume(s),o=String.fromCharCode(s),g):n(s)}function f(a){return a===45?(e.consume(a),i=2,p):a===91?(e.consume(a),i=5,s=0,m):Bs(a)?(e.consume(a),i=4,r.interrupt?t:E):n(a)}function p(i){return i===45?(e.consume(i),r.interrupt?t:E):n(i)}function m(i){return i===`CDATA[`.charCodeAt(s++)?(e.consume(i),s===6?r.interrupt?t:ne:m):n(i)}function h(t){return Bs(t)?(e.consume(t),o=String.fromCharCode(t),g):n(t)}function g(s){if(s===null||s===47||s===62||qs(s)){let c=s===47,l=o.toLowerCase();return!c&&!a&&al.includes(l)?(i=1,r.interrupt?t(s):ne(s)):il.includes(o.toLowerCase())?(i=6,c?(e.consume(s),_):r.interrupt?t(s):ne(s)):(i=7,r.interrupt&&!r.parser.lazy[r.now().line]?n(s):a?v(s):y(s))}return s===45||Vs(s)?(e.consume(s),o+=String.fromCharCode(s),g):n(s)}function _(i){return i===62?(e.consume(i),r.interrupt?t:ne):n(i)}function v(t){return Js(t)?(e.consume(t),v):T(t)}function y(t){return t===47?(e.consume(t),T):t===58||t===95||Bs(t)?(e.consume(t),b):Js(t)?(e.consume(t),y):T(t)}function b(t){return t===45||t===46||t===58||t===95||Vs(t)?(e.consume(t),b):x(t)}function x(t){return t===61?(e.consume(t),S):Js(t)?(e.consume(t),x):y(t)}function S(t){return t===null||t===60||t===61||t===62||t===96?n(t):t===34||t===39?(e.consume(t),c=t,C):Js(t)?(e.consume(t),S):w(t)}function C(t){return t===c?(e.consume(t),c=null,ee):t===null||k(t)?n(t):(e.consume(t),C)}function w(t){return t===null||t===34||t===39||t===47||t===60||t===61||t===62||t===96||qs(t)?x(t):(e.consume(t),w)}function ee(e){return e===47||e===62||Js(e)?y(e):n(e)}function T(t){return t===62?(e.consume(t),te):n(t)}function te(t){return t===null||k(t)?ne(t):Js(t)?(e.consume(t),te):n(t)}function ne(t){return t===45&&i===2?(e.consume(t),oe):t===60&&i===1?(e.consume(t),se):t===62&&i===4?(e.consume(t),ue):t===63&&i===3?(e.consume(t),E):t===93&&i===5?(e.consume(t),le):k(t)&&(i===6||i===7)?(e.exit(`htmlFlowData`),e.check(sl,de,re)(t)):t===null||k(t)?(e.exit(`htmlFlowData`),re(t)):(e.consume(t),ne)}function re(t){return e.check(cl,ie,de)(t)}function ie(t){return e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),ae}function ae(t){return t===null||k(t)?re(t):(e.enter(`htmlFlowData`),ne(t))}function oe(t){return t===45?(e.consume(t),E):ne(t)}function se(t){return t===47?(e.consume(t),o=``,ce):ne(t)}function ce(t){if(t===62){let n=o.toLowerCase();return al.includes(n)?(e.consume(t),ue):ne(t)}return Bs(t)&&o.length<8?(e.consume(t),o+=String.fromCharCode(t),ce):ne(t)}function le(t){return t===93?(e.consume(t),E):ne(t)}function E(t){return t===62?(e.consume(t),ue):t===45&&i===2?(e.consume(t),E):ne(t)}function ue(t){return t===null||k(t)?(e.exit(`htmlFlowData`),de(t)):(e.consume(t),ue)}function de(n){return e.exit(`htmlFlow`),t(n)}}function dl(e,t,n){let r=this;return i;function i(t){return k(t)?(e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),a):n(t)}function a(e){return r.parser.lazy[r.now().line]?n(e):t(e)}}function fl(e,t,n){return r;function r(r){return e.enter(`lineEnding`),e.consume(r),e.exit(`lineEnding`),e.attempt(mc,t,n)}}var pl={name:`htmlText`,tokenize:ml};function ml(e,t,n){let r=this,i,a,o;return s;function s(t){return e.enter(`htmlText`),e.enter(`htmlTextData`),e.consume(t),c}function c(t){return t===33?(e.consume(t),l):t===47?(e.consume(t),x):t===63?(e.consume(t),y):Bs(t)?(e.consume(t),w):n(t)}function l(t){return t===45?(e.consume(t),u):t===91?(e.consume(t),a=0,m):Bs(t)?(e.consume(t),v):n(t)}function u(t){return t===45?(e.consume(t),p):n(t)}function d(t){return t===null?n(t):t===45?(e.consume(t),f):k(t)?(o=d,se(t)):(e.consume(t),d)}function f(t){return t===45?(e.consume(t),p):d(t)}function p(e){return e===62?oe(e):e===45?f(e):d(e)}function m(t){return t===`CDATA[`.charCodeAt(a++)?(e.consume(t),a===6?h:m):n(t)}function h(t){return t===null?n(t):t===93?(e.consume(t),g):k(t)?(o=h,se(t)):(e.consume(t),h)}function g(t){return t===93?(e.consume(t),_):h(t)}function _(t){return t===62?oe(t):t===93?(e.consume(t),_):h(t)}function v(t){return t===null||t===62?oe(t):k(t)?(o=v,se(t)):(e.consume(t),v)}function y(t){return t===null?n(t):t===63?(e.consume(t),b):k(t)?(o=y,se(t)):(e.consume(t),y)}function b(e){return e===62?oe(e):y(e)}function x(t){return Bs(t)?(e.consume(t),S):n(t)}function S(t){return t===45||Vs(t)?(e.consume(t),S):C(t)}function C(t){return k(t)?(o=C,se(t)):Js(t)?(e.consume(t),C):oe(t)}function w(t){return t===45||Vs(t)?(e.consume(t),w):t===47||t===62||qs(t)?ee(t):n(t)}function ee(t){return t===47?(e.consume(t),oe):t===58||t===95||Bs(t)?(e.consume(t),T):k(t)?(o=ee,se(t)):Js(t)?(e.consume(t),ee):oe(t)}function T(t){return t===45||t===46||t===58||t===95||Vs(t)?(e.consume(t),T):te(t)}function te(t){return t===61?(e.consume(t),ne):k(t)?(o=te,se(t)):Js(t)?(e.consume(t),te):ee(t)}function ne(t){return t===null||t===60||t===61||t===62||t===96?n(t):t===34||t===39?(e.consume(t),i=t,re):k(t)?(o=ne,se(t)):Js(t)?(e.consume(t),ne):(e.consume(t),ie)}function re(t){return t===i?(e.consume(t),i=void 0,ae):t===null?n(t):k(t)?(o=re,se(t)):(e.consume(t),re)}function ie(t){return t===null||t===34||t===39||t===60||t===61||t===96?n(t):t===47||t===62||qs(t)?ee(t):(e.consume(t),ie)}function ae(e){return e===47||e===62||qs(e)?ee(e):n(e)}function oe(r){return r===62?(e.consume(r),e.exit(`htmlTextData`),e.exit(`htmlText`),t):n(r)}function se(t){return e.exit(`htmlTextData`),e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),ce}function ce(t){return Js(t)?$s(e,le,`linePrefix`,r.parser.constructs.disable.null.includes(`codeIndented`)?void 0:4)(t):le(t)}function le(t){return e.enter(`htmlTextData`),o(t)}}var hl={name:`labelEnd`,resolveAll:yl,resolveTo:bl,tokenize:xl},gl={tokenize:Sl},_l={tokenize:Cl},vl={tokenize:wl};function yl(e){let t=-1,n=[];for(;++t<e.length;){let r=e[t][1];if(n.push(e[t]),r.type===`labelImage`||r.type===`labelLink`||r.type===`labelEnd`){let e=r.type===`labelImage`?4:2;r.type=`data`,t+=e}}return e.length!==n.length&&Ms(e,0,e.length,n),e}function bl(e,t){let n=e.length,r=0,i,a,o,s;for(;n--;)if(i=e[n][1],a){if(i.type===`link`||i.type===`labelLink`&&i._inactive)break;e[n][0]===`enter`&&i.type===`labelLink`&&(i._inactive=!0)}else if(o){if(e[n][0]===`enter`&&(i.type===`labelImage`||i.type===`labelLink`)&&!i._balanced&&(a=n,i.type!==`labelLink`)){r=2;break}}else i.type===`labelEnd`&&(o=n);let c={type:e[a][1].type===`labelLink`?`link`:`image`,start:{...e[a][1].start},end:{...e[e.length-1][1].end}},l={type:`label`,start:{...e[a][1].start},end:{...e[o][1].end}},u={type:`labelText`,start:{...e[a+r+2][1].end},end:{...e[o-2][1].start}};return s=[[`enter`,c,t],[`enter`,l,t]],s=Ns(s,e.slice(a+1,a+r+3)),s=Ns(s,[[`enter`,u,t]]),s=Ns(s,sc(t.parser.constructs.insideSpan.null,e.slice(a+r+4,o-3),t)),s=Ns(s,[[`exit`,u,t],e[o-2],e[o-1],[`exit`,l,t]]),s=Ns(s,e.slice(o+1)),s=Ns(s,[[`exit`,c,t]]),Ms(e,a,e.length,s),e}function xl(e,t,n){let r=this,i=r.events.length,a,o;for(;i--;)if((r.events[i][1].type===`labelImage`||r.events[i][1].type===`labelLink`)&&!r.events[i][1]._balanced){a=r.events[i][1];break}return s;function s(t){return a?a._inactive?d(t):(o=r.parser.defined.includes(zs(r.sliceSerialize({start:a.end,end:r.now()}))),e.enter(`labelEnd`),e.enter(`labelMarker`),e.consume(t),e.exit(`labelMarker`),e.exit(`labelEnd`),c):n(t)}function c(t){return t===40?e.attempt(gl,u,o?u:d)(t):t===91?e.attempt(_l,u,o?l:d)(t):o?u(t):d(t)}function l(t){return e.attempt(vl,u,d)(t)}function u(e){return t(e)}function d(e){return a._balanced=!0,n(e)}}function Sl(e,t,n){return r;function r(t){return e.enter(`resource`),e.enter(`resourceMarker`),e.consume(t),e.exit(`resourceMarker`),i}function i(t){return qs(t)?Jc(e,a)(t):a(t)}function a(t){return t===41?u(t):Gc(e,o,s,`resourceDestination`,`resourceDestinationLiteral`,`resourceDestinationLiteralMarker`,`resourceDestinationRaw`,`resourceDestinationString`,32)(t)}function o(t){return qs(t)?Jc(e,c)(t):u(t)}function s(e){return n(e)}function c(t){return t===34||t===39||t===40?qc(e,l,n,`resourceTitle`,`resourceTitleMarker`,`resourceTitleString`)(t):u(t)}function l(t){return qs(t)?Jc(e,u)(t):u(t)}function u(r){return r===41?(e.enter(`resourceMarker`),e.consume(r),e.exit(`resourceMarker`),e.exit(`resource`),t):n(r)}}function Cl(e,t,n){let r=this;return i;function i(t){return Kc.call(r,e,a,o,`reference`,`referenceMarker`,`referenceString`)(t)}function a(e){return r.parser.defined.includes(zs(r.sliceSerialize(r.events[r.events.length-1][1]).slice(1,-1)))?t(e):n(e)}function o(e){return n(e)}}function wl(e,t,n){return r;function r(t){return e.enter(`reference`),e.enter(`referenceMarker`),e.consume(t),e.exit(`referenceMarker`),i}function i(r){return r===93?(e.enter(`referenceMarker`),e.consume(r),e.exit(`referenceMarker`),e.exit(`reference`),t):n(r)}}var Tl={name:`labelStartImage`,resolveAll:hl.resolveAll,tokenize:El};function El(e,t,n){let r=this;return i;function i(t){return e.enter(`labelImage`),e.enter(`labelImageMarker`),e.consume(t),e.exit(`labelImageMarker`),a}function a(t){return t===91?(e.enter(`labelMarker`),e.consume(t),e.exit(`labelMarker`),e.exit(`labelImage`),o):n(t)}function o(e){return e===94&&`_hiddenFootnoteSupport`in r.parser.constructs?n(e):t(e)}}var Dl={name:`labelStartLink`,resolveAll:hl.resolveAll,tokenize:Ol};function Ol(e,t,n){let r=this;return i;function i(t){return e.enter(`labelLink`),e.enter(`labelMarker`),e.consume(t),e.exit(`labelMarker`),e.exit(`labelLink`),a}function a(e){return e===94&&`_hiddenFootnoteSupport`in r.parser.constructs?n(e):t(e)}}var kl={name:`lineEnding`,tokenize:Al};function Al(e,t){return n;function n(n){return e.enter(`lineEnding`),e.consume(n),e.exit(`lineEnding`),$s(e,t,`linePrefix`)}}var jl={name:`thematicBreak`,tokenize:Ml};function Ml(e,t,n){let r=0,i;return a;function a(t){return e.enter(`thematicBreak`),o(t)}function o(e){return i=e,s(e)}function s(a){return a===i?(e.enter(`thematicBreakSequence`),c(a)):r>=3&&(a===null||k(a))?(e.exit(`thematicBreak`),t(a)):n(a)}function c(t){return t===i?(e.consume(t),r++,c):(e.exit(`thematicBreakSequence`),Js(t)?$s(e,s,`whitespace`)(t):s(t))}}var Nl={continuation:{tokenize:Ll},exit:zl,name:`list`,tokenize:Il},Pl={partial:!0,tokenize:Bl},Fl={partial:!0,tokenize:Rl};function Il(e,t,n){let r=this,i=r.events[r.events.length-1],a=i&&i[1].type===`linePrefix`?i[2].sliceSerialize(i[1],!0).length:0,o=0;return s;function s(t){let i=r.containerState.type||(t===42||t===43||t===45?`listUnordered`:`listOrdered`);if(i===`listUnordered`?!r.containerState.marker||t===r.containerState.marker:Ws(t)){if(r.containerState.type||(r.containerState.type=i,e.enter(i,{_container:!0})),i===`listUnordered`)return e.enter(`listItemPrefix`),t===42||t===45?e.check(jl,n,l)(t):l(t);if(!r.interrupt||t===49)return e.enter(`listItemPrefix`),e.enter(`listItemValue`),c(t)}return n(t)}function c(t){return Ws(t)&&++o<10?(e.consume(t),c):(!r.interrupt||o<2)&&(r.containerState.marker?t===r.containerState.marker:t===41||t===46)?(e.exit(`listItemValue`),l(t)):n(t)}function l(t){return e.enter(`listItemMarker`),e.consume(t),e.exit(`listItemMarker`),r.containerState.marker=r.containerState.marker||t,e.check(mc,r.interrupt?n:u,e.attempt(Pl,f,d))}function u(e){return r.containerState.initialBlankLine=!0,a++,f(e)}function d(t){return Js(t)?(e.enter(`listItemPrefixWhitespace`),e.consume(t),e.exit(`listItemPrefixWhitespace`),f):n(t)}function f(n){return r.containerState.size=a+r.sliceSerialize(e.exit(`listItemPrefix`),!0).length,t(n)}}function Ll(e,t,n){let r=this;return r.containerState._closeFlow=void 0,e.check(mc,i,a);function i(n){return r.containerState.furtherBlankLines=r.containerState.furtherBlankLines||r.containerState.initialBlankLine,$s(e,t,`listItemIndent`,r.containerState.size+1)(n)}function a(n){return r.containerState.furtherBlankLines||!Js(n)?(r.containerState.furtherBlankLines=void 0,r.containerState.initialBlankLine=void 0,o(n)):(r.containerState.furtherBlankLines=void 0,r.containerState.initialBlankLine=void 0,e.attempt(Fl,t,o)(n))}function o(i){return r.containerState._closeFlow=!0,r.interrupt=void 0,$s(e,e.attempt(Nl,t,n),`linePrefix`,r.parser.constructs.disable.null.includes(`codeIndented`)?void 0:4)(i)}}function Rl(e,t,n){let r=this;return $s(e,i,`listItemIndent`,r.containerState.size+1);function i(e){let i=r.events[r.events.length-1];return i&&i[1].type===`listItemIndent`&&i[2].sliceSerialize(i[1],!0).length===r.containerState.size?t(e):n(e)}}function zl(e){e.exit(this.containerState.type)}function Bl(e,t,n){let r=this;return $s(e,i,`listItemPrefixWhitespace`,r.parser.constructs.disable.null.includes(`codeIndented`)?void 0:5);function i(e){let i=r.events[r.events.length-1];return!Js(e)&&i&&i[1].type===`listItemPrefixWhitespace`?t(e):n(e)}}var Vl={name:`setextUnderline`,resolveTo:Hl,tokenize:Ul};function Hl(e,t){let n=e.length,r,i,a;for(;n--;)if(e[n][0]===`enter`){if(e[n][1].type===`content`){r=n;break}e[n][1].type===`paragraph`&&(i=n)}else e[n][1].type===`content`&&e.splice(n,1),!a&&e[n][1].type===`definition`&&(a=n);let o={type:`setextHeading`,start:{...e[r][1].start},end:{...e[e.length-1][1].end}};return e[i][1].type=`setextHeadingText`,a?(e.splice(i,0,[`enter`,o,t]),e.splice(a+1,0,[`exit`,e[r][1],t]),e[r][1].end={...e[a][1].end}):e[r][1]=o,e.push([`exit`,o,t]),e}function Ul(e,t,n){let r=this,i;return a;function a(t){let a=r.events.length,s;for(;a--;)if(r.events[a][1].type!==`lineEnding`&&r.events[a][1].type!==`linePrefix`&&r.events[a][1].type!==`content`){s=r.events[a][1].type===`paragraph`;break}return!r.parser.lazy[r.now().line]&&(r.interrupt||s)?(e.enter(`setextHeadingLine`),i=t,o(t)):n(t)}function o(t){return e.enter(`setextHeadingLineSequence`),s(t)}function s(t){return t===i?(e.consume(t),s):(e.exit(`setextHeadingLineSequence`),Js(t)?$s(e,c,`lineSuffix`)(t):c(t))}function c(r){return r===null||k(r)?(e.exit(`setextHeadingLine`),t(r)):n(r)}}var Wl={tokenize:Gl};function Gl(e){let t=this,n=e.attempt(mc,r,e.attempt(this.parser.constructs.flowInitial,i,$s(e,e.attempt(this.parser.constructs.flow,i,e.attempt(Bc,i)),`linePrefix`)));return n;function r(r){if(r===null){e.consume(r);return}return e.enter(`lineEndingBlank`),e.consume(r),e.exit(`lineEndingBlank`),t.currentConstruct=void 0,n}function i(r){if(r===null){e.consume(r);return}return e.enter(`lineEnding`),e.consume(r),e.exit(`lineEnding`),t.currentConstruct=void 0,n}}var Kl={resolveAll:Xl()},ql=Yl(`string`),Jl=Yl(`text`);function Yl(e){return{resolveAll:Xl(e===`text`?Zl:void 0),tokenize:t};function t(t){let n=this,r=this.parser.constructs[e],i=t.attempt(r,a,o);return a;function a(e){return c(e)?i(e):o(e)}function o(e){if(e===null){t.consume(e);return}return t.enter(`data`),t.consume(e),s}function s(e){return c(e)?(t.exit(`data`),i(e)):(t.consume(e),s)}function c(e){if(e===null)return!0;let t=r[e],i=-1;if(t)for(;++i<t.length;){let e=t[i];if(!e.previous||e.previous.call(n,n.previous))return!0}return!1}}}function Xl(e){return t;function t(t,n){let r=-1,i;for(;++r<=t.length;)i===void 0?t[r]&&t[r][1].type===`data`&&(i=r,r++):(!t[r]||t[r][1].type!==`data`)&&(r!==i+2&&(t[i][1].end=t[r-1][1].end,t.splice(i+2,r-i-2),r=i+2),i=void 0);return e?e(t,n):t}}function Zl(e,t){let n=0;for(;++n<=e.length;)if((n===e.length||e[n][1].type===`lineEnding`)&&e[n-1][1].type===`data`){let r=e[n-1][1],i=t.sliceStream(r),a=i.length,o=-1,s=0,c;for(;a--;){let e=i[a];if(typeof e==`string`){for(o=e.length;e.charCodeAt(o-1)===32;)s++,o--;if(o)break;o=-1}else if(e===-2)c=!0,s++;else if(e!==-1){a++;break}}if(t._contentTypeTextTrailing&&n===e.length&&(s=0),s){let i={type:n===e.length||c||s<2?`lineSuffix`:`hardBreakTrailing`,start:{_bufferIndex:a?o:r.start._bufferIndex+o,_index:r.start._index+a,line:r.end.line,column:r.end.column-s,offset:r.end.offset-s},end:{...r.end}};r.end={...i.start},r.start.offset===r.end.offset?Object.assign(r,i):(e.splice(n,0,[`enter`,i,t],[`exit`,i,t]),n+=2)}n++}return e}var Ql=s({attentionMarkers:()=>ou,contentInitial:()=>eu,disable:()=>su,document:()=>$l,flow:()=>nu,flowInitial:()=>tu,insideSpan:()=>au,string:()=>ru,text:()=>iu}),$l={42:Nl,43:Nl,45:Nl,48:Nl,49:Nl,50:Nl,51:Nl,52:Nl,53:Nl,54:Nl,55:Nl,56:Nl,57:Nl,62:gc},eu={91:Yc},tu={[-2]:Oc,[-1]:Oc,32:Oc},nu={35:tl,42:jl,45:[Vl,jl],60:ol,61:Vl,95:jl,96:Tc,126:Tc},ru={38:Sc,92:bc},iu={[-5]:kl,[-4]:kl,[-3]:kl,33:Tl,38:Sc,42:cc,60:[fc,pl],91:Dl,92:[$c,bc],93:hl,95:cc,96:Mc},au={null:[cc,Kl]},ou={null:[42,95]},su={null:[]};function cu(e,t,n){let r={_bufferIndex:-1,_index:0,line:n&&n.line||1,column:n&&n.column||1,offset:n&&n.offset||0},i={},a=[],o=[],s=[],c={attempt:C(x),check:C(S),consume:v,enter:y,exit:b,interrupt:C(S,{interrupt:!0})},l={code:null,containerState:{},defineSkip:h,events:[],now:m,parser:e,previous:null,sliceSerialize:f,sliceStream:p,write:d},u=t.tokenize.call(l,c);return t.resolveAll&&a.push(t),l;function d(e){return o=Ns(o,e),g(),o[o.length-1]===null?(w(t,0),l.events=sc(a,l.events,l),l.events):[]}function f(e,t){return uu(p(e),t)}function p(e){return lu(o,e)}function m(){let{_bufferIndex:e,_index:t,line:n,column:i,offset:a}=r;return{_bufferIndex:e,_index:t,line:n,column:i,offset:a}}function h(e){i[e.line]=e.column,T()}function g(){let e;for(;r._index<o.length;){let t=o[r._index];if(typeof t==`string`)for(e=r._index,r._bufferIndex<0&&(r._bufferIndex=0);r._index===e&&r._bufferIndex<t.length;)_(t.charCodeAt(r._bufferIndex));else _(t)}}function _(e){u=u(e)}function v(e){k(e)?(r.line++,r.column=1,r.offset+=e===-3?2:1,T()):e!==-1&&(r.column++,r.offset++),r._bufferIndex<0?r._index++:(r._bufferIndex++,r._bufferIndex===o[r._index].length&&(r._bufferIndex=-1,r._index++)),l.previous=e}function y(e,t){let n=t||{};return n.type=e,n.start=m(),l.events.push([`enter`,n,l]),s.push(n),n}function b(e){let t=s.pop();return t.end=m(),l.events.push([`exit`,t,l]),t}function x(e,t){w(e,t.from)}function S(e,t){t.restore()}function C(e,t){return n;function n(n,r,i){let a,o,s,u;return Array.isArray(n)?f(n):`tokenize`in n?f([n]):d(n);function d(e){return t;function t(t){let n=t!==null&&e[t],r=t!==null&&e.null;return f([...Array.isArray(n)?n:n?[n]:[],...Array.isArray(r)?r:r?[r]:[]])(t)}}function f(e){return a=e,o=0,e.length===0?i:p(e[o])}function p(e){return n;function n(n){return u=ee(),s=e,e.partial||(l.currentConstruct=e),e.name&&l.parser.constructs.disable.null.includes(e.name)?h(n):e.tokenize.call(t?Object.assign(Object.create(l),t):l,c,m,h)(n)}}function m(t){return e(s,u),r}function h(e){return u.restore(),++o<a.length?p(a[o]):i}}}function w(e,t){e.resolveAll&&!a.includes(e)&&a.push(e),e.resolve&&Ms(l.events,t,l.events.length-t,e.resolve(l.events.slice(t),l)),e.resolveTo&&(l.events=e.resolveTo(l.events,l))}function ee(){let e=m(),t=l.previous,n=l.currentConstruct,i=l.events.length,a=Array.from(s);return{from:i,restore:o};function o(){r=e,l.previous=t,l.currentConstruct=n,l.events.length=i,s=a,T()}}function T(){r.line in i&&r.column<2&&(r.column=i[r.line],r.offset+=i[r.line]-1)}}function lu(e,t){let n=t.start._index,r=t.start._bufferIndex,i=t.end._index,a=t.end._bufferIndex,o;if(n===i)o=[e[n].slice(r,a)];else{if(o=e.slice(n,i),r>-1){let e=o[0];typeof e==`string`?o[0]=e.slice(r):o.shift()}a>0&&o.push(e[i].slice(0,a))}return o}function uu(e,t){let n=-1,r=[],i;for(;++n<e.length;){let a=e[n],o;if(typeof a==`string`)o=a;else switch(a){case-5:o=`\r`;break;case-4:o=`
 `;break;case-3:o=`\r
 `;break;case-2:o=t?` `:`	`;break;case-1:if(!t&&i)continue;o=` `;break;default:o=String.fromCharCode(a)}i=a===-2,r.push(o)}return r.join(``)}function du(e){let t={constructs:Fs([Ql,...(e||{}).extensions||[]]),content:n(ec),defined:[],document:n(nc),flow:n(Wl),lazy:{},string:n(ql),text:n(Jl)};return t;function n(e){return n;function n(n){return cu(t,e,n)}}}function fu(e){for(;!Rc(e););return e}var pu=/[\0\t\n\r]/g;function mu(){let e=1,t=``,n=!0,r;return i;function i(i,a,o){let s=[],c,l,u,d,f;for(i=t+(typeof i==`string`?i.toString():new TextDecoder(a||void 0).decode(i)),u=0,t=``,n&&=(i.charCodeAt(0)===65279&&u++,void 0);u<i.length;){if(pu.lastIndex=u,c=pu.exec(i),d=c&&c.index!==void 0?c.index:i.length,f=i.charCodeAt(d),!c){t=i.slice(u);break}if(f===10&&u===d&&r)s.push(-3),r=void 0;else switch(r&&=(s.push(-5),void 0),u<d&&(s.push(i.slice(u,d)),e+=d-u),f){case 0:s.push(65533),e++;break;case 9:for(l=Math.ceil(e/4)*4,s.push(-2);e++<l;)s.push(-1);break;case 10:s.push(-4),e=1;break;default:r=!0,e=1}u=d+1}return o&&(r&&s.push(-5),t&&s.push(t),s.push(null)),s}}var hu=/\\([!-/:-@[-`{-~])|&(#(?:\d{1,7}|x[\da-f]{1,6})|[\da-z]{1,31});/gi;function gu(e){return e.replace(hu,_u)}function _u(e,t,n){if(t)return t;if(n.charCodeAt(0)===35){let e=n.charCodeAt(1),t=e===120||e===88;return Rs(n.slice(t?2:1),t?16:10)}return js(n)||e}var vu={}.hasOwnProperty;function yu(e,t,n){return t&&typeof t==`object`&&(n=t,t=void 0),bu(n)(fu(du(n).document().write(mu()(e,t,!0))))}function bu(e){let t={transforms:[],canContainEols:[`emphasis`,`fragment`,`heading`,`paragraph`,`strong`],enter:{autolink:a(Oe),autolinkProtocol:ee,autolinkEmail:ee,atxHeading:a(we),blockQuote:a(ye),characterEscape:ee,characterReference:ee,codeFenced:a(be),codeFencedFenceInfo:o,codeFencedFenceMeta:o,codeIndented:a(be,o),codeText:a(xe,o),codeTextData:ee,data:ee,codeFlowValue:ee,definition:a(Se),definitionDestinationString:o,definitionLabelString:o,definitionTitleString:o,emphasis:a(Ce),hardBreakEscape:a(Te),hardBreakTrailing:a(Te),htmlFlow:a(Ee,o),htmlFlowData:ee,htmlText:a(Ee,o),htmlTextData:ee,image:a(De),label:o,link:a(Oe),listItem:a(Ae),listItemValue:f,listOrdered:a(ke,d),listUnordered:a(ke),paragraph:a(je),reference:fe,referenceString:o,resourceDestinationString:o,resourceTitleString:o,setextHeading:a(we),strong:a(Me),thematicBreak:a(Pe)},exit:{atxHeading:c(),atxHeadingSequence:x,autolink:c(),autolinkEmail:ve,autolinkProtocol:_e,blockQuote:c(),characterEscapeValue:T,characterReferenceMarkerHexadecimal:me,characterReferenceMarkerNumeric:me,characterReferenceValue:he,characterReference:ge,codeFenced:c(g),codeFencedFence:h,codeFencedFenceInfo:p,codeFencedFenceMeta:m,codeFlowValue:T,codeIndented:c(_),codeText:c(ae),codeTextData:T,data:T,definition:c(),definitionDestinationString:b,definitionLabelString:v,definitionTitleString:y,emphasis:c(),hardBreakEscape:c(ne),hardBreakTrailing:c(ne),htmlFlow:c(re),htmlFlowData:T,htmlText:c(ie),htmlTextData:T,image:c(se),label:le,labelText:ce,lineEnding:te,link:c(oe),listItem:c(),listOrdered:c(),listUnordered:c(),paragraph:c(),referenceString:pe,resourceDestinationString:E,resourceTitleString:ue,resource:de,setextHeading:c(w),setextHeadingLineSequence:C,setextHeadingText:S,strong:c(),thematicBreak:c()}};Su(t,(e||{}).mdastExtensions||[]);let n={};return r;function r(e){let r={type:`root`,children:[]},a={stack:[r],tokenStack:[],config:t,enter:s,exit:l,buffer:o,resume:u,data:n},c=[],d=-1;for(;++d<e.length;)(e[d][1].type===`listOrdered`||e[d][1].type===`listUnordered`)&&(e[d][0]===`enter`?c.push(d):d=i(e,c.pop(),d));for(d=-1;++d<e.length;){let n=t[e[d][0]];vu.call(n,e[d][1].type)&&n[e[d][1].type].call(Object.assign({sliceSerialize:e[d][2].sliceSerialize},a),e[d][1])}if(a.tokenStack.length>0){let e=a.tokenStack[a.tokenStack.length-1];(e[1]||wu).call(a,void 0,e[0])}for(r.position={start:xu(e.length>0?e[0][1].start:{line:1,column:1,offset:0}),end:xu(e.length>0?e[e.length-2][1].end:{line:1,column:1,offset:0})},d=-1;++d<t.transforms.length;)r=t.transforms[d](r)||r;return r}function i(e,t,n){let r=t-1,i=-1,a=!1,o,s,c,l;for(;++r<=n;){let t=e[r];switch(t[1].type){case`listUnordered`:case`listOrdered`:case`blockQuote`:t[0]===`enter`?i++:i--,l=void 0;break;case`lineEndingBlank`:t[0]===`enter`&&(o&&!l&&!i&&!c&&(c=r),l=void 0);break;case`linePrefix`:case`listItemValue`:case`listItemMarker`:case`listItemPrefix`:case`listItemPrefixWhitespace`:break;default:l=void 0}if(!i&&t[0]===`enter`&&t[1].type===`listItemPrefix`||i===-1&&t[0]===`exit`&&(t[1].type===`listUnordered`||t[1].type===`listOrdered`)){if(o){let i=r;for(s=void 0;i--;){let t=e[i];if(t[1].type===`lineEnding`||t[1].type===`lineEndingBlank`){if(t[0]===`exit`)continue;s&&(e[s][1].type=`lineEndingBlank`,a=!0),t[1].type=`lineEnding`,s=i}else if(!(t[1].type===`linePrefix`||t[1].type===`blockQuotePrefix`||t[1].type===`blockQuotePrefixWhitespace`||t[1].type===`blockQuoteMarker`||t[1].type===`listItemIndent`))break}c&&(!s||c<s)&&(o._spread=!0),o.end=Object.assign({},s?e[s][1].start:t[1].end),e.splice(s||r,0,[`exit`,o,t[2]]),r++,n++}if(t[1].type===`listItemPrefix`){let i={type:`listItem`,_spread:!1,start:Object.assign({},t[1].start),end:void 0};o=i,e.splice(r,0,[`enter`,i,t[2]]),r++,n++,c=void 0,l=!0}}}return e[t][1]._spread=a,n}function a(e,t){return n;function n(n){s.call(this,e(n),n),t&&t.call(this,n)}}function o(){this.stack.push({type:`fragment`,children:[]})}function s(e,t,n){this.stack[this.stack.length-1].children.push(e),this.stack.push(e),this.tokenStack.push([t,n||void 0]),e.position={start:xu(t.start),end:void 0}}function c(e){return t;function t(t){e&&e.call(this,t),l.call(this,t)}}function l(e,t){let n=this.stack.pop(),r=this.tokenStack.pop();if(r)r[0].type!==e.type&&(t?t.call(this,e,r[0]):(r[1]||wu).call(this,e,r[0]));else throw Error("Cannot close `"+e.type+"` ("+Wo({start:e.start,end:e.end})+`): it’s not open`);n.position.end=xu(e.end)}function u(){return Es(this.stack.pop())}function d(){this.data.expectingFirstListItemValue=!0}function f(e){if(this.data.expectingFirstListItemValue){let t=this.stack[this.stack.length-2];t.start=Number.parseInt(this.sliceSerialize(e),10),this.data.expectingFirstListItemValue=void 0}}function p(){let e=this.resume(),t=this.stack[this.stack.length-1];t.lang=e}function m(){let e=this.resume(),t=this.stack[this.stack.length-1];t.meta=e}function h(){this.data.flowCodeInside||(this.buffer(),this.data.flowCodeInside=!0)}function g(){let e=this.resume(),t=this.stack[this.stack.length-1];t.value=e.replace(/^(\r?\n|\r)|(\r?\n|\r)$/g,``),this.data.flowCodeInside=void 0}function _(){let e=this.resume(),t=this.stack[this.stack.length-1];t.value=e.replace(/(\r?\n|\r)$/g,``)}function v(e){let t=this.resume(),n=this.stack[this.stack.length-1];n.label=t,n.identifier=zs(this.sliceSerialize(e)).toLowerCase()}function y(){let e=this.resume(),t=this.stack[this.stack.length-1];t.title=e}function b(){let e=this.resume(),t=this.stack[this.stack.length-1];t.url=e}function x(e){let t=this.stack[this.stack.length-1];t.depth||=this.sliceSerialize(e).length}function S(){this.data.setextHeadingSlurpLineEnding=!0}function C(e){let t=this.stack[this.stack.length-1];t.depth=this.sliceSerialize(e).codePointAt(0)===61?1:2}function w(){this.data.setextHeadingSlurpLineEnding=void 0}function ee(e){let t=this.stack[this.stack.length-1].children,n=t[t.length-1];(!n||n.type!==`text`)&&(n=Ne(),n.position={start:xu(e.start),end:void 0},t.push(n)),this.stack.push(n)}function T(e){let t=this.stack.pop();t.value+=this.sliceSerialize(e),t.position.end=xu(e.end)}function te(e){let n=this.stack[this.stack.length-1];if(this.data.atHardBreak){let t=n.children[n.children.length-1];t.position.end=xu(e.end),this.data.atHardBreak=void 0;return}!this.data.setextHeadingSlurpLineEnding&&t.canContainEols.includes(n.type)&&(ee.call(this,e),T.call(this,e))}function ne(){this.data.atHardBreak=!0}function re(){let e=this.resume(),t=this.stack[this.stack.length-1];t.value=e}function ie(){let e=this.resume(),t=this.stack[this.stack.length-1];t.value=e}function ae(){let e=this.resume(),t=this.stack[this.stack.length-1];t.value=e}function oe(){let e=this.stack[this.stack.length-1];if(this.data.inReference){let t=this.data.referenceType||`shortcut`;e.type+=`Reference`,e.referenceType=t,delete e.url,delete e.title}else delete e.identifier,delete e.label;this.data.referenceType=void 0}function se(){let e=this.stack[this.stack.length-1];if(this.data.inReference){let t=this.data.referenceType||`shortcut`;e.type+=`Reference`,e.referenceType=t,delete e.url,delete e.title}else delete e.identifier,delete e.label;this.data.referenceType=void 0}function ce(e){let t=this.sliceSerialize(e),n=this.stack[this.stack.length-2];n.label=gu(t),n.identifier=zs(t).toLowerCase()}function le(){let e=this.stack[this.stack.length-1],t=this.resume(),n=this.stack[this.stack.length-1];this.data.inReference=!0,n.type===`link`?n.children=e.children:n.alt=t}function E(){let e=this.resume(),t=this.stack[this.stack.length-1];t.url=e}function ue(){let e=this.resume(),t=this.stack[this.stack.length-1];t.title=e}function de(){this.data.inReference=void 0}function fe(){this.data.referenceType=`collapsed`}function pe(e){let t=this.resume(),n=this.stack[this.stack.length-1];n.label=t,n.identifier=zs(this.sliceSerialize(e)).toLowerCase(),this.data.referenceType=`full`}function me(e){this.data.characterReferenceType=e.type}function he(e){let t=this.sliceSerialize(e),n=this.data.characterReferenceType,r;n?(r=Rs(t,n===`characterReferenceMarkerNumeric`?10:16),this.data.characterReferenceType=void 0):r=js(t);let i=this.stack[this.stack.length-1];i.value+=r}function ge(e){let t=this.stack.pop();t.position.end=xu(e.end)}function _e(e){T.call(this,e);let t=this.stack[this.stack.length-1];t.url=this.sliceSerialize(e)}function ve(e){T.call(this,e);let t=this.stack[this.stack.length-1];t.url=`mailto:`+this.sliceSerialize(e)}function ye(){return{type:`blockquote`,children:[]}}function be(){return{type:`code`,lang:null,meta:null,value:``}}function xe(){return{type:`inlineCode`,value:``}}function Se(){return{type:`definition`,identifier:``,label:null,title:null,url:``}}function Ce(){return{type:`emphasis`,children:[]}}function we(){return{type:`heading`,depth:0,children:[]}}function Te(){return{type:`break`}}function Ee(){return{type:`html`,value:``}}function De(){return{type:`image`,title:null,url:``,alt:null}}function Oe(){return{type:`link`,title:null,url:``,children:[]}}function ke(e){return{type:`list`,ordered:e.type===`listOrdered`,start:null,spread:e._spread,children:[]}}function Ae(e){return{type:`listItem`,spread:e._spread,checked:null,children:[]}}function je(){return{type:`paragraph`,children:[]}}function Me(){return{type:`strong`,children:[]}}function Ne(){return{type:`text`,value:``}}function Pe(){return{type:`thematicBreak`}}}function xu(e){return{line:e.line,column:e.column,offset:e.offset}}function Su(e,t){let n=-1;for(;++n<t.length;){let r=t[n];Array.isArray(r)?Su(e,r):Cu(e,r)}}function Cu(e,t){let n;for(n in t)if(vu.call(t,n))switch(n){case`canContainEols`:{let r=t[n];r&&e[n].push(...r);break}case`transforms`:{let r=t[n];r&&e[n].push(...r);break}case`enter`:case`exit`:{let r=t[n];r&&Object.assign(e[n],r);break}}}function wu(e,t){throw Error(e?"Cannot close `"+e.type+"` ("+Wo({start:e.start,end:e.end})+"): a different token (`"+t.type+"`, "+Wo({start:t.start,end:t.end})+`) is open`:"Cannot close document, a token (`"+t.type+"`, "+Wo({start:t.start,end:t.end})+`) is still open`)}function Tu(e){let t=this;t.parser=n;function n(n){return yu(n,{...t.data(`settings`),...e,extensions:t.data(`micromarkExtensions`)||[],mdastExtensions:t.data(`fromMarkdownExtensions`)||[]})}}function Eu(e,t){let n={type:`element`,tagName:`blockquote`,properties:{},children:e.wrap(e.all(t),!0)};return e.patch(t,n),e.applyData(t,n)}function Du(e,t){let n={type:`element`,tagName:`br`,properties:{},children:[]};return e.patch(t,n),[e.applyData(t,n),{type:`text`,value:`
@@ -13712,4 +13712,4 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
 `,before:c,encode:[`$`],...a.current()})),t()}return c+=a.move(`
 `),i&&(c+=a.move(i+`
 `)),c+=a.move(o),s(),c}function r(e,n,r){let i=e.value||``,a=1;for(t||a++;RegExp(`(^|[^$])`+`\\$`.repeat(a)+`([^$]|$)`).test(i);)a++;let o=`$`.repeat(a);/[^ \r\n]/.test(i)&&(/^[ \r\n]/.test(i)&&/[ \r\n]$/.test(i)||/^\$|\$$/.test(i))&&(i=` `+i+` `);let s=-1;for(;++s<r.unsafe.length;){let e=r.unsafe[s];if(!e.atBreak)continue;let t=r.compilePattern(e),n;for(;n=t.exec(i);){let e=n.index;i.codePointAt(e)===10&&i.codePointAt(e-1)===13&&e--,i=i.slice(0,e)+` `+i.slice(n.index+1)}}return o+i+o}function i(){return`$`}}var HN={tokenize:WN,concrete:!0,name:`mathFlow`},UN={tokenize:GN,partial:!0};function WN(e,t,n){let r=this,i=r.events[r.events.length-1],a=i&&i[1].type===`linePrefix`?i[2].sliceSerialize(i[1],!0).length:0,o=0;return s;function s(t){return e.enter(`mathFlow`),e.enter(`mathFlowFence`),e.enter(`mathFlowFenceSequence`),c(t)}function c(t){return t===36?(e.consume(t),o++,c):o<2?n(t):(e.exit(`mathFlowFenceSequence`),$s(e,l,`whitespace`)(t))}function l(t){return t===null||k(t)?d(t):(e.enter(`mathFlowFenceMeta`),e.enter(`chunkString`,{contentType:`string`}),u(t))}function u(t){return t===null||k(t)?(e.exit(`chunkString`),e.exit(`mathFlowFenceMeta`),d(t)):t===36?n(t):(e.consume(t),u)}function d(n){return e.exit(`mathFlowFence`),r.interrupt?t(n):e.attempt(UN,f,g)(n)}function f(t){return e.attempt({tokenize:_,partial:!0},g,p)(t)}function p(t){return(a?$s(e,m,`linePrefix`,a+1):m)(t)}function m(t){return t===null?g(t):k(t)?e.attempt(UN,f,g)(t):(e.enter(`mathFlowValue`),h(t))}function h(t){return t===null||k(t)?(e.exit(`mathFlowValue`),m(t)):(e.consume(t),h)}function g(n){return e.exit(`mathFlow`),t(n)}function _(e,t,n){let i=0;return $s(e,a,`linePrefix`,r.parser.constructs.disable.null.includes(`codeIndented`)?void 0:4);function a(t){return e.enter(`mathFlowFence`),e.enter(`mathFlowFenceSequence`),s(t)}function s(t){return t===36?(i++,e.consume(t),s):i<o?n(t):(e.exit(`mathFlowFenceSequence`),$s(e,c,`whitespace`)(t))}function c(r){return r===null||k(r)?(e.exit(`mathFlowFence`),t(r)):n(r)}}}function GN(e,t,n){let r=this;return i;function i(n){return n===null?t(n):(e.enter(`lineEnding`),e.consume(n),e.exit(`lineEnding`),a)}function a(e){return r.parser.lazy[r.now().line]?n(e):t(e)}}function KN(e){let t=(e||{}).singleDollarTextMath;return t??=!0,{tokenize:n,resolve:qN,previous:JN,name:`mathText`};function n(e,n,r){let i=0,a,o;return s;function s(t){return e.enter(`mathText`),e.enter(`mathTextSequence`),c(t)}function c(n){return n===36?(e.consume(n),i++,c):i<2&&!t?r(n):(e.exit(`mathTextSequence`),l(n))}function l(t){return t===null?r(t):t===36?(o=e.enter(`mathTextSequence`),a=0,d(t)):t===32?(e.enter(`space`),e.consume(t),e.exit(`space`),l):k(t)?(e.enter(`lineEnding`),e.consume(t),e.exit(`lineEnding`),l):(e.enter(`mathTextData`),u(t))}function u(t){return t===null||t===32||t===36||k(t)?(e.exit(`mathTextData`),l(t)):(e.consume(t),u)}function d(t){return t===36?(e.consume(t),a++,d):a===i?(e.exit(`mathTextSequence`),e.exit(`mathText`),n(t)):(o.type=`mathTextData`,u(t))}}}function qN(e){let t=e.length-4,n=3,r,i;if((e[n][1].type===`lineEnding`||e[n][1].type===`space`)&&(e[t][1].type===`lineEnding`||e[t][1].type===`space`)){for(r=n;++r<t;)if(e[r][1].type===`mathTextData`){e[t][1].type=`mathTextPadding`,e[n][1].type=`mathTextPadding`,n+=2,t-=2;break}}for(r=n-1,t++;++r<=t;)i===void 0?r!==t&&e[r][1].type!==`lineEnding`&&(i=r):(r===t||e[r][1].type===`lineEnding`)&&(e[i][1].type=`mathTextData`,r!==i+2&&(e[i][1].end=e[r-1][1].end,e.splice(i+2,r-i-2),t-=r-i-2,r=i+2),i=void 0);return e}function JN(e){return e!==36||this.events[this.events.length-1][1].type===`characterEscape`}function YN(e){return{flow:{36:HN},text:{36:KN(e)}}}var XN={};function ZN(e){let t=this,n=e||XN,r=t.data(),i=r.micromarkExtensions||=[],a=r.fromMarkdownExtensions||=[],o=r.toMarkdownExtensions||=[];i.push(YN(n)),a.push(BN()),o.push(VN(n))}var QN=4,$N=/^\s*([-*+]|\d+[.)])\s/;function eP(e){let t=e.split(/\r?\n/),n=!1,r=!1,i=[];for(let e of t){if(e.trimStart().startsWith("```")){n=!n,r=!1,i.push(e);continue}if(n){i.push(e);continue}let t=$N.test(e);r&&!t&&/^\S/.test(e)&&i.push(`<!---->`),t?r=!0:(!e.trim()||/^\S/.test(e))&&(r=!1),i.push(tP(e))}return i.join(`
-`)}function tP(e){if(!e.trim())return``;if(/^\t+([-*+]|\d+[.)])\s/.test(e))return e;let t=e.match(/^(> ?\s*)(\t+)(.*)$/);if(t){let e=`\xA0`.repeat(t[2].length*QN);return t[1]+e+t[3]}let n=e.match(/^(\t+)(.*)$/);return n?`\xA0`.repeat(n[1].length*QN)+n[2]:e}var nP=`/assets/file-20261002134939845-CZLhM795.png`,rP=`/assets/file-20261003013253101--icmq1oK.png`,iP=`/assets/file-20261003165108574-B5e4zamN.png`,aP=`/assets/file-20261003165533023-XDFLMf89.png`,oP=`/assets/file-20261005195440958-BNiAlkcO.png`,sP=`/assets/file-20261007134355940-gDTOJW72.png`,cP=`/assets/file-20261007135630329-DsCiX99i.png`,lP=`/assets/file-20261009134055922-D43pVrfV.png`,uP=`/assets/file-20261012135301717-BjVxJvtk.png`,dP=`/assets/file-20261012135517496-B8BkpZLU.png`,fP=`/assets/file-20261017004034225-BJ0DfjPC.png`,pP=`/assets/file-20261026141441678-DtzLLsoF.png`,mP=`/assets/file-20261028135050077-LZTwEjIP.png`,hP=`/assets/file-20261030140451861-DYnsJ5b4.png`,gP=`/assets/file-20261113174248012-BfTVBLpO.png`,_P=`/assets/file-20261118142916212-Dqa20Pf2.png`,vP=`/assets/file-20261118162345102-DZKY7Aa9.png`,yP=`/assets/file-20261118162433383-BKdJrFgd.png`,bP=`/assets/file-20261118165634316-teVohxuJ.png`,xP=`/assets/file-20261118165729081-DVxPyZf3.png`,SP=`/assets/file-20261118170119696-CqNO5pwc.png`,CP=`/assets/file-20261130134251798-BhBicQWk.png`,wP=`/assets/file-20261130140032235-4zcRTFQI.png`,TP=`/assets/file-20261130140221594-DQKOfew4.png`,EP=`/assets/file-20261202180400818-B2Gnu7EF.png`,DP=`/assets/file-20261202180414280-Db7ilQlF.png`,OP=`/assets/file-20261202181321099-Dy1iTPPM.png`,kP=`/assets/file-20261205211934509-DSiC8Lf4.png`,AP=`/assets/access-methods-B9QF5qpc.png`,jP=`/assets/b_delete1-B5F5hAWP.png`,MP=`/assets/b_delete2-COjGKfYs.png`,NP=`/assets/b_delete3-CB7IEFLu.png`,PP=`/assets/b_delete4-BRoCb4Ph.png`,FP=`/assets/b_delete5-B7sGRmiF.png`,IP=`/assets/b_insert-C0E5msDV.png`,LP=`/assets/b_leaf-BJ42ZMjv.png`,RP=`/assets/b_nodes-kbAEGTYa.png`,zP=`/assets/b_serach-CLsFsqGQ.png`,BP=`/assets/b_split-DnZEbjnu.png`,VP=`/assets/b_tree-BqFxeqYj.png`,HP=`/assets/buffer-manager-0Rr6IgS2.png`,UP=`/assets/dbms-architecture-BtvrPSMz.png`,WP=`/assets/fixed-length-record-CIi5reA_.png`,GP=`/assets/heap-file-1-BZqAUvhT.png`,KP=`/assets/heap-file-2-BVUdkyrb.png`,qP=`/assets/heap-file-3-D2slnoKE.png`,JP=`/assets/index-BE1j7b6M.png`,YP=`/assets/page-format-CqAG0utU.png`,XP=`/assets/query-evaluation-steps-Bs2mD3Tn.png`,ZP=`/assets/query-execution-DzA6uV8A.png`,QP=`/assets/slot-directory-CJKYfGtR.png`,$P=`/assets/sql-to-ra-Dt1YMBwK.png`,eF=`/assets/variable-length-record-NvdR4NUv.png`,tF=`/assets/bottomup-DqURT0kB.png`,nF=`/assets/bushy-jJCv5ExL.png`,rF=`/assets/dp-B3FvOhEb.png`,iF=`/assets/employeehistogram-CLIEey8r.png`,aF=`/assets/hashjoin1-CCueQrNV.png`,oF=`/assets/hashjoin2-D4KrzPf2.png`,sF=`/assets/leftdeep-Dgps-hiU.png`,cF=`/assets/linear-BOByY97S.png`,lF=`/assets/optimizationoverview-CZ31HSjt.png`,uF=`/assets/physicalplan1-BWUTIm8Z.png`,dF=`/assets/physicalplan2-BhnHdl3v.png`,fF=`/assets/physicalplan3-Bq2JOAA6.png`,pF=`/assets/queryoptimizationsummary-vTnxeyjW.png`,mF=`/assets/rightdeep-xmW4QpcL.png`,hF=`/assets/topdown-DS77ukCD.png`,gF=`/assets/2pldeadlocks-DcWEw7gW.png`,_F=`/assets/IsolationLevelDesignSpectrum%20-B-Q2n74X.png`,vF=`/assets/compatibilitymatrix-BG1TiXP1.png`,yF=`/assets/multiversion1-BqZA7M-P.png`,bF=`/assets/phantom-JNgKabiA.png`,xF=`/assets/readtoolate-CPqAPtUg.png`,SF=`/assets/recoverableschedule-LtN1wObE.png`,CF=`/assets/rtwuconflict-D7Dtc0TG.png`,wF=`/assets/Equijoin-B7u8tCvI.png`,TF=`/assets/block%20partitioning-Doww0JD-.png`,EF=`/assets/checkpoint-CTmltf62.png`,DF=`/assets/hash%20partioning-BVCjy6Z_.png`,OF=`/assets/policiesandlogs-DiaP4sfE.png`,kF=`/assets/range%20partitioning-DvOxFUR0.png`,AF=`/assets/shared%20disk%20architecture-OZkIeloh.png`,jF=`/assets/shared%20memory%20architecture-p46N1rcD.png`,MF=`/assets/shared%20nothing%20architecture-DOwziXtX.png`,NF=`/assets/undo-FoZ46yO4.png`,PF=`/assets/CoordinatorStateMachine-DoRjhPr4.png`,FF=`/assets/SubordinateStateMachine-CZyBSIEX.png`,IF=`/assets/asyncrep-CL31hZVf.png`,LF=`/assets/conflicttimestamp-MsAw6sho.png`,RF=`/assets/mapreduce-B-DECPqu.png`,zF=`/assets/parallelmapreduce-B3-DYbcY.png`,BF=`/assets/syncgrouprep-Cvk-XAwK.png`,VF=`/assets/synchronousreplication-CDatgT6i.png`,HF=`/assets/syncmasterrep-CVKTgsXI.png`,UF=`/assets/complexity-BrAmumT5.png`,WF=`/assets/ipaccesslist-UfLSyKJt.png`,GF=`/assets/5-12demo-ugHZpz-0.png`,KF=`/assets/caching-DIjGBuRG.png`,qF=`/assets/ERD_intro-Bu1BfdKa.png`,JF=`/assets/arrows-C8mBwyZM.png`,YF=`/assets/dbdesignprocess-CBEu96q7.png`,XF=`/assets/file-20261021104552477-02lyv-dI.png`,ZF=`/assets/file-20261021104617526-CHbJW8Rk.png`,QF=`/assets/file-20261021104647531-ZZ7ID4bq.png`,$F=`/assets/file-20261021105014177-U-kY5B4S.png`,eI=`/assets/file-20261102111700596-By_ELXtu.png`,tI=`/assets/file-20261116030015306-C0sj75BR.png`,nI=`/assets/fk-DmbSNlgC.png`,rI=`/assets/fk1-BVQ_45Dh.png`,iI=`/assets/n1relationshiptorelation-BsMRYB1p.png`,aI=`/assets/nnrelationshiptorelation-BPUNYyFs.png`,oI=`/assets/relation-BQ9gXyUe.png`,sI=`/assets/relation1-Cb8TgUhc.png`,cI=`/assets/relationship-CiA-nZlw.png`,lI=`/assets/relationship1-DEgrIkn-.png`,uI=`/assets/weakentity-BTbQ74RO.png`,dI=Object.assign({"../../../millynotes vault/CSE 333/img/file-20261002134939845.png":nP,"../../../millynotes vault/CSE 333/img/file-20261003013253101.png":rP,"../../../millynotes vault/CSE 333/img/file-20261003165108574.png":iP,"../../../millynotes vault/CSE 333/img/file-20261003165533023.png":aP,"../../../millynotes vault/CSE 333/img/file-20261005195440958.png":oP,"../../../millynotes vault/CSE 333/img/file-20261007134355940.png":sP,"../../../millynotes vault/CSE 333/img/file-20261007135630329.png":cP,"../../../millynotes vault/CSE 333/img/file-20261009134055922.png":lP,"../../../millynotes vault/CSE 333/img/file-20261012135301717.png":uP,"../../../millynotes vault/CSE 333/img/file-20261012135517496.png":dP,"../../../millynotes vault/CSE 333/img/file-20261017004034225.png":fP,"../../../millynotes vault/CSE 333/img/file-20261026141441678.png":pP,"../../../millynotes vault/CSE 333/img/file-20261028135050077.png":mP,"../../../millynotes vault/CSE 333/img/file-20261030140451861.png":hP,"../../../millynotes vault/CSE 333/img/file-20261113174248012.png":gP,"../../../millynotes vault/CSE 333/img/file-20261118142916212.png":_P,"../../../millynotes vault/CSE 333/img/file-20261118162345102.png":vP,"../../../millynotes vault/CSE 333/img/file-20261118162433383.png":yP,"../../../millynotes vault/CSE 333/img/file-20261118165634316.png":bP,"../../../millynotes vault/CSE 333/img/file-20261118165729081.png":xP,"../../../millynotes vault/CSE 333/img/file-20261118170119696.png":SP,"../../../millynotes vault/CSE 333/img/file-20261130134251798.png":CP,"../../../millynotes vault/CSE 333/img/file-20261130140032235.png":wP,"../../../millynotes vault/CSE 333/img/file-20261130140221594.png":TP,"../../../millynotes vault/CSE 333/img/file-20261202180400818.png":EP,"../../../millynotes vault/CSE 333/img/file-20261202180414280.png":DP,"../../../millynotes vault/CSE 333/img/file-20261202181321099.png":OP,"../../../millynotes vault/CSE 333/img/file-20261205211934509.png":kP,"../../../millynotes vault/CSE 444/week 1-2/img/access-methods.png":AP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete1.png":jP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete2.png":MP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete3.png":NP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete4.png":PP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete5.png":FP,"../../../millynotes vault/CSE 444/week 1-2/img/b+insert.png":IP,"../../../millynotes vault/CSE 444/week 1-2/img/b+leaf.png":LP,"../../../millynotes vault/CSE 444/week 1-2/img/b+nodes.png":RP,"../../../millynotes vault/CSE 444/week 1-2/img/b+serach.png":zP,"../../../millynotes vault/CSE 444/week 1-2/img/b+split.png":BP,"../../../millynotes vault/CSE 444/week 1-2/img/b+tree.png":VP,"../../../millynotes vault/CSE 444/week 1-2/img/buffer-manager.png":HP,"../../../millynotes vault/CSE 444/week 1-2/img/dbms-architecture.png":UP,"../../../millynotes vault/CSE 444/week 1-2/img/fixed-length-record.png":WP,"../../../millynotes vault/CSE 444/week 1-2/img/heap-file-1.png":GP,"../../../millynotes vault/CSE 444/week 1-2/img/heap-file-2.png":KP,"../../../millynotes vault/CSE 444/week 1-2/img/heap-file-3.png":qP,"../../../millynotes vault/CSE 444/week 1-2/img/index.png":JP,"../../../millynotes vault/CSE 444/week 1-2/img/page-format.png":YP,"../../../millynotes vault/CSE 444/week 1-2/img/query-evaluation-steps.png":XP,"../../../millynotes vault/CSE 444/week 1-2/img/query-execution.png":ZP,"../../../millynotes vault/CSE 444/week 1-2/img/slot-directory.png":QP,"../../../millynotes vault/CSE 444/week 1-2/img/sql-to-ra.png":$P,"../../../millynotes vault/CSE 444/week 1-2/img/variable-length-record.png":eF,"../../../millynotes vault/CSE 444/week 3-4/img/bottomup.png":tF,"../../../millynotes vault/CSE 444/week 3-4/img/bushy.png":nF,"../../../millynotes vault/CSE 444/week 3-4/img/dp.png":rF,"../../../millynotes vault/CSE 444/week 3-4/img/employeehistogram.png":iF,"../../../millynotes vault/CSE 444/week 3-4/img/hashjoin1.png":aF,"../../../millynotes vault/CSE 444/week 3-4/img/hashjoin2.png":oF,"../../../millynotes vault/CSE 444/week 3-4/img/leftdeep.png":sF,"../../../millynotes vault/CSE 444/week 3-4/img/linear.png":cF,"../../../millynotes vault/CSE 444/week 3-4/img/optimizationoverview.png":lF,"../../../millynotes vault/CSE 444/week 3-4/img/physicalplan1.png":uF,"../../../millynotes vault/CSE 444/week 3-4/img/physicalplan2.png":dF,"../../../millynotes vault/CSE 444/week 3-4/img/physicalplan3.png":fF,"../../../millynotes vault/CSE 444/week 3-4/img/queryoptimizationsummary.png":pF,"../../../millynotes vault/CSE 444/week 3-4/img/rightdeep.png":mF,"../../../millynotes vault/CSE 444/week 3-4/img/topdown.png":hF,"../../../millynotes vault/CSE 444/week 5-6/img/2pldeadlocks.png":gF,"../../../millynotes vault/CSE 444/week 5-6/img/IsolationLevelDesignSpectrum .png":_F,"../../../millynotes vault/CSE 444/week 5-6/img/compatibilitymatrix.png":vF,"../../../millynotes vault/CSE 444/week 5-6/img/multiversion1.png":yF,"../../../millynotes vault/CSE 444/week 5-6/img/phantom.png":bF,"../../../millynotes vault/CSE 444/week 5-6/img/readtoolate.png":xF,"../../../millynotes vault/CSE 444/week 5-6/img/recoverableschedule.png":SF,"../../../millynotes vault/CSE 444/week 5-6/img/rtwuconflict.png":CF,"../../../millynotes vault/CSE 444/week 7-8/img/Equijoin.png":wF,"../../../millynotes vault/CSE 444/week 7-8/img/block partitioning.png":TF,"../../../millynotes vault/CSE 444/week 7-8/img/checkpoint.png":EF,"../../../millynotes vault/CSE 444/week 7-8/img/hash partioning.png":DF,"../../../millynotes vault/CSE 444/week 7-8/img/policiesandlogs.png":OF,"../../../millynotes vault/CSE 444/week 7-8/img/range partitioning.png":kF,"../../../millynotes vault/CSE 444/week 7-8/img/shared disk architecture.png":AF,"../../../millynotes vault/CSE 444/week 7-8/img/shared memory architecture.png":jF,"../../../millynotes vault/CSE 444/week 7-8/img/shared nothing architecture.png":MF,"../../../millynotes vault/CSE 444/week 7-8/img/undo.png":NF,"../../../millynotes vault/CSE 444/week 9-10/img/CoordinatorStateMachine.png":PF,"../../../millynotes vault/CSE 444/week 9-10/img/SubordinateStateMachine.png":FF,"../../../millynotes vault/CSE 444/week 9-10/img/asyncrep.png":IF,"../../../millynotes vault/CSE 444/week 9-10/img/conflicttimestamp.png":LF,"../../../millynotes vault/CSE 444/week 9-10/img/mapreduce.png":RF,"../../../millynotes vault/CSE 444/week 9-10/img/parallelmapreduce.png":zF,"../../../millynotes vault/CSE 444/week 9-10/img/syncgrouprep.png":BF,"../../../millynotes vault/CSE 444/week 9-10/img/synchronousreplication.png":VF,"../../../millynotes vault/CSE 444/week 9-10/img/syncmasterrep.png":HF,"../../../millynotes vault/DSA/img/complexity.png":UF,"../../../millynotes vault/INFO 441/week 3-4/img/ipaccesslist.png":WF,"../../../millynotes vault/INFO 441/week 7-8/img/5-12demo.png":GF,"../../../millynotes vault/INFO 441/week 7-8/img/caching.png":KF,"../../../millynotes vault/Introduction to Database Systems/img/ERD_intro.png":qF,"../../../millynotes vault/Introduction to Database Systems/img/arrows.png":JF,"../../../millynotes vault/Introduction to Database Systems/img/dbdesignprocess.png":YF,"../../../millynotes vault/Introduction to Database Systems/img/file-20261021104552477.png":XF,"../../../millynotes vault/Introduction to Database Systems/img/file-20261021104617526.png":ZF,"../../../millynotes vault/Introduction to Database Systems/img/file-20261021104647531.png":QF,"../../../millynotes vault/Introduction to Database Systems/img/file-20261021105014177.png":$F,"../../../millynotes vault/Introduction to Database Systems/img/file-20261102111700596.png":eI,"../../../millynotes vault/Introduction to Database Systems/img/file-20261116030015306.png":tI,"../../../millynotes vault/Introduction to Database Systems/img/fk.png":nI,"../../../millynotes vault/Introduction to Database Systems/img/fk1.png":rI,"../../../millynotes vault/Introduction to Database Systems/img/n1relationshiptorelation.png":iI,"../../../millynotes vault/Introduction to Database Systems/img/nnrelationshiptorelation.png":aI,"../../../millynotes vault/Introduction to Database Systems/img/relation.png":oI,"../../../millynotes vault/Introduction to Database Systems/img/relation1.png":sI,"../../../millynotes vault/Introduction to Database Systems/img/relationship.png":cI,"../../../millynotes vault/Introduction to Database Systems/img/relationship1.png":lI,"../../../millynotes vault/Introduction to Database Systems/img/weakentity.png":uI}),fI=new Map;for(let[e,t]of Object.entries(dI)){let n=e.replace(/\\/g,`/`),r=n.lastIndexOf(`millynotes vault/`);if(r===-1)continue;let i=n.slice(r+17);fI.set(i,t)}function pI(e){let t=e.lastIndexOf(`/`);return t===-1?``:e.slice(0,t)}function mI(e){return e.replace(/&/g,`&amp;`).replace(/"/g,`&quot;`).replace(/</g,`&lt;`)}function hI(e,t,n){let r=n.trim();if(/^https?:\/\//i.test(r))return r;let i=pI(t),a=r.replace(/^\.\//,``).replace(/^\/+/,``),o=[];a.includes(`/`)&&o.push(`${e}/${a}`),i?(o.push(`${e}/${i}/img/${a}`),o.push(`${e}/${i}/attachments/${a}`),o.push(`${e}/${i}/${a}`)):(o.push(`${e}/img/${a}`),o.push(`${e}/attachments/${a}`),o.push(`${e}/${a}`));let s=a.split(`/`).pop()??a;i&&s!==a&&(o.push(`${e}/${i}/img/${s}`),o.push(`${e}/${i}/attachments/${s}`));let c=new Set;for(let e of o){if(c.has(e))continue;c.add(e);let t=fI.get(e);if(t)return t}let l=s;if(i){let t=`${e}/${i}/`;for(let[e,n]of fI)if(e.startsWith(t)&&e.endsWith(`/${l}`))return n}let u=`${e}/`,d=[];for(let[t,n]of fI)t.startsWith(u)&&(t===`${e}/${l}`||t.endsWith(`/${l}`))&&d.push(n);return d.length===1?d[0]:null}function gI(e,t,n){let r=e;return r=r.replace(/!\[\[([^\]]+)\]\]/g,(e,r)=>{let i=r.split(`|`),a=i[0].trim();if(!a)return e;let o=hI(t,n,a);if(!o)return e;let s=a.replace(/\.[^./\\]+$/,``).replace(/[/_-]+/g,` `),c=i[1]?.trim();return c&&/^\d+$/.test(c)?`<img src="${o}" alt="${mI(s)}" width="${c}" />`:`![${s}](${o})`}),r=r.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(e,r,i)=>{let a=i.trim();if(/^https?:\/\//i.test(a))return e;let o=hI(t,n,a);return o?`![${r}](${o})`:e}),r}function _I(e){return`margin-top: calc(${e} * var(--note-line))`}function vI(e){return{type:`html`,value:`<div style="${_I(e)}"></div>`}}function yI(e){let t=e.children;if(t)for(let e=0;e<t.length;e++){let n=t[e];if(yI(n),e===0)continue;let r=t[e-1];if(!r.position||!n.position)continue;let i=n.position.start.line-r.position.end.line-1;if(i<=0)continue;if(n.type===`html`){n.value=`<div style="${_I(i)}"></div>\n${n.value??``}`;continue}if(n.type===`code`||n.type===`math`){t.splice(e,0,vI(i)),e++;continue}n.data=n.data??{};let a=n.data.hProperties=n.data.hProperties??{};a.style=_I(i)}}function bI(){return e=>yI(e)}function xI(e){return e.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,``).replace(/\s+/g,`-`)}function SI(e){return e.replace(/\.md$/i,``)}function CI(e,t){let n=SI(wa(t.trim())).toLowerCase();if(!n)return null;let r=[...va.filter(t=>t.vaultFolder===e),...va.filter(t=>t.vaultFolder!==e)];for(let e of r)for(let t of ja(e.vaultFolder)){let r=SI(wa(t.relativePath)).toLowerCase();if(r===n||r.endsWith(`/${n}`))return{categoryId:e.id,relativePath:wa(t.relativePath)}}return null}function wI(e){return e.replace(/([[\]\\])/g,`\\$1`)}function TI(e,t){return e.replace(/(?<!!)\[\[([^\]\n]+)\]\]/g,(e,n)=>{let r=n.indexOf(`|`),i=r===-1?n:n.slice(0,r),a=r===-1?``:n.slice(r+1).trim(),o=i.indexOf(`#`),s=o===-1?i:i.slice(0,o),c=o===-1?``:i.slice(o+1).replace(/^\^/,``).trim(),l=a||(s.trim()?SI(s.trim()):c),u=c?`#${xI(c.split(`#`).pop()??c)}`:``;if(!s.trim())return u?`[${wI(l)}](${u})`:e;let d=CI(t,s);return d?`[${wI(l)}](<${Aa(d.categoryId,d.relativePath)}${u}>)`:wI(l)})}function EI(e,t){return e.split(/(```[\s\S]*?```|`[^`\n]*`)/g).map(e=>e.startsWith("`")?e:TI(e,t)).join(``)}function DI(e){return v.Children.toArray(e).map(e=>typeof e==`string`||typeof e==`number`?String(e):(0,v.isValidElement)(e)?DI(e.props.children):``).join(``)}function OI(e){return function({children:t,...n}){return delete n.node,(0,D.jsx)(e,{...n,id:xI(DI(t)),children:t})}}var kI={a({href:e,children:t}){return e?.startsWith(`/`)?(0,D.jsx)(Pn,{to:e,className:`wikilink`,children:t}):(0,D.jsx)(`a`,{href:e,children:t})},h1:OI(`h1`),h2:OI(`h2`),h3:OI(`h3`),h4:OI(`h4`),h5:OI(`h5`),h6:OI(`h6`)};function AI(e){if(!e)return``;try{return decodeURIComponent(e)}catch{return e}}function jI(){let{categoryId:e,notePath:t}=gt(),n=e?ya(e):void 0,{hash:r}=lt();if((0,v.useEffect)(()=>{if(!r){window.scrollTo(0,0);return}document.getElementById(decodeURIComponent(r.slice(1)))?.scrollIntoView()},[r,t]),!e||!n)return(0,D.jsx)(Bt,{to:`/`,replace:!0});let i=AI(t),a=i.length>0?ka(n.vaultFolder,i):null;if(!a)return(0,D.jsx)(Bt,{to:`/category/${encodeURIComponent(e)}`,replace:!0});let o=Sa(i),s=eP(EI(gI(Ca(a),n.vaultFolder,i),n.vaultFolder));return(0,D.jsxs)(`article`,{className:`note-view`,children:[(0,D.jsxs)(Pn,{to:`/category/${encodeURIComponent(e)}`,className:`note-view__back`,children:[`← `,n.name]}),(0,D.jsx)(`h1`,{className:`note-view__title`,children:o}),(0,D.jsx)(`div`,{className:`note-view__body`,children:(0,D.jsx)(kf,{remarkPlugins:[zN,ZN,WA,bI],rehypePlugins:[[xy,{strict:!1}],IA,[IT,{ignoreMissing:!0}]],components:kI,children:s})})]})}function MI(){if(typeof window<`u`&&window.location.hostname.endsWith(`github.io`)){let e=window.location.pathname.split(`/`).filter(Boolean)[0];if(e)return`/${e}`}}function NI(){let{notePath:e}=gt();return e?(0,D.jsx)(Bt,{to:`/category/sql-notes/note/${encodeURIComponent(e)}`,replace:!0}):(0,D.jsx)(Bt,{to:`/category/sql-notes`,replace:!0})}function PI(){return(0,D.jsx)(jn,{basename:MI(),children:(0,D.jsx)(Wt,{children:(0,D.jsxs)(Ht,{element:(0,D.jsx)(za,{}),children:[(0,D.jsx)(Ht,{path:`/`,element:(0,D.jsx)(Ha,{})}),(0,D.jsx)(Ht,{path:`/category/sql-notes-for-ta`,element:(0,D.jsx)(Bt,{to:`/category/sql-notes`,replace:!0})}),(0,D.jsx)(Ht,{path:`/category/sql-notes-for-ta/note/:notePath`,element:(0,D.jsx)(NI,{})}),(0,D.jsx)(Ht,{path:`/category/:categoryId/note/:notePath`,element:(0,D.jsx)(jI,{})}),(0,D.jsx)(Ht,{path:`/category/:categoryId`,element:(0,D.jsx)(Ua,{})}),(0,D.jsx)(Ht,{path:`*`,element:(0,D.jsx)(Bt,{to:`/`,replace:!0})})]})})})}(0,_.createRoot)(document.getElementById(`root`)).render((0,D.jsx)(v.StrictMode,{children:(0,D.jsx)(PI,{})}));
+`)}function tP(e){if(!e.trim())return``;if(/^\t+([-*+]|\d+[.)])\s/.test(e))return e;let t=e.match(/^(> ?\s*)(\t+)(.*)$/);if(t){let e=`\xA0`.repeat(t[2].length*QN);return t[1]+e+t[3]}let n=e.match(/^(\t+)(.*)$/);return n?`\xA0`.repeat(n[1].length*QN)+n[2]:e}var nP=`/assets/file-20261002134939845-CZLhM795.png`,rP=`/assets/file-20261003013253101--icmq1oK.png`,iP=`/assets/file-20261003165108574-B5e4zamN.png`,aP=`/assets/file-20261003165533023-XDFLMf89.png`,oP=`/assets/file-20261005195440958-BNiAlkcO.png`,sP=`/assets/file-20261007134355940-gDTOJW72.png`,cP=`/assets/file-20261007135630329-DsCiX99i.png`,lP=`/assets/file-20261009134055922-D43pVrfV.png`,uP=`/assets/file-20261012135301717-BjVxJvtk.png`,dP=`/assets/file-20261012135517496-B8BkpZLU.png`,fP=`/assets/file-20261017004034225-BJ0DfjPC.png`,pP=`/assets/file-20261026141441678-DtzLLsoF.png`,mP=`/assets/file-20261028135050077-LZTwEjIP.png`,hP=`/assets/file-20261030140451861-DYnsJ5b4.png`,gP=`/assets/file-20261113174248012-BfTVBLpO.png`,_P=`/assets/file-20261118142916212-Dqa20Pf2.png`,vP=`/assets/file-20261118162345102-DZKY7Aa9.png`,yP=`/assets/file-20261118162433383-BKdJrFgd.png`,bP=`/assets/file-20261118165634316-teVohxuJ.png`,xP=`/assets/file-20261118165729081-DVxPyZf3.png`,SP=`/assets/file-20261118170119696-CqNO5pwc.png`,CP=`/assets/file-20261130134251798-BhBicQWk.png`,wP=`/assets/file-20261130140032235-4zcRTFQI.png`,TP=`/assets/file-20261130140221594-DQKOfew4.png`,EP=`/assets/file-20261202180400818-B2Gnu7EF.png`,DP=`/assets/file-20261202180414280-Db7ilQlF.png`,OP=`/assets/file-20261202181321099-Dy1iTPPM.png`,kP=`/assets/file-20261205211934509-DSiC8Lf4.png`,AP=`/assets/access-methods-B9QF5qpc.png`,jP=`/assets/b_delete1-B5F5hAWP.png`,MP=`/assets/b_delete2-COjGKfYs.png`,NP=`/assets/b_delete3-CB7IEFLu.png`,PP=`/assets/b_delete4-BRoCb4Ph.png`,FP=`/assets/b_delete5-B7sGRmiF.png`,IP=`/assets/b_insert-C0E5msDV.png`,LP=`/assets/b_leaf-BJ42ZMjv.png`,RP=`/assets/b_nodes-kbAEGTYa.png`,zP=`/assets/b_serach-CLsFsqGQ.png`,BP=`/assets/b_split-DnZEbjnu.png`,VP=`/assets/b_tree-BqFxeqYj.png`,HP=`/assets/buffer-manager-0Rr6IgS2.png`,UP=`/assets/dbms-architecture-BtvrPSMz.png`,WP=`/assets/fixed-length-record-CIi5reA_.png`,GP=`/assets/heap-file-1-BZqAUvhT.png`,KP=`/assets/heap-file-2-BVUdkyrb.png`,qP=`/assets/heap-file-3-D2slnoKE.png`,JP=`/assets/index-BE1j7b6M.png`,YP=`/assets/page-format-CqAG0utU.png`,XP=`/assets/query-evaluation-steps-Bs2mD3Tn.png`,ZP=`/assets/query-execution-DzA6uV8A.png`,QP=`/assets/slot-directory-CJKYfGtR.png`,$P=`/assets/sql-to-ra-Dt1YMBwK.png`,eF=`/assets/variable-length-record-NvdR4NUv.png`,tF=`/assets/bottomup-DqURT0kB.png`,nF=`/assets/bushy-jJCv5ExL.png`,rF=`/assets/dp-B3FvOhEb.png`,iF=`/assets/employeehistogram-CLIEey8r.png`,aF=`/assets/hashjoin1-CCueQrNV.png`,oF=`/assets/hashjoin2-D4KrzPf2.png`,sF=`/assets/leftdeep-Dgps-hiU.png`,cF=`/assets/linear-BOByY97S.png`,lF=`/assets/optimizationoverview-CZ31HSjt.png`,uF=`/assets/physicalplan1-BWUTIm8Z.png`,dF=`/assets/physicalplan2-BhnHdl3v.png`,fF=`/assets/physicalplan3-Bq2JOAA6.png`,pF=`/assets/queryoptimizationsummary-vTnxeyjW.png`,mF=`/assets/rightdeep-xmW4QpcL.png`,hF=`/assets/topdown-DS77ukCD.png`,gF=`/assets/2pldeadlocks-DcWEw7gW.png`,_F=`/assets/IsolationLevelDesignSpectrum%20-B-Q2n74X.png`,vF=`/assets/compatibilitymatrix-BG1TiXP1.png`,yF=`/assets/multiversion1-BqZA7M-P.png`,bF=`/assets/phantom-JNgKabiA.png`,xF=`/assets/readtoolate-CPqAPtUg.png`,SF=`/assets/recoverableschedule-LtN1wObE.png`,CF=`/assets/rtwuconflict-D7Dtc0TG.png`,wF=`/assets/Equijoin-B7u8tCvI.png`,TF=`/assets/block%20partitioning-Doww0JD-.png`,EF=`/assets/checkpoint-CTmltf62.png`,DF=`/assets/hash%20partioning-BVCjy6Z_.png`,OF=`/assets/policiesandlogs-DiaP4sfE.png`,kF=`/assets/range%20partitioning-DvOxFUR0.png`,AF=`/assets/shared%20disk%20architecture-OZkIeloh.png`,jF=`/assets/shared%20memory%20architecture-p46N1rcD.png`,MF=`/assets/shared%20nothing%20architecture-DOwziXtX.png`,NF=`/assets/undo-FoZ46yO4.png`,PF=`/assets/CoordinatorStateMachine-DoRjhPr4.png`,FF=`/assets/SubordinateStateMachine-CZyBSIEX.png`,IF=`/assets/asyncrep-CL31hZVf.png`,LF=`/assets/conflicttimestamp-MsAw6sho.png`,RF=`/assets/mapreduce-B-DECPqu.png`,zF=`/assets/parallelmapreduce-B3-DYbcY.png`,BF=`/assets/syncgrouprep-Cvk-XAwK.png`,VF=`/assets/synchronousreplication-CDatgT6i.png`,HF=`/assets/syncmasterrep-CVKTgsXI.png`,UF=`/assets/complexity-BrAmumT5.png`,WF=`/assets/ERD_intro-Bu1BfdKa.png`,GF=`/assets/arrows-C8mBwyZM.png`,KF=`/assets/dbdesignprocess-CBEu96q7.png`,qF=`/assets/file-20261021104552477-02lyv-dI.png`,JF=`/assets/file-20261021104617526-CHbJW8Rk.png`,YF=`/assets/file-20261021104647531-ZZ7ID4bq.png`,XF=`/assets/file-20261021105014177-U-kY5B4S.png`,ZF=`/assets/file-20261102111700596-By_ELXtu.png`,QF=`/assets/file-20261116030015306-C0sj75BR.png`,$F=`/assets/fk-DmbSNlgC.png`,eI=`/assets/fk1-BVQ_45Dh.png`,tI=`/assets/n1relationshiptorelation-BsMRYB1p.png`,nI=`/assets/nnrelationshiptorelation-BPUNYyFs.png`,rI=`/assets/relation-BQ9gXyUe.png`,iI=`/assets/relation1-Cb8TgUhc.png`,aI=`/assets/relationship-CiA-nZlw.png`,oI=`/assets/relationship1-DEgrIkn-.png`,sI=`/assets/weakentity-BTbQ74RO.png`,cI=`/assets/ipaccesslist-UfLSyKJt.png`,lI=`/assets/5-12demo-ugHZpz-0.png`,uI=`/assets/caching-DIjGBuRG.png`,dI=Object.assign({"../../../millynotes vault/CSE 333/img/file-20261002134939845.png":nP,"../../../millynotes vault/CSE 333/img/file-20261003013253101.png":rP,"../../../millynotes vault/CSE 333/img/file-20261003165108574.png":iP,"../../../millynotes vault/CSE 333/img/file-20261003165533023.png":aP,"../../../millynotes vault/CSE 333/img/file-20261005195440958.png":oP,"../../../millynotes vault/CSE 333/img/file-20261007134355940.png":sP,"../../../millynotes vault/CSE 333/img/file-20261007135630329.png":cP,"../../../millynotes vault/CSE 333/img/file-20261009134055922.png":lP,"../../../millynotes vault/CSE 333/img/file-20261012135301717.png":uP,"../../../millynotes vault/CSE 333/img/file-20261012135517496.png":dP,"../../../millynotes vault/CSE 333/img/file-20261017004034225.png":fP,"../../../millynotes vault/CSE 333/img/file-20261026141441678.png":pP,"../../../millynotes vault/CSE 333/img/file-20261028135050077.png":mP,"../../../millynotes vault/CSE 333/img/file-20261030140451861.png":hP,"../../../millynotes vault/CSE 333/img/file-20261113174248012.png":gP,"../../../millynotes vault/CSE 333/img/file-20261118142916212.png":_P,"../../../millynotes vault/CSE 333/img/file-20261118162345102.png":vP,"../../../millynotes vault/CSE 333/img/file-20261118162433383.png":yP,"../../../millynotes vault/CSE 333/img/file-20261118165634316.png":bP,"../../../millynotes vault/CSE 333/img/file-20261118165729081.png":xP,"../../../millynotes vault/CSE 333/img/file-20261118170119696.png":SP,"../../../millynotes vault/CSE 333/img/file-20261130134251798.png":CP,"../../../millynotes vault/CSE 333/img/file-20261130140032235.png":wP,"../../../millynotes vault/CSE 333/img/file-20261130140221594.png":TP,"../../../millynotes vault/CSE 333/img/file-20261202180400818.png":EP,"../../../millynotes vault/CSE 333/img/file-20261202180414280.png":DP,"../../../millynotes vault/CSE 333/img/file-20261202181321099.png":OP,"../../../millynotes vault/CSE 333/img/file-20261205211934509.png":kP,"../../../millynotes vault/CSE 444/week 1-2/img/access-methods.png":AP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete1.png":jP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete2.png":MP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete3.png":NP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete4.png":PP,"../../../millynotes vault/CSE 444/week 1-2/img/b+delete5.png":FP,"../../../millynotes vault/CSE 444/week 1-2/img/b+insert.png":IP,"../../../millynotes vault/CSE 444/week 1-2/img/b+leaf.png":LP,"../../../millynotes vault/CSE 444/week 1-2/img/b+nodes.png":RP,"../../../millynotes vault/CSE 444/week 1-2/img/b+serach.png":zP,"../../../millynotes vault/CSE 444/week 1-2/img/b+split.png":BP,"../../../millynotes vault/CSE 444/week 1-2/img/b+tree.png":VP,"../../../millynotes vault/CSE 444/week 1-2/img/buffer-manager.png":HP,"../../../millynotes vault/CSE 444/week 1-2/img/dbms-architecture.png":UP,"../../../millynotes vault/CSE 444/week 1-2/img/fixed-length-record.png":WP,"../../../millynotes vault/CSE 444/week 1-2/img/heap-file-1.png":GP,"../../../millynotes vault/CSE 444/week 1-2/img/heap-file-2.png":KP,"../../../millynotes vault/CSE 444/week 1-2/img/heap-file-3.png":qP,"../../../millynotes vault/CSE 444/week 1-2/img/index.png":JP,"../../../millynotes vault/CSE 444/week 1-2/img/page-format.png":YP,"../../../millynotes vault/CSE 444/week 1-2/img/query-evaluation-steps.png":XP,"../../../millynotes vault/CSE 444/week 1-2/img/query-execution.png":ZP,"../../../millynotes vault/CSE 444/week 1-2/img/slot-directory.png":QP,"../../../millynotes vault/CSE 444/week 1-2/img/sql-to-ra.png":$P,"../../../millynotes vault/CSE 444/week 1-2/img/variable-length-record.png":eF,"../../../millynotes vault/CSE 444/week 3-4/img/bottomup.png":tF,"../../../millynotes vault/CSE 444/week 3-4/img/bushy.png":nF,"../../../millynotes vault/CSE 444/week 3-4/img/dp.png":rF,"../../../millynotes vault/CSE 444/week 3-4/img/employeehistogram.png":iF,"../../../millynotes vault/CSE 444/week 3-4/img/hashjoin1.png":aF,"../../../millynotes vault/CSE 444/week 3-4/img/hashjoin2.png":oF,"../../../millynotes vault/CSE 444/week 3-4/img/leftdeep.png":sF,"../../../millynotes vault/CSE 444/week 3-4/img/linear.png":cF,"../../../millynotes vault/CSE 444/week 3-4/img/optimizationoverview.png":lF,"../../../millynotes vault/CSE 444/week 3-4/img/physicalplan1.png":uF,"../../../millynotes vault/CSE 444/week 3-4/img/physicalplan2.png":dF,"../../../millynotes vault/CSE 444/week 3-4/img/physicalplan3.png":fF,"../../../millynotes vault/CSE 444/week 3-4/img/queryoptimizationsummary.png":pF,"../../../millynotes vault/CSE 444/week 3-4/img/rightdeep.png":mF,"../../../millynotes vault/CSE 444/week 3-4/img/topdown.png":hF,"../../../millynotes vault/CSE 444/week 5-6/img/2pldeadlocks.png":gF,"../../../millynotes vault/CSE 444/week 5-6/img/IsolationLevelDesignSpectrum .png":_F,"../../../millynotes vault/CSE 444/week 5-6/img/compatibilitymatrix.png":vF,"../../../millynotes vault/CSE 444/week 5-6/img/multiversion1.png":yF,"../../../millynotes vault/CSE 444/week 5-6/img/phantom.png":bF,"../../../millynotes vault/CSE 444/week 5-6/img/readtoolate.png":xF,"../../../millynotes vault/CSE 444/week 5-6/img/recoverableschedule.png":SF,"../../../millynotes vault/CSE 444/week 5-6/img/rtwuconflict.png":CF,"../../../millynotes vault/CSE 444/week 7-8/img/Equijoin.png":wF,"../../../millynotes vault/CSE 444/week 7-8/img/block partitioning.png":TF,"../../../millynotes vault/CSE 444/week 7-8/img/checkpoint.png":EF,"../../../millynotes vault/CSE 444/week 7-8/img/hash partioning.png":DF,"../../../millynotes vault/CSE 444/week 7-8/img/policiesandlogs.png":OF,"../../../millynotes vault/CSE 444/week 7-8/img/range partitioning.png":kF,"../../../millynotes vault/CSE 444/week 7-8/img/shared disk architecture.png":AF,"../../../millynotes vault/CSE 444/week 7-8/img/shared memory architecture.png":jF,"../../../millynotes vault/CSE 444/week 7-8/img/shared nothing architecture.png":MF,"../../../millynotes vault/CSE 444/week 7-8/img/undo.png":NF,"../../../millynotes vault/CSE 444/week 9-10/img/CoordinatorStateMachine.png":PF,"../../../millynotes vault/CSE 444/week 9-10/img/SubordinateStateMachine.png":FF,"../../../millynotes vault/CSE 444/week 9-10/img/asyncrep.png":IF,"../../../millynotes vault/CSE 444/week 9-10/img/conflicttimestamp.png":LF,"../../../millynotes vault/CSE 444/week 9-10/img/mapreduce.png":RF,"../../../millynotes vault/CSE 444/week 9-10/img/parallelmapreduce.png":zF,"../../../millynotes vault/CSE 444/week 9-10/img/syncgrouprep.png":BF,"../../../millynotes vault/CSE 444/week 9-10/img/synchronousreplication.png":VF,"../../../millynotes vault/CSE 444/week 9-10/img/syncmasterrep.png":HF,"../../../millynotes vault/DSA/img/complexity.png":UF,"../../../millynotes vault/Database intro/img/ERD_intro.png":WF,"../../../millynotes vault/Database intro/img/arrows.png":GF,"../../../millynotes vault/Database intro/img/dbdesignprocess.png":KF,"../../../millynotes vault/Database intro/img/file-20261021104552477.png":qF,"../../../millynotes vault/Database intro/img/file-20261021104617526.png":JF,"../../../millynotes vault/Database intro/img/file-20261021104647531.png":YF,"../../../millynotes vault/Database intro/img/file-20261021105014177.png":XF,"../../../millynotes vault/Database intro/img/file-20261102111700596.png":ZF,"../../../millynotes vault/Database intro/img/file-20261116030015306.png":QF,"../../../millynotes vault/Database intro/img/fk.png":$F,"../../../millynotes vault/Database intro/img/fk1.png":eI,"../../../millynotes vault/Database intro/img/n1relationshiptorelation.png":tI,"../../../millynotes vault/Database intro/img/nnrelationshiptorelation.png":nI,"../../../millynotes vault/Database intro/img/relation.png":rI,"../../../millynotes vault/Database intro/img/relation1.png":iI,"../../../millynotes vault/Database intro/img/relationship.png":aI,"../../../millynotes vault/Database intro/img/relationship1.png":oI,"../../../millynotes vault/Database intro/img/weakentity.png":sI,"../../../millynotes vault/INFO 441/week 3-4/img/ipaccesslist.png":cI,"../../../millynotes vault/INFO 441/week 7-8/img/5-12demo.png":lI,"../../../millynotes vault/INFO 441/week 7-8/img/caching.png":uI}),fI=new Map;for(let[e,t]of Object.entries(dI)){let n=e.replace(/\\/g,`/`),r=n.lastIndexOf(`millynotes vault/`);if(r===-1)continue;let i=n.slice(r+17);fI.set(i,t)}function pI(e){let t=e.lastIndexOf(`/`);return t===-1?``:e.slice(0,t)}function mI(e){return e.replace(/&/g,`&amp;`).replace(/"/g,`&quot;`).replace(/</g,`&lt;`)}function hI(e,t,n){let r=n.trim();if(/^https?:\/\//i.test(r))return r;let i=pI(t),a=r.replace(/^\.\//,``).replace(/^\/+/,``),o=[];a.includes(`/`)&&o.push(`${e}/${a}`),i?(o.push(`${e}/${i}/img/${a}`),o.push(`${e}/${i}/attachments/${a}`),o.push(`${e}/${i}/${a}`)):(o.push(`${e}/img/${a}`),o.push(`${e}/attachments/${a}`),o.push(`${e}/${a}`));let s=a.split(`/`).pop()??a;i&&s!==a&&(o.push(`${e}/${i}/img/${s}`),o.push(`${e}/${i}/attachments/${s}`));let c=new Set;for(let e of o){if(c.has(e))continue;c.add(e);let t=fI.get(e);if(t)return t}let l=s;if(i){let t=`${e}/${i}/`;for(let[e,n]of fI)if(e.startsWith(t)&&e.endsWith(`/${l}`))return n}let u=`${e}/`,d=[];for(let[t,n]of fI)t.startsWith(u)&&(t===`${e}/${l}`||t.endsWith(`/${l}`))&&d.push(n);return d.length===1?d[0]:null}function gI(e,t,n){let r=e;return r=r.replace(/!\[\[([^\]]+)\]\]/g,(e,r)=>{let i=r.split(`|`),a=i[0].trim();if(!a)return e;let o=hI(t,n,a);if(!o)return e;let s=a.replace(/\.[^./\\]+$/,``).replace(/[/_-]+/g,` `),c=i[1]?.trim();return c&&/^\d+$/.test(c)?`<img src="${o}" alt="${mI(s)}" width="${c}" />`:`![${s}](${o})`}),r=r.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(e,r,i)=>{let a=i.trim();if(/^https?:\/\//i.test(a))return e;let o=hI(t,n,a);return o?`![${r}](${o})`:e}),r}function _I(e){return`margin-top: calc(${e} * var(--note-line))`}function vI(e){return{type:`html`,value:`<div style="${_I(e)}"></div>`}}function yI(e){let t=e.children;if(t)for(let e=0;e<t.length;e++){let n=t[e];if(yI(n),e===0)continue;let r=t[e-1];if(!r.position||!n.position)continue;let i=n.position.start.line-r.position.end.line-1;if(i<=0)continue;if(n.type===`html`){n.value=`<div style="${_I(i)}"></div>\n${n.value??``}`;continue}if(n.type===`code`||n.type===`math`){t.splice(e,0,vI(i)),e++;continue}n.data=n.data??{};let a=n.data.hProperties=n.data.hProperties??{};a.style=_I(i)}}function bI(){return e=>yI(e)}function xI(e){return e.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,``).replace(/\s+/g,`-`)}function SI(e){return e.replace(/\.md$/i,``)}function CI(e,t){let n=SI(wa(t.trim())).toLowerCase();if(!n)return null;let r=[...va.filter(t=>t.vaultFolder===e),...va.filter(t=>t.vaultFolder!==e)];for(let e of r)for(let t of ja(e.vaultFolder)){let r=SI(wa(t.relativePath)).toLowerCase();if(r===n||r.endsWith(`/${n}`))return{categoryId:e.id,relativePath:wa(t.relativePath)}}return null}function wI(e){return e.replace(/([[\]\\])/g,`\\$1`)}function TI(e,t){return e.replace(/(?<!!)\[\[([^\]\n]+)\]\]/g,(e,n)=>{let r=n.indexOf(`|`),i=r===-1?n:n.slice(0,r),a=r===-1?``:n.slice(r+1).trim(),o=i.indexOf(`#`),s=o===-1?i:i.slice(0,o),c=o===-1?``:i.slice(o+1).replace(/^\^/,``).trim(),l=a||(s.trim()?SI(s.trim()):c),u=c?`#${xI(c.split(`#`).pop()??c)}`:``;if(!s.trim())return u?`[${wI(l)}](${u})`:e;let d=CI(t,s);return d?`[${wI(l)}](<${Aa(d.categoryId,d.relativePath)}${u}>)`:wI(l)})}function EI(e,t){return e.split(/(```[\s\S]*?```|`[^`\n]*`)/g).map(e=>e.startsWith("`")?e:TI(e,t)).join(``)}function DI(e){return v.Children.toArray(e).map(e=>typeof e==`string`||typeof e==`number`?String(e):(0,v.isValidElement)(e)?DI(e.props.children):``).join(``)}function OI(e){return function({children:t,...n}){return delete n.node,(0,D.jsx)(e,{...n,id:xI(DI(t)),children:t})}}var kI={a({href:e,children:t}){return e?.startsWith(`/`)?(0,D.jsx)(Pn,{to:e,className:`wikilink`,children:t}):(0,D.jsx)(`a`,{href:e,children:t})},h1:OI(`h1`),h2:OI(`h2`),h3:OI(`h3`),h4:OI(`h4`),h5:OI(`h5`),h6:OI(`h6`)};function AI(e){if(!e)return``;try{return decodeURIComponent(e)}catch{return e}}function jI(){let{categoryId:e,notePath:t}=gt(),n=e?ya(e):void 0,{hash:r}=lt();if((0,v.useEffect)(()=>{if(!r){window.scrollTo(0,0);return}document.getElementById(decodeURIComponent(r.slice(1)))?.scrollIntoView()},[r,t]),!e||!n)return(0,D.jsx)(Bt,{to:`/`,replace:!0});let i=AI(t),a=i.length>0?ka(n.vaultFolder,i):null;if(!a)return(0,D.jsx)(Bt,{to:`/category/${encodeURIComponent(e)}`,replace:!0});let o=Sa(i),s=eP(EI(gI(Ca(a),n.vaultFolder,i),n.vaultFolder));return(0,D.jsxs)(`article`,{className:`note-view`,children:[(0,D.jsxs)(Pn,{to:`/category/${encodeURIComponent(e)}`,className:`note-view__back`,children:[`← `,n.name]}),(0,D.jsx)(`h1`,{className:`note-view__title`,children:o}),(0,D.jsx)(`div`,{className:`note-view__body`,children:(0,D.jsx)(kf,{remarkPlugins:[zN,ZN,WA,bI],rehypePlugins:[[xy,{strict:!1}],IA,[IT,{ignoreMissing:!0}]],components:kI,children:s})})]})}function MI(){if(typeof window<`u`&&window.location.hostname.endsWith(`github.io`)){let e=window.location.pathname.split(`/`).filter(Boolean)[0];if(e)return`/${e}`}}function NI(){let{notePath:e}=gt();return e?(0,D.jsx)(Bt,{to:`/category/sql-notes/note/${encodeURIComponent(e)}`,replace:!0}):(0,D.jsx)(Bt,{to:`/category/sql-notes`,replace:!0})}function PI(){return(0,D.jsx)(jn,{basename:MI(),children:(0,D.jsx)(Wt,{children:(0,D.jsxs)(Ht,{element:(0,D.jsx)(za,{}),children:[(0,D.jsx)(Ht,{path:`/`,element:(0,D.jsx)(Ha,{})}),(0,D.jsx)(Ht,{path:`/category/sql-notes-for-ta`,element:(0,D.jsx)(Bt,{to:`/category/sql-notes`,replace:!0})}),(0,D.jsx)(Ht,{path:`/category/sql-notes-for-ta/note/:notePath`,element:(0,D.jsx)(NI,{})}),(0,D.jsx)(Ht,{path:`/category/:categoryId/note/:notePath`,element:(0,D.jsx)(jI,{})}),(0,D.jsx)(Ht,{path:`/category/:categoryId`,element:(0,D.jsx)(Ua,{})}),(0,D.jsx)(Ht,{path:`*`,element:(0,D.jsx)(Bt,{to:`/`,replace:!0})})]})})})}(0,_.createRoot)(document.getElementById(`root`)).render((0,D.jsx)(v.StrictMode,{children:(0,D.jsx)(PI,{})}));
