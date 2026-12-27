@@ -1,5 +1,8 @@
+// Home page: the most recently added notes across all categories.
+
 import { Link } from 'react-router-dom'
-import { listRecentNotes, noteViewPath } from '../lib/notesIndex'
+import { listRecentNotes } from '../lib/notesIndex'
+import { noteViewPath } from '../lib/paths'
 
 const RECENT_COUNT = 12
 

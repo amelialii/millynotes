@@ -1,12 +1,26 @@
+// In-memory index of every vault note bundled into the site. Only notes with an `order:` in
+// their frontmatter are listed, searched and shown as recent; any note can still be opened by path.
+
 import noteDates from 'virtual:note-dates'
-import { CATEGORIES } from '../categories'
-import type { ParsedNote } from './parseNoteFile'
-import {
-  normalizeRelPath,
-  parseOrderFromRaw,
-  stripFrontmatter,
-  titleFromPathKey,
-} from './parseNoteFile'
+import { CATEGORIES, type CategoryDef } from '../categories'
+import { normalizeRelPath, parseOrderFromRaw, stripFrontmatter, titleFromPathKey } from './parseNoteFile'
+
+export type ListedNote = {
+  title: string
+  order: number
+  relativePath: string
+}
+
+export type NoteRef = {
+  categoryId: string
+  categoryName: string
+  relativePath: string
+  title: string
+}
+
+export type RecentNote = NoteRef & { added: Date }
+
+type IndexedNote = ListedNote & { category: CategoryDef; raw: string }
 
 const rawModules = import.meta.glob('../../../millynotes vault/**/*.md', {
   eager: true,
@@ -14,141 +28,83 @@ const rawModules = import.meta.glob('../../../millynotes vault/**/*.md', {
   import: 'default',
 }) as Record<string, string>
 
-const VAULT_FOLDERS = CATEGORIES.map((c) => c.vaultFolder)
+const rawByKey = new Map<string, string>()
+const notesByFolder = new Map<string, IndexedNote[]>(CATEGORIES.map((c) => [c.vaultFolder, []]))
 
-function vaultRelativePath(globKey: string, vaultFolder: string): string | null {
-  const normalized = globKey.replace(/\\/g, '/')
-  const needle = `millynotes vault/${vaultFolder}/`
-  const i = normalized.lastIndexOf(needle)
-  if (i === -1) return null
-  return normalized.slice(i + needle.length)
+function noteKey(vaultFolder: string, relativePath: string): string {
+  return `${vaultFolder}::${normalizeRelPath(relativePath)}`
 }
 
-const rawByVaultAndRel = new Map<string, string>()
+function locate(globKey: string): { category: CategoryDef; relativePath: string } | null {
+  const normalized = globKey.replace(/\\/g, '/')
+  for (const category of CATEGORIES) {
+    const needle = `millynotes vault/${category.vaultFolder}/`
+    const i = normalized.lastIndexOf(needle)
+    if (i !== -1) return { category, relativePath: normalizeRelPath(normalized.slice(i + needle.length)) }
+  }
+  return null
+}
+
 for (const [globKey, raw] of Object.entries(rawModules)) {
-  for (const folder of VAULT_FOLDERS) {
-    const rel = vaultRelativePath(globKey, folder)
-    if (rel) {
-      rawByVaultAndRel.set(`${folder}::${normalizeRelPath(rel)}`, raw)
-      break
-    }
+  const found = locate(globKey)
+  if (!found) continue
+  const { category, relativePath } = found
+  rawByKey.set(noteKey(category.vaultFolder, relativePath), raw)
+  const order = parseOrderFromRaw(raw)
+  if (order === undefined) continue
+  notesByFolder.get(category.vaultFolder)?.push({
+    title: titleFromPathKey(relativePath),
+    order,
+    relativePath,
+    category,
+    raw,
+  })
+}
+
+for (const notes of notesByFolder.values()) notes.sort((a, b) => a.order - b.order)
+
+const allNotes = [...notesByFolder.values()].flat()
+
+function toRef(n: IndexedNote): NoteRef {
+  return {
+    categoryId: n.category.id,
+    categoryName: n.category.name,
+    relativePath: n.relativePath,
+    title: n.title,
   }
 }
 
 export function getNoteRaw(vaultFolder: string, relativePath: string): string | null {
-  const key = `${vaultFolder}::${normalizeRelPath(relativePath)}`
-  return rawByVaultAndRel.get(key) ?? null
+  return rawByKey.get(noteKey(vaultFolder, relativePath)) ?? null
 }
 
-export function noteViewPath(categoryId: string, relativePath: string): string {
-  return `/category/${encodeURIComponent(categoryId)}/note/${encodeURIComponent(relativePath)}`
+export function listNotesForVaultFolder(vaultFolder: string): ListedNote[] {
+  return notesByFolder.get(vaultFolder) ?? []
 }
 
-export function listNotesForVaultFolder(vaultFolder: string): ParsedNote[] {
-  const out: ParsedNote[] = []
+export const MIN_QUERY_LENGTH = 2
 
-  for (const [pathKey, raw] of Object.entries(rawModules)) {
-    const relativePath = vaultRelativePath(pathKey, vaultFolder)
-    if (relativePath === null) continue
-
-    const order = parseOrderFromRaw(raw)
-    if (order === undefined) continue
-
-    out.push({
-      title: titleFromPathKey(relativePath),
-      order,
-      relativePath,
-    })
-  }
-
-  out.sort((a, b) => a.order - b.order)
-  return out
-}
-
-export type SearchHit = {
-  categoryId: string
-  categoryName: string
-  relativePath: string
-  title: string
-}
-
-const categoryByVaultFolder = new Map(
-  CATEGORIES.map((c) => [c.vaultFolder, c] as const),
-)
-
-/**
- * Case-insensitive search over note title, path, and body (frontmatter stripped).
- * Only includes files that declare `order:` in YAML frontmatter (same as category listings).
- * All whitespace-separated terms must match.
- */
-export function searchNotes(query: string, limit = 40): SearchHit[] {
+export function searchNotes(query: string, limit = 40): NoteRef[] {
   const trimmed = query.trim().toLowerCase()
-  if (trimmed.length < 2) return []
+  if (trimmed.length < MIN_QUERY_LENGTH) return []
+  const terms = trimmed.split(/\s+/)
 
-  const terms = trimmed.split(/\s+/).filter(Boolean)
-  if (terms.length === 0) return []
-
-  const hits: SearchHit[] = []
-
-  outer: for (const [globKey, raw] of Object.entries(rawModules)) {
-    let vaultFolder: string | null = null
-    let relativePath: string | null = null
-
-    for (const folder of VAULT_FOLDERS) {
-      const rel = vaultRelativePath(globKey, folder)
-      if (rel !== null) {
-        vaultFolder = folder
-        relativePath = rel
-        break
-      }
-    }
-
-    if (!vaultFolder || relativePath === null) continue
-
-    const category = categoryByVaultFolder.get(vaultFolder)
-    if (!category) continue
-
-    if (parseOrderFromRaw(raw) === undefined) continue
-
-    const title = titleFromPathKey(relativePath)
-    const normPath = normalizeRelPath(relativePath)
-    const body = stripFrontmatter(raw)
-    const haystack = `${title}\n${normPath}\n${body}`.toLowerCase()
-
+  const hits: NoteRef[] = []
+  for (const n of allNotes) {
+    const haystack = `${n.title}\n${n.relativePath}\n${stripFrontmatter(n.raw)}`.toLowerCase()
     if (!terms.every((t) => haystack.includes(t))) continue
-
-    hits.push({
-      categoryId: category.id,
-      categoryName: category.name,
-      relativePath: normPath,
-      title,
-    })
-
-    if (hits.length >= limit) break outer
+    hits.push(toRef(n))
+    if (hits.length >= limit) break
   }
-
-  hits.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }))
-  return hits
+  return hits.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }))
 }
 
-export type RecentNote = SearchHit & { added: Date }
-
-/** Notes (with `order:`) across every category, newest first. */
 export function listRecentNotes(limit = 12): RecentNote[] {
-  const out: RecentNote[] = []
-  for (const category of CATEGORIES) {
-    for (const n of listNotesForVaultFolder(category.vaultFolder)) {
-      const iso = noteDates[`${category.vaultFolder}/${normalizeRelPath(n.relativePath)}`]
-      if (!iso) continue
-      out.push({
-        categoryId: category.id,
-        categoryName: category.name,
-        relativePath: normalizeRelPath(n.relativePath),
-        title: n.title,
-        added: new Date(iso),
-      })
-    }
-  }
-  out.sort((a, b) => b.added.getTime() - a.added.getTime())
-  return out.slice(0, limit)
+  return allNotes
+    .flatMap((n) => {
+      const iso = noteDates[`${n.category.vaultFolder}/${n.relativePath}`]
+      return iso ? [{ ...toRef(n), added: new Date(iso) }] : []
+    })
+    .sort((a, b) => b.added.getTime() - a.added.getTime())
+    .slice(0, limit)
 }

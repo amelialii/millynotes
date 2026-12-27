@@ -1,20 +1,25 @@
-import ReactMarkdown from 'react-markdown'
+// Renders one vault note. The raw markdown is rewritten for the web (images, wikilinks, tab
+// indentation), then rendered with GFM, KaTeX math, Prism highlighting and heading anchors.
+
+import { Children, isValidElement, useEffect, type ComponentProps, type ReactNode } from 'react'
+import ReactMarkdown, { type Components, type ExtraProps } from 'react-markdown'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import rehypeKatex from 'rehype-katex'
 import rehypePrism from 'rehype-prism-plus'
 import rehypeRaw from 'rehype-raw'
 import remarkBreaks from 'remark-breaks'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
-import { Children, isValidElement, useEffect, type ComponentProps, type ReactNode } from 'react'
-import type { Components, ExtraProps } from 'react-markdown'
-import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { getCategoryById } from '../categories'
+import remarkBlankLineGaps from '../lib/blankLineGaps'
 import { getNoteRaw } from '../lib/notesIndex'
+import { stripFrontmatter, titleFromPathKey } from '../lib/parseNoteFile'
+import { categoryPath } from '../lib/paths'
 import { preserveLeadingTabsOutsideCode } from '../lib/preserveLineLeadingIndent'
 import { preprocessVaultMarkdown } from '../lib/vaultImages'
-import remarkBlankLineGaps from '../lib/blankLineGaps'
-import { stripFrontmatter, titleFromPathKey } from '../lib/parseNoteFile'
 import { convertWikiLinks, slugifyHeading } from '../lib/wikiLinks'
+
+type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 
 function nodeText(node: ReactNode): string {
   return Children.toArray(node)
@@ -26,8 +31,8 @@ function nodeText(node: ReactNode): string {
     .join('')
 }
 
-function heading(Tag: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') {
-  return function Heading({ children, ...props }: ComponentProps<typeof Tag> & ExtraProps) {
+function heading(Tag: HeadingTag) {
+  return function Heading({ children, ...props }: ComponentProps<HeadingTag> & ExtraProps) {
     delete props.node
     return (
       <Tag {...props} id={slugifyHeading(nodeText(children))}>
@@ -56,6 +61,13 @@ const markdownComponents: Components = {
   h6: heading('h6'),
 }
 
+const remarkPlugins = [remarkGfm, remarkMath, remarkBreaks, remarkBlankLineGaps]
+const rehypePlugins = [
+  [rehypeKatex, { strict: false }],
+  rehypeRaw,
+  [rehypePrism, { ignoreMissing: true }],
+] satisfies ComponentProps<typeof ReactMarkdown>['rehypePlugins']
+
 function decodePathParam(param: string | undefined): string {
   if (!param) return ''
   try {
@@ -65,71 +77,43 @@ function decodePathParam(param: string | undefined): string {
   }
 }
 
+function renderableMarkdown(raw: string, vaultFolder: string, relativePath: string): string {
+  const withImages = preprocessVaultMarkdown(stripFrontmatter(raw), vaultFolder, relativePath)
+  return preserveLeadingTabsOutsideCode(convertWikiLinks(withImages, vaultFolder))
+}
+
 export default function NotePage() {
-  const { categoryId, notePath } = useParams<{
-    categoryId: string
-    notePath: string
-  }>()
-  const category = categoryId ? getCategoryById(categoryId) : undefined
+  const { categoryId, notePath } = useParams<{ categoryId: string; notePath: string }>()
   const { hash } = useLocation()
+  const category = categoryId ? getCategoryById(categoryId) : undefined
 
   useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0)
       return
     }
-    const el = document.getElementById(decodeURIComponent(hash.slice(1)))
-    el?.scrollIntoView()
+    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
   }, [hash, notePath])
 
-  if (!categoryId) {
-    return <Navigate to="/" replace />
-  }
+  if (!category) return <Navigate to="/" replace />
 
-  if (!category) {
-    return <Navigate to="/" replace />
-  }
-
-  const decodedPath = decodePathParam(notePath)
-  const raw =
-    decodedPath.length > 0 ? getNoteRaw(category.vaultFolder, decodedPath) : null
-
-  if (!raw) {
-    return <Navigate to={`/category/${encodeURIComponent(categoryId)}`} replace />
-  }
-
-  const title = titleFromPathKey(decodedPath)
-  const body = preserveLeadingTabsOutsideCode(
-    convertWikiLinks(
-      preprocessVaultMarkdown(
-        stripFrontmatter(raw),
-        category.vaultFolder,
-        decodedPath,
-      ),
-      category.vaultFolder,
-    ),
-  )
+  const relativePath = decodePathParam(notePath)
+  const raw = relativePath ? getNoteRaw(category.vaultFolder, relativePath) : null
+  if (!raw) return <Navigate to={categoryPath(category.id)} replace />
 
   return (
     <article className="note-view">
-      <Link
-        to={`/category/${encodeURIComponent(categoryId)}`}
-        className="note-view__back"
-      >
+      <Link to={categoryPath(category.id)} className="note-view__back">
         ← {category.name}
       </Link>
-      <h1 className="note-view__title">{title}</h1>
+      <h1 className="note-view__title">{titleFromPathKey(relativePath)}</h1>
       <div className="note-view__body">
         <ReactMarkdown
-          remarkPlugins={[remarkGfm, remarkMath, remarkBreaks, remarkBlankLineGaps]}
-          rehypePlugins={[
-            [rehypeKatex, { strict: false }],
-            rehypeRaw,
-            [rehypePrism, { ignoreMissing: true }],
-          ]}
+          remarkPlugins={remarkPlugins}
+          rehypePlugins={rehypePlugins}
           components={markdownComponents}
         >
-          {body}
+          {renderableMarkdown(raw, category.vaultFolder, relativePath)}
         </ReactMarkdown>
       </div>
     </article>

@@ -1,130 +1,99 @@
-// Vite 8: use `?url` + `import: 'default'` (same pattern as notesIndex `?raw`). The old `as: 'url'`
-// can yield module objects in the bundle; coercing to string breaks images as `[object Module]`.
+// Resolves images referenced from notes to bundled Vite asset URLs. Handles Obsidian embeds
+// (`![[file]]`, `![[file|caption]]`, `![[file|300]]` where digits are a saved pixel width) and
+// relative markdown `![](...)` paths, looking in the note's folder, its `img/` and `attachments/`
+// subfolders, then anywhere under the category by file name when that name is unique.
+
 const imageModules = import.meta.glob('../../../millynotes vault/**/*.{png,jpg,jpeg,gif,webp,svg}', {
   eager: true,
   query: '?url',
   import: 'default',
 }) as Record<string, string>
 
-/** Vault-relative path after `millynotes vault/`, e.g. `Database intro/img/fk.png` */
-const urlByVaultRelPath = new Map<string, string>()
+const VAULT_PREFIX = 'millynotes vault/'
+const IMAGE_FOLDERS = ['img/', 'attachments/', '']
 
+const urlByVaultRelPath = new Map<string, string>()
 for (const [globKey, url] of Object.entries(imageModules)) {
   const normalized = globKey.replace(/\\/g, '/')
-  const needle = 'millynotes vault/'
-  const i = normalized.lastIndexOf(needle)
-  if (i === -1) continue
-  const rel = normalized.slice(i + needle.length)
-  urlByVaultRelPath.set(rel, url)
+  const i = normalized.lastIndexOf(VAULT_PREFIX)
+  if (i !== -1) urlByVaultRelPath.set(normalized.slice(i + VAULT_PREFIX.length), url)
 }
 
-function parentDir(noteRelativePath: string): string {
-  const i = noteRelativePath.lastIndexOf('/')
-  if (i === -1) return ''
-  return noteRelativePath.slice(0, i)
+function isExternal(src: string): boolean {
+  return /^https?:\/\//i.test(src)
 }
 
-/** For raw `<img alt="...">` — avoid breaking out of the attribute. */
+function parentDir(path: string): string {
+  const i = path.lastIndexOf('/')
+  return i === -1 ? '' : path.slice(0, i)
+}
+
 function escapeHtmlAttr(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 }
 
-/**
- * Resolve Obsidian wiki image names and relative markdown image paths to Vite asset URLs.
- */
+function findByFileName(prefix: string, fileName: string): string[] {
+  const out: string[] = []
+  for (const [rel, url] of urlByVaultRelPath) {
+    if (rel.startsWith(prefix) && rel.endsWith(`/${fileName}`)) out.push(url)
+  }
+  return out
+}
+
 export function resolveVaultImageUrl(
   vaultFolder: string,
   noteRelativePath: string,
   ref: string,
 ): string | null {
   const trimmed = ref.trim()
-  if (/^https?:\/\//i.test(trimmed)) return trimmed
+  if (isExternal(trimmed)) return trimmed
 
-  const noteDir = parentDir(noteRelativePath)
   const clean = trimmed.replace(/^\.\//, '').replace(/^\/+/, '')
+  const fileName = clean.split('/').pop() ?? clean
+  const noteDir = parentDir(noteRelativePath)
+  const base = noteDir ? `${vaultFolder}/${noteDir}/` : `${vaultFolder}/`
 
-  const candidates: string[] = []
-
-  if (clean.includes('/')) {
-    candidates.push(`${vaultFolder}/${clean}`)
+  const candidates = IMAGE_FOLDERS.map((folder) => `${base}${folder}${clean}`)
+  if (clean.includes('/')) candidates.unshift(`${vaultFolder}/${clean}`)
+  if (noteDir && fileName !== clean) {
+    candidates.push(`${base}img/${fileName}`, `${base}attachments/${fileName}`)
   }
-
-  if (noteDir) {
-    candidates.push(`${vaultFolder}/${noteDir}/img/${clean}`)
-    candidates.push(`${vaultFolder}/${noteDir}/attachments/${clean}`)
-    candidates.push(`${vaultFolder}/${noteDir}/${clean}`)
-  } else {
-    candidates.push(`${vaultFolder}/img/${clean}`)
-    candidates.push(`${vaultFolder}/attachments/${clean}`)
-    candidates.push(`${vaultFolder}/${clean}`)
-  }
-
-  const baseName = clean.split('/').pop() ?? clean
-  if (noteDir && baseName !== clean) {
-    candidates.push(`${vaultFolder}/${noteDir}/img/${baseName}`)
-    candidates.push(`${vaultFolder}/${noteDir}/attachments/${baseName}`)
-  }
-
-  const seen = new Set<string>()
   for (const c of candidates) {
-    if (seen.has(c)) continue
-    seen.add(c)
-    const u = urlByVaultRelPath.get(c)
-    if (u) return u
+    const url = urlByVaultRelPath.get(c)
+    if (url) return url
   }
 
-  // Obsidian sometimes stores files in other subfolders under the same section; match by filename.
-  const base = baseName
   if (noteDir) {
-    const underNote = `${vaultFolder}/${noteDir}/`
-    for (const [rel, url] of urlByVaultRelPath) {
-      if (rel.startsWith(underNote) && rel.endsWith(`/${base}`)) return url
-    }
+    const [nearby] = findByFileName(base, fileName)
+    if (nearby) return nearby
   }
 
-  const underVault = `${vaultFolder}/`
-  const loose: string[] = []
-  for (const [rel, url] of urlByVaultRelPath) {
-    if (!rel.startsWith(underVault)) continue
-    if (rel === `${vaultFolder}/${base}` || rel.endsWith(`/${base}`)) loose.push(url)
-  }
-  if (loose.length === 1) return loose[0]
-
-  return null
+  const loose = findByFileName(`${vaultFolder}/`, fileName)
+  return loose.length === 1 ? loose[0] : null
 }
 
-/**
- * Convert Obsidian-style `![[file]]` / `![[file|caption]]` / `![[file|width]]` (resize) and fix relative `![](...)` paths.
- * When Obsidian saves a drag-resize, the part after `|` is a pixel width (digits only); that becomes `<img width="...">` so it matches the editor.
- */
 export function preprocessVaultMarkdown(
   body: string,
   vaultFolder: string,
   noteRelativePath: string,
 ): string {
-  let out = body
-
-  out = out.replace(/!\[\[([^\]]+)\]\]/g, (full, inner: string) => {
-    const parts = inner.split('|')
-    const target = parts[0].trim()
-    if (!target) return full
-    const url = resolveVaultImageUrl(vaultFolder, noteRelativePath, target)
-    if (!url) return full
-    const alt = target.replace(/\.[^./\\]+$/, '').replace(/[/_-]+/g, ' ')
-    const maybeWidth = parts[1]?.trim()
-    if (maybeWidth && /^\d+$/.test(maybeWidth)) {
-      return `<img src="${url}" alt="${escapeHtmlAttr(alt)}" width="${maybeWidth}" />`
-    }
-    return `![${alt}](${url})`
-  })
-
-  out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (full, alt, src: string) => {
-    const s = src.trim()
-    if (/^https?:\/\//i.test(s)) return full
-    const url = resolveVaultImageUrl(vaultFolder, noteRelativePath, s)
-    if (!url) return full
-    return `![${alt}](${url})`
-  })
-
-  return out
+  return body
+    .replace(/!\[\[([^\]]+)\]\]/g, (full, inner: string) => {
+      const [rawTarget, rawOption] = inner.split('|')
+      const target = rawTarget.trim()
+      if (!target) return full
+      const url = resolveVaultImageUrl(vaultFolder, noteRelativePath, target)
+      if (!url) return full
+      const alt = target.replace(/\.[^./\\]+$/, '').replace(/[/_-]+/g, ' ')
+      const width = rawOption?.trim()
+      if (width && /^\d+$/.test(width)) {
+        return `<img src="${url}" alt="${escapeHtmlAttr(alt)}" width="${width}" />`
+      }
+      return `![${alt}](${url})`
+    })
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (full, alt: string, src: string) => {
+      if (isExternal(src.trim())) return full
+      const url = resolveVaultImageUrl(vaultFolder, noteRelativePath, src)
+      return url ? `![${alt}](${url})` : full
+    })
 }

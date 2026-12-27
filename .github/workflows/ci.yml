@@ -1,24 +1,13 @@
 name: Deploy site to GitHub Pages
 
-# Builds the Vite app and pushes web/dist to the gh-pages branch.
-# Base path comes from web/.env.production (committed). Override with repository variable
-# VITE_BASE_PATH only if you need a different value without editing the file.
-#
-# For https://<user>.github.io/<repo>/ only (no custom domain), set web/.env.production to
-#   VITE_BASE_PATH=/millynotes/   (use your repo name).
-#
-# Build also copies index.html → 404.html for SPA refresh on deep links.
-# REQUIRED — or the live site will NOT update (this workflow only updates the gh-pages branch):
-#   Settings → Pages → Build and deployment → Source:
-#   "Deploy from a branch" → Branch: gh-pages → Folder: / (root)
-# If Source is still "GitHub Actions" or "main" / docs, GitHub ignores gh-pages and keeps
-# serving stale HTML (old /milynotes/ asset paths). Switch Source once, then wait ~1–2 min.
+# Builds the Vite app in web/ and pushes web/dist to the gh-pages branch, which GitHub Pages must
+# be set to serve (Settings → Pages → Deploy from a branch → gh-pages, folder /). The base path
+# comes from web/.env.production unless the repository variable VITE_BASE_PATH overrides it.
+# Full git history is fetched so each note's "added" date on the home page is real.
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main]
 
 permissions:
   contents: write
@@ -31,13 +20,11 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     env:
-      # Until all composite actions ship Node 24 runtimes (removes Node 20 deprecation warnings).
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          # Full history so each note's last-edited date (home page "recent notes") is real.
           fetch-depth: 0
 
       - name: Setup Node
@@ -48,30 +35,19 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       - name: Install and build
-        env:
-          VITE_BASE_PATH_INPUT: ${{ vars.VITE_BASE_PATH }}
         working-directory: web
+        env:
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
         run: |
-          # Drop inherited env so web/.env.production is used unless repo variable overrides.
-          unset VITE_BASE_PATH || true
-          if [ -n "$VITE_BASE_PATH_INPUT" ]; then
-            export VITE_BASE_PATH="$VITE_BASE_PATH_INPUT"
-          fi
-          echo "VITE_BASE_PATH override from Actions vars: ${VITE_BASE_PATH:-"(none — using web/.env.production)"}"
-          # Do not set NODE_ENV=production before npm ci — that skips devDependencies and breaks tsc
-          # (vite/client, @types/node). Vite already builds in production mode.
+          [ -n "$VITE_BASE_PATH" ] || unset VITE_BASE_PATH
           npm ci && npm run build
 
-      - name: Verify dist (SPA 404 + hashed assets)
+      - name: Verify dist
         working-directory: web
         run: |
-          echo "---- dist/index.html ----"
-          cat dist/index.html
-          test -f dist/404.html || (echo "::error::dist/404.html missing — npm run build should copy index.html"; exit 1)
-          if ! grep -qE 'src="[^"]+assets/[^"]+\.js"' dist/index.html; then
-            echo "::error::dist/index.html must reference hashed JS under assets/"
-            exit 1
-          fi
+          test -f dist/404.html || { echo "::error::dist/404.html missing"; exit 1; }
+          grep -qE 'src="[^"]+assets/[^"]+\.js"' dist/index.html \
+            || { echo "::error::dist/index.html must reference hashed JS under assets/"; exit 1; }
 
       - name: Deploy to gh-pages branch
         uses: JamesIves/github-pages-deploy-action@v4
@@ -79,7 +55,3 @@ jobs:
           folder: web/dist
           branch: gh-pages
           clean: true
-
-      - name: Reminder — Pages must publish from gh-pages
-        run: |
-          echo "::warning::If the site does not update or shows a white page, open Repo Settings → Pages and set the publishing source to branch **gh-pages** at folder **/** (not GitHub Actions or main). This workflow only pushes files to gh-pages; it does not choose what GitHub serves."

@@ -1,7 +1,10 @@
+// Category menu. The category you're viewing is expanded; any category can be toggled by hand.
+
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { CATEGORIES } from './categories'
-import { listNotesForVaultFolder, noteViewPath } from './lib/notesIndex'
+import { listNotesForVaultFolder } from './lib/notesIndex'
+import { categoryPath, noteViewPath } from './lib/paths'
 
 const NOTES_BY_CATEGORY = new Map(
   CATEGORIES.map((c) => [c.id, listNotesForVaultFolder(c.vaultFolder)] as const),
@@ -15,7 +18,6 @@ function activeCategoryId(pathname: string): string | undefined {
 export default function Sidebar() {
   const { pathname } = useLocation()
   const current = activeCategoryId(pathname)
-  // Manual expand/collapse; otherwise only the category you're in is expanded.
   const [overrides, setOverrides] = useState<Record<string, boolean>>({})
   const isExpanded = (id: string) => overrides[id] ?? id === current
   const toggle = (id: string) => setOverrides((prev) => ({ ...prev, [id]: !isExpanded(id) }))
@@ -30,10 +32,10 @@ export default function Sidebar() {
           return (
             <li key={c.id} className="sidebar__group">
               <div className="sidebar__group-row">
-                <NavLink to={`/category/${c.id}`} end className="sidebar__category">
+                <NavLink to={categoryPath(c.id)} end className="sidebar__category">
                   {c.name}
                 </NavLink>
-                {notes.length > 0 ? (
+                {notes.length > 0 && (
                   <button
                     type="button"
                     className="sidebar__toggle"
@@ -41,7 +43,7 @@ export default function Sidebar() {
                     aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${c.name}`}
                     onClick={() => toggle(c.id)}
                   >
-                    <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden={true}>
+                    <svg width={12} height={12} viewBox="0 0 12 12" aria-hidden>
                       <path
                         d="M4.5 2.5 8 6l-3.5 3.5"
                         fill="none"
@@ -52,9 +54,9 @@ export default function Sidebar() {
                       />
                     </svg>
                   </button>
-                ) : null}
+                )}
               </div>
-              {isOpen ? (
+              {isOpen && (
                 <ul className="sidebar__notes">
                   {notes.map((n) => {
                     const to = noteViewPath(c.id, n.relativePath)
@@ -71,7 +73,7 @@ export default function Sidebar() {
                     )
                   })}
                 </ul>
-              ) : null}
+              )}
             </li>
           )
         })}

@@ -1,12 +1,10 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+// Page shell: top nav with search (dropdown on desktop, dialog on mobile), sidebar menu,
+// routed content and footer. Navigating closes any open menu or search and scrolls to the top.
+
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { noteViewPath, searchNotes } from './lib/notesIndex'
+import { MIN_QUERY_LENGTH, searchNotes } from './lib/notesIndex'
+import SearchResults from './SearchResults'
 import Sidebar from './Sidebar'
 
 export default function Layout() {
@@ -15,11 +13,18 @@ export default function Layout() {
   const [panelOpen, setPanelOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [lastPathname, setLastPathname] = useState(pathname)
   const wrapRef = useRef<HTMLDivElement>(null)
 
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname)
+    setMobileSearchOpen(false)
+    setPanelOpen(false)
+    setMenuOpen(false)
+  }
+
   const hits = useMemo(() => searchNotes(query), [query])
-  const trimmed = query.trim()
-  const canSearch = trimmed.length >= 2
+  const canSearch = query.trim().length >= MIN_QUERY_LENGTH
   const showResults = panelOpen && canSearch
 
   useLayoutEffect(() => {
@@ -27,70 +32,38 @@ export default function Layout() {
   }, [pathname])
 
   useEffect(() => {
-    setMobileSearchOpen(false)
-    setPanelOpen(false)
-    setMenuOpen(false)
-  }, [pathname])
-
-  useEffect(() => {
-    const onDoc = (e: MouseEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) {
-        setPanelOpen(false)
-      }
+    const onMouseDown = (e: MouseEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setPanelOpen(false)
     }
-    document.addEventListener('mousedown', onDoc)
-    return () => document.removeEventListener('mousedown', onDoc)
+    document.addEventListener('mousedown', onMouseDown)
+    return () => document.removeEventListener('mousedown', onMouseDown)
   }, [])
 
   useEffect(() => {
     if (!mobileSearchOpen && !menuOpen) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMobileSearchOpen(false)
-        setMenuOpen(false)
-      }
+      if (e.key !== 'Escape') return
+      setMobileSearchOpen(false)
+      setMenuOpen(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [mobileSearchOpen, menuOpen])
 
+  const onQueryChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setQuery(e.target.value)
+    setPanelOpen(true)
+  }
+
+  const closeSearch = () => {
+    setPanelOpen(false)
+    setMobileSearchOpen(false)
+  }
+
   const openMobileSearch = () => {
     setMobileSearchOpen(true)
     setPanelOpen(true)
   }
-
-  const resultList = (
-    <ul
-      className="nav__search-results"
-      id="nav-search-results"
-      role="listbox"
-      aria-label="Search results"
-      hidden={!showResults}
-    >
-      {canSearch && hits.length === 0 ? (
-        <li className="nav__search-empty" role="option">
-          No notes match.
-        </li>
-      ) : (
-        hits.map((h) => (
-          <li key={`${h.categoryId}::${h.relativePath}`} role="option">
-            <Link
-              className="nav__search-hit"
-              to={noteViewPath(h.categoryId, h.relativePath)}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                setPanelOpen(false)
-                setMobileSearchOpen(false)
-              }}
-            >
-              <span className="nav__search-hit-title">{h.title}</span>
-              <span className="nav__search-hit-meta">{h.categoryName}</span>
-            </Link>
-          </li>
-        ))
-      )}
-    </ul>
-  )
 
   return (
     <div className="layout">
@@ -105,7 +78,7 @@ export default function Layout() {
               aria-controls="site-sidebar"
               onClick={() => setMenuOpen((o) => !o)}
             >
-              <svg width={18} height={18} viewBox="0 0 24 24" aria-hidden={true}>
+              <svg width={18} height={18} viewBox="0 0 24 24" aria-hidden>
                 <path
                   d="M4 7h16M4 12h16M4 17h16"
                   fill="none"
@@ -135,16 +108,19 @@ export default function Layout() {
                 placeholder="Search…"
                 autoComplete="off"
                 value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value)
-                  setPanelOpen(true)
-                }}
+                onChange={onQueryChange}
                 onFocus={() => setPanelOpen(true)}
                 aria-autocomplete="list"
                 aria-controls="nav-search-results"
                 aria-expanded={showResults}
               />
-              {resultList}
+              <SearchResults
+                id="nav-search-results"
+                hits={hits}
+                showEmpty={canSearch}
+                hidden={!showResults}
+                onSelect={closeSearch}
+              />
             </label>
             <button
               type="button"
@@ -152,21 +128,8 @@ export default function Layout() {
               aria-label="Open search"
               onClick={openMobileSearch}
             >
-              <svg
-                className="nav__search-btn-icon"
-                width={18}
-                height={18}
-                viewBox="0 0 24 24"
-                aria-hidden={true}
-              >
-                <circle
-                  cx="11"
-                  cy="11"
-                  r="6.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
+              <svg className="nav__search-btn-icon" width={18} height={18} viewBox="0 0 24 24" aria-hidden>
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                 <path
                   d="M16.2 16.2 20 20"
                   fill="none"
@@ -180,13 +143,8 @@ export default function Layout() {
         </div>
       </header>
 
-      {mobileSearchOpen ? (
-        <div
-          className="nav__search-mobile"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Search notes"
-        >
+      {mobileSearchOpen && (
+        <div className="nav__search-mobile" role="dialog" aria-modal="true" aria-label="Search notes">
           <button
             type="button"
             className="nav__search-mobile-backdrop"
@@ -200,10 +158,7 @@ export default function Layout() {
                 placeholder="Search…"
                 autoComplete="off"
                 value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value)
-                  setPanelOpen(true)
-                }}
+                onChange={onQueryChange}
                 onFocus={() => setPanelOpen(true)}
                 aria-autocomplete="list"
                 aria-controls="nav-search-results-mobile"
@@ -211,52 +166,27 @@ export default function Layout() {
                 autoFocus
               />
             </label>
-            <ul
-              className="nav__search-results nav__search-results--mobile"
+            <SearchResults
               id="nav-search-results-mobile"
-              role="listbox"
-              aria-label="Search results"
-            >
-              {canSearch && hits.length === 0 ? (
-                <li className="nav__search-empty" role="option">
-                  No notes match.
-                </li>
-              ) : (
-                hits.map((h) => (
-                  <li key={`m-${h.categoryId}::${h.relativePath}`} role="option">
-                    <Link
-                      className="nav__search-hit"
-                      to={noteViewPath(h.categoryId, h.relativePath)}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => {
-                        setPanelOpen(false)
-                        setMobileSearchOpen(false)
-                      }}
-                    >
-                      <span className="nav__search-hit-title">{h.title}</span>
-                      <span className="nav__search-hit-meta">{h.categoryName}</span>
-                    </Link>
-                  </li>
-                ))
-              )}
-            </ul>
+              className="nav__search-results--mobile"
+              hits={hits}
+              showEmpty={canSearch}
+              onSelect={closeSearch}
+            />
           </div>
         </div>
-      ) : null}
+      )}
 
       <div className="shell">
-        {menuOpen ? (
+        {menuOpen && (
           <button
             type="button"
             className="shell__backdrop"
             aria-label="Close menu"
             onClick={() => setMenuOpen(false)}
           />
-        ) : null}
-        <aside
-          id="site-sidebar"
-          className={`shell__sidebar${menuOpen ? ' shell__sidebar--open' : ''}`}
-        >
+        )}
+        <aside id="site-sidebar" className={`shell__sidebar${menuOpen ? ' shell__sidebar--open' : ''}`}>
           <Sidebar />
         </aside>
         <main className="shell__main">

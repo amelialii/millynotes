@@ -1,14 +1,15 @@
+// Lists a category's notes in their frontmatter `order:`.
+
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { getCategoryById } from '../categories'
-import { listNotesForVaultFolder, noteViewPath } from '../lib/notesIndex'
+import { listNotesForVaultFolder } from '../lib/notesIndex'
+import { noteViewPath } from '../lib/paths'
 
 export default function CategoryPage() {
   const { categoryId } = useParams<{ categoryId: string }>()
   const category = categoryId ? getCategoryById(categoryId) : undefined
 
-  if (!category) {
-    return <Navigate to="/" replace />
-  }
+  if (!category) return <Navigate to="/" replace />
 
   const notes = listNotesForVaultFolder(category.vaultFolder)
 
