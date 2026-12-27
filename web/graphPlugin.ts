@@ -11,7 +11,7 @@ type GraphNode = {
   title: string
   categoryId: string
   categoryName: string
-  /** Path on this site, e.g. `/category/sql-notes/note/01_basic%20sql%2FJOINs.md` */
+  /** Path on this site, e.g. `/category/database-intro/note/01_basic%20sql%2FJOINs.md` */
   url: string
 }
 

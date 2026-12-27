@@ -8,10 +8,10 @@ export type CategoryDef = {
 
 export const CATEGORIES: CategoryDef[] = [
   {
-    id: 'sql-notes',
-    name: 'SQL notes',
+    id: 'database-intro',
+    name: 'Database intro',
     subtitle: 'About SQL and databases',
-    vaultFolder: 'Introduction to Database Systems',
+    vaultFolder: 'Database intro',
   },
   {
     id: 'systems-programming',

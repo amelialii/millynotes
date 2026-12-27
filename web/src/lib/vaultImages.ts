@@ -6,7 +6,7 @@ const imageModules = import.meta.glob('../../../millynotes vault/**/*.{png,jpg,j
   import: 'default',
 }) as Record<string, string>
 
-/** Vault-relative path after `millynotes vault/`, e.g. `Introduction to Database Systems/img/fk.png` */
+/** Vault-relative path after `millynotes vault/`, e.g. `Database intro/img/fk.png` */
 const urlByVaultRelPath = new Map<string, string>()
 
 for (const [globKey, url] of Object.entries(imageModules)) {

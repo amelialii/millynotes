@@ -24,12 +24,12 @@ function routerBasename(): string | undefined {
   return undefined
 }
 
-function LegacySqlNotesNoteRedirect() {
+function LegacyDatabaseIntroNoteRedirect() {
   const { notePath } = useParams<{ notePath: string }>()
-  if (!notePath) return <Navigate to="/category/sql-notes" replace />
+  if (!notePath) return <Navigate to="/category/database-intro" replace />
   return (
     <Navigate
-      to={`/category/sql-notes/note/${encodeURIComponent(notePath)}`}
+      to={`/category/database-intro/note/${encodeURIComponent(notePath)}`}
       replace
     />
   )
@@ -41,14 +41,18 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route
-            path="/category/sql-notes-for-ta"
-            element={<Navigate to="/category/sql-notes" replace />}
-          />
-          <Route
-            path="/category/sql-notes-for-ta/note/:notePath"
-            element={<LegacySqlNotesNoteRedirect />}
-          />
+          {['sql-notes', 'sql-notes-for-ta'].map((legacyId) => [
+            <Route
+              key={legacyId}
+              path={`/category/${legacyId}`}
+              element={<Navigate to="/category/database-intro" replace />}
+            />,
+            <Route
+              key={`${legacyId}-note`}
+              path={`/category/${legacyId}/note/:notePath`}
+              element={<LegacyDatabaseIntroNoteRedirect />}
+            />,
+          ])}
           <Route path="/category/:categoryId/note/:notePath" element={<NotePage />} />
           <Route path="/category/:categoryId" element={<CategoryPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
