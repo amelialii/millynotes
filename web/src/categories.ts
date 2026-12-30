@@ -14,14 +14,14 @@ export const CATEGORIES: CategoryDef[] = [
     vaultFolder: 'Database intro',
   },
   {
-    id: 'systems-programming',
-    name: 'Systems Programming',
-    vaultFolder: 'CSE 333',
-  },
-  {
     id: 'database-systems-internals',
     name: 'Database Systems Internals',
     vaultFolder: 'CSE 444',
+  },
+  {
+    id: 'systems-programming',
+    name: 'Systems Programming',
+    vaultFolder: 'CSE 333',
   },
   {
     id: 'server-side-development',
