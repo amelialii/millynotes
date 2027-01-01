@@ -195,7 +195,7 @@ export default function Layout() {
       </div>
 
       <footer className="footer">
-        <p>© 2026 Amelia Li</p>
+        <p>© {new Date().getFullYear()} Amelia Li</p>
       </footer>
     </div>
   )
